@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Setup — Wedora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#343B35',
+        'on-primary': '#FFFFFF',
+        'surface': '#F7F3EB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F0E8',
+        'surface-container': '#E6E2DA',
+        'on-surface': '#343B35',
+        'on-surface-variant': '#596059',
+        'outline': '#727972',
+        'outline-variant': '#E6E2DA',
+        'soft-sage': '#DCE7DA',
+        'on-soft-sage': '#141E16',
+        'sage-subtle': '#E9F4E7',
+        'blush-pink': '#EAD5D2',
+        'on-blush-pink': '#241917',
+        'blush-subtle': '#FFEDEA',
+        'muted-lavender': '#D9D8E8',
+        'on-muted-lavender': '#1A1B26',
+        'lavender-subtle': '#F0EFFF',
+        'muted-gold': '#C5A978',
+        'on-muted-gold': '#271900',
+        'gold-subtle': '#FFEFD7',
+        'success': '#296B3C',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCB',
+        'on-success-container': '#00210B',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between p-gutter-xl max-w-3xl mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Progress Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Wedora</span>
+      <div class="flex items-center gap-gutter-sm">
+        <span id="step-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">Step 1 of 3</span>
+        <div class="w-32 h-2 rounded-full bg-surface-container overflow-hidden">
+          <div id="step-bar" class="h-full w-1/3 bg-primary rounded-full transition-all duration-surface-enter"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Step Container -->
+    <main class="my-auto py-gutter-xl">
+      <!-- Step 1: Wedding Basics -->
+      <section id="step-1" class="bg-surface-container-lowest rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-gold-subtle text-on-muted-gold font-label text-label-sm">Wedding Workspace</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface mt-gutter-sm">Tell us about the wedding</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">You can update any of these details later in Settings.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Partner 1 name</span>
+            <input type="text" value="Aarav Sharma" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Partner 2 name</span>
+            <input type="text" value="Meera Verma" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Main wedding date</span>
+            <input type="date" value="2026-11-14" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">City &amp; Venue</span>
+            <input type="text" value="The Grand Palace, Jaipur" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md">
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Preferred interface language</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="min-h-[44px] rounded-lg bg-soft-sage text-on-soft-sage font-label text-label-lg border border-primary">English</button>
+            <button type="button" class="min-h-[44px] rounded-lg bg-surface text-on-surface font-label text-label-lg">हिन्दी (Hindi)</button>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-gutter-sm">
+          <button type="button" id="to-step-2" class="min-h-[48px] px-gutter-xl rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Continue to family invites</button>
+        </div>
+      </section>
+
+      <!-- Step 2: Invite Partner & Family Managers -->
+      <section id="step-2" class="hidden bg-surface-container-lowest rounded-xl p-gutter-xl flex-col gap-gutter-lg">
+        <div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-soft-sage text-on-soft-sage font-label text-label-sm">Collaboration</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface mt-gutter-sm">Invite your partner &amp; family</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Admins have full control; Managers help organize guests, events, expenses, and photos.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Partner email (joins as Admin)</span>
+            <input type="email" placeholder="meera.verma@example.in" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Family member emails (join as Managers)</span>
+            <input type="text" placeholder="rajesh.sharma@example.in, sunita.sharma@example.in" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md">
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between pt-gutter-sm">
+          <button type="button" id="back-to-1" class="min-h-[44px] px-gutter-lg rounded-full bg-surface text-on-surface font-label text-label-md">Back</button>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" id="skip-to-3" class="min-h-[44px] px-gutter-lg rounded-full text-on-surface-variant font-label text-label-md">Skip for now</button>
+            <button type="button" id="to-step-3" class="min-h-[48px] px-gutter-xl rounded-full bg-primary text-on-primary font-label text-label-lg">Send invites &amp; finish</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Complete -->
+      <section id="step-3" class="hidden bg-surface-container-lowest rounded-xl p-gutter-xl text-center flex-col items-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-success-container text-on-success-container">
+          <span class="material-symbols-outlined text-[32px]" aria-hidden="true">celebration</span>
+        </span>
+        <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">Aarav &amp; Meera’s workspace is ready</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-md">
+          Your unique website URL <strong>wedora.in/aarav-and-meera</strong> is reserved. Start by adding your first event or importing your guest list.
+        </p>
+        <button type="button" class="min-h-[48px] px-gutter-xl mt-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg">Open wedding dashboard</button>
+      </section>
+    </main>
+
+    <footer class="text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Timezone: Asia/Kolkata • Currency: INR (₹)</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var s1 = document.getElementById('step-1');
+      var s2 = document.getElementById('step-2');
+      var s3 = document.getElementById('step-3');
+      var label = document.getElementById('step-label');
+      var bar = document.getElementById('step-bar');
+      function go(step) {
+        [s1, s2, s3].forEach(function (el) { el.classList.add('hidden'); el.classList.remove('flex'); });
+        var target = step === 1 ? s1 : step === 2 ? s2 : s3;
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+        if (label) label.textContent = 'Step ' + step + ' of 3';
+        if (bar) bar.style.width = step === 1 ? '33.3%' : step === 2 ? '66.6%' : '100%';
+      }
+      document.getElementById('to-step-2').addEventListener('click', function () { go(2); });
+      document.getElementById('back-to-1').addEventListener('click', function () { go(1); });
+      document.getElementById('skip-to-3').addEventListener('click', function () { go(3); });
+      document.getElementById('to-step-3').addEventListener('click', function () { go(3); });
+    })();
+  </script>
+
+
+</body></html>

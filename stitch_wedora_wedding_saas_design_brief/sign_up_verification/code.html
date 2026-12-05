@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Wedora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#343B35',
+        'on-primary': '#FFFFFF',
+        'surface': '#F7F3EB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F0E8',
+        'surface-container': '#E6E2DA',
+        'on-surface': '#343B35',
+        'on-surface-variant': '#596059',
+        'outline': '#727972',
+        'outline-variant': '#E6E2DA',
+        'soft-sage': '#DCE7DA',
+        'on-soft-sage': '#141E16',
+        'sage-subtle': '#E9F4E7',
+        'blush-pink': '#EAD5D2',
+        'on-blush-pink': '#241917',
+        'blush-subtle': '#FFEDEA',
+        'muted-lavender': '#D9D8E8',
+        'on-muted-lavender': '#1A1B26',
+        'lavender-subtle': '#F0EFFF',
+        'muted-gold': '#C5A978',
+        'on-muted-gold': '#271900',
+        'gold-subtle': '#FFEFD7',
+        'success': '#296B3C',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCB',
+        'on-success-container': '#00210B',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12 bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Editorial Visual Panel -->
+    <aside class="hidden lg:flex lg:col-span-6 relative min-h-[1024px] items-end p-gutter-xl overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrJ2519x5paoY1ufV2iGvXJbGbs7Pbto1IzJT_GLYkgyBVQyRWEwDouQjloJzV0BzlJI3qLUlHkrnfEncbLfAKdv0KfAVRLF0G5TZ82yLVgzQWHNw70wARCzte45iXlEcvFE8-IxryHSGOuh65WhtEWIAQ3L-_rq3uia-a6rx9S-S59I1xyhKLoGKUVm-seCqeuMxQX1YakOpJGWEwunX3AT8noJ6-PsRb3FbEKuhxAx5TxJ_OekP9Ig" alt="Heritage wedding venue courtyard" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/55 to-primary/15"></div>
+      <div class="relative z-10 max-w-lg flex flex-col gap-gutter-sm text-on-primary">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">One Workspace • Both Families</span>
+        <h2 data-design-text-token="display-md" class="font-display text-display-md">Start your wedding workspace in under two minutes.</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md">Invite your partner as Admin and parents as Managers with clear, simple controls.</p>
+      </div>
+    </aside>
+
+    <!-- Right Sign Up & Verification Panel -->
+    <main class="lg:col-span-6 flex flex-col justify-between p-gutter-xl">
+      <header class="flex items-center justify-between">
+        <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Wedora</span>
+        <div class="inline-flex items-center p-1 rounded-full bg-surface-container-lowest">
+          <button type="button" class="px-gutter-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">EN</button>
+          <button type="button" class="px-gutter-md py-1 rounded-full text-on-surface-variant font-label text-label-sm">हिन्दी</button>
+        </div>
+      </header>
+
+      <div class="w-full max-w-md mx-auto my-auto py-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Sign Up Form -->
+        <div id="signup-view" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">Create account</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Register to create your wedding workspace or join a family invite</p>
+          </div>
+
+          <form id="signup-form" class="bg-surface-container-lowest rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full name</span>
+              <input type="text" placeholder="e.g. Aarav Sharma" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md focus:ring-2 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email address</span>
+              <input type="email" placeholder="aarav.sharma@example.in" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md focus:ring-2 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Create password</span>
+              <input type="password" placeholder="At least 8 characters" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md focus:ring-2 focus:ring-primary">
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[48px] mt-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">Create account</span>
+            </button>
+          </form>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-center">
+            Already have an account? <a href="#login" class="font-label text-label-md text-on-surface underline underline-offset-4">Sign in</a>
+          </p>
+        </div>
+
+        <!-- Email Verification View -->
+        <div id="verify-view" class="hidden bg-surface-container-lowest rounded-xl p-gutter-xl text-center flex-col items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-soft-sage text-on-soft-sage">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">mark_email_unread</span>
+          </span>
+          <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Check your email</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            We sent a verification link to <strong>aarav.sharma@example.in</strong>. Click it to verify your account and set up your wedding workspace.
+          </p>
+          <div class="flex flex-col gap-gutter-sm w-full pt-gutter-sm">
+            <button type="button" class="w-full min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg">Continue to setup</button>
+            <button type="button" class="w-full min-h-[44px] rounded-full bg-surface text-on-surface font-label text-label-md">Resend verification email</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="text-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">One wedding workspace per account in V1 • Private &amp; isolated</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('signup-form');
+      var signup = document.getElementById('signup-view');
+      var verify = document.getElementById('verify-view');
+      if (form && signup && verify) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          signup.classList.add('hidden');
+          verify.classList.remove('hidden');
+          verify.classList.add('flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

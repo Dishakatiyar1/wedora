@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Photos — Aarav &amp; Meera | Wedora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#343B35',
+        'on-primary': '#FFFFFF',
+        'surface': '#F7F3EB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F0E8',
+        'surface-container': '#E6E2DA',
+        'on-surface': '#343B35',
+        'on-surface-variant': '#596059',
+        'outline': '#727972',
+        'outline-variant': '#E6E2DA',
+        'soft-sage': '#DCE7DA',
+        'on-soft-sage': '#141E16',
+        'sage-subtle': '#E9F4E7',
+        'blush-pink': '#EAD5D2',
+        'on-blush-pink': '#241917',
+        'blush-subtle': '#FFEDEA',
+        'muted-lavender': '#D9D8E8',
+        'on-muted-lavender': '#1A1B26',
+        'lavender-subtle': '#F0EFFF',
+        'muted-gold': '#C5A978',
+        'on-muted-gold': '#271900',
+        'gold-subtle': '#FFEFD7',
+        'success': '#296B3C',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCB',
+        'on-success-container': '#00210B',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-surface px-gutter-md py-gutter-lg gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="text-center flex flex-col items-center gap-gutter-xs pt-gutter-sm">
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-blush-pink text-on-blush-pink font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_a_photo</span>
+        <span data-design-text-token="label-sm">Guest Photo Share</span>
+      </span>
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface mt-gutter-xs">Aarav <em class="italic">&amp;</em> Meera</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Share your favourite moments from Jaipur</p>
+    </header>
+
+    <main class="bg-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Which ceremony?</span>
+        <select class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md">
+          <option>Haldi Ceremony</option>
+          <option>Mehendi Afternoon</option>
+          <option>Sangeet Night</option>
+          <option>Wedding Ceremony</option>
+          <option>Grand Reception</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Your name (optional)</span>
+        <input type="text" placeholder="e.g. Priya Singh" class="w-full min-h-[44px] px-gutter-md rounded-lg bg-surface border-0 text-on-surface font-body text-body-md">
+      </label>
+
+      <!-- Tap to Upload Zone -->
+      <div class="rounded-xl bg-surface p-gutter-xl text-center flex flex-col items-center gap-gutter-sm border-2 border-dashed border-outline-variant">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-soft-sage text-on-soft-sage">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_upload</span>
+        </span>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tap to choose photos</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">JPG or PNG up to 15 MB each</p>
+      </div>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] rounded-full bg-primary text-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Upload photos</span>
+      </button>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+        Photos stay private until approved by the couple or family managers.
+      </p>
+    </main>
+  </div>
+
+
+</body></html>

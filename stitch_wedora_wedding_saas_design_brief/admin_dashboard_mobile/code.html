@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview (Mobile) — Aarav &amp; Meera | Wedora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#343B35',
+        'on-primary': '#FFFFFF',
+        'surface': '#F7F3EB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F0E8',
+        'surface-container': '#E6E2DA',
+        'on-surface': '#343B35',
+        'on-surface-variant': '#596059',
+        'outline': '#727972',
+        'outline-variant': '#E6E2DA',
+        'soft-sage': '#DCE7DA',
+        'on-soft-sage': '#141E16',
+        'sage-subtle': '#E9F4E7',
+        'blush-pink': '#EAD5D2',
+        'on-blush-pink': '#241917',
+        'blush-subtle': '#FFEDEA',
+        'muted-lavender': '#D9D8E8',
+        'on-muted-lavender': '#1A1B26',
+        'lavender-subtle': '#F0EFFF',
+        'muted-gold': '#C5A978',
+        'on-muted-gold': '#271900',
+        'gold-subtle': '#FFEFD7',
+        'success': '#296B3C',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCB',
+        'on-success-container': '#00210B',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-surface pb-[92px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sleek Minimal Mobile Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-container-lowest text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <div>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface block">Wedora</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Aarav &amp; Meera</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-gold-subtle text-on-muted-gold font-label text-label-sm tabular-nums">
+          <span data-design-text-token="label-sm">43d left</span>
+        </span>
+        <div class="w-10 h-10 rounded-full bg-blush-pink text-on-blush-pink flex items-center justify-center font-label text-label-md">
+          <span data-design-text-token="label-md">AS</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-lg">
+      <!-- Greeting -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-on-surface">Namaste, <em class="italic">Aarav &amp; Meera</em></h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">14 Nov 2026 • The Grand Palace, Jaipur</p>
+      </section>
+
+      <!-- Pill Quick Actions -->
+      <section aria-label="Quick actions" class="grid grid-cols-2 gap-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg">Add guest</span>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-soft-sage text-on-soft-sage font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg">Website</span>
+        </button>
+      </section>
+
+      <!-- RSVP Segmented Bento -->
+      <article class="bg-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant block">Confirmed guests</span>
+            <span data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-on-surface tabular-nums">248 <span class="font-body text-body-md text-on-surface-variant">/ 320</span></span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded-full tabular-nums">46 pending</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden flex gap-0.5">
+          <div class="h-full w-[77.5%] bg-success rounded-l-full"></div>
+          <div class="h-full w-[14.5%] bg-warning"></div>
+          <div class="h-full w-[8%] bg-error rounded-r-full"></div>
+        </div>
+      </article>
+
+      <!-- Budget Bento -->
+      <article class="bg-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Expenses spent</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">74% of ₹25,00,000</span>
+        </div>
+        <p data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface tabular-nums">₹18,40,000</p>
+        <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" aria-label="Budget spent 74%">
+          <div class="h-full w-[74%] bg-primary rounded-full"></div>
+        </div>
+      </article>
+
+      <!-- Upcoming Celebrations -->
+      <section class="bg-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Upcoming events</h2>
+          <a href="#events" class="font-label text-label-md text-on-surface underline underline-offset-4">
+            <span data-design-text-token="label-md">All 5</span>
+          </a>
+        </header>
+        <div class="flex flex-col divide-y divide-outline-variant">
+          <article class="py-gutter-sm first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9r3wZAXh5IyB3h5fiuItjuAaBg40fLSI7zev3o0rteqyMnzUZugdK9JrBOPabWqFW0lzd_vNkfA8ZybkDJlgMsSQB4Hg12N9tNOLzwM5A6X8srFuFgiB2A3kOC6Rc8i_iqBPjpTBSxh5ZKwL3DVlMPyXkfBbeVuWuxpC9YkAiaL3UKCY8aL67JDOGV4WextD0bKi0YpNhClcRWepYZMdunQMtgZFFdvsafrXydmg2-JxXFE017U6JHhpw" alt="Haldi Ceremony" class="w-11 h-11 rounded-lg object-cover shrink-0">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Haldi Ceremony</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">12 Nov • 10:30 AM</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </article>
+
+          <article class="py-gutter-sm first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgow__tWPfRmXGjfk-b470DxYfgvGYa0X6efJpqwWLpvDmoPCDHqaqIQp6HJeBofeCpd3tO71JTT4RtmZUrC3xDUIyvVvGkAjeu9LY3Spb6UNz4jPRvIcfVvY_WFdVwkf3M5yoEx4u-PEjCJlmF9qDAcjkZPH9Wte1T2CXzBSZI8XMu50HsnKI0WhTAYgiABDl-0ADBzuHnMSyihCeMklru9fu75rdw5_SnzfjXHwkqn1fPDfsaMVVmw" alt="Sangeet Night" class="w-11 h-11 rounded-lg object-cover shrink-0">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sangeet Night</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">13 Nov • 7:00 PM</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Mobile Dock -->
+    <nav aria-label="Mobile navigation" class="fixed bottom-3 inset-x-3 z-20 bg-surface-container-lowest border border-outline-variant rounded-full px-gutter-sm py-gutter-xs grid grid-cols-5 gap-gutter-xs shadow-md">
+      <a href="#overview" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] rounded-full bg-primary text-on-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Overview</span>
+      </a>
+      <a href="#guests" class="flex flex-col items-center justify-center min-h-[48px] rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Guests</span>
+      </a>
+      <a href="#events" class="flex flex-col items-center justify-center min-h-[48px] rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Events</span>
+      </a>
+      <a href="#expenses" class="flex flex-col items-center justify-center min-h-[48px] rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Budget</span>
+      </a>
+      <a href="#more" class="flex flex-col items-center justify-center min-h-[48px] rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

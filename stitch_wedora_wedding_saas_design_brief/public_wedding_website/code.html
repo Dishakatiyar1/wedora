@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aarav &amp; Meera — Wedding Website | Wedora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#343B35',
+        'on-primary': '#FFFFFF',
+        'surface': '#F7F3EB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F0E8',
+        'surface-container': '#E6E2DA',
+        'on-surface': '#343B35',
+        'on-surface-variant': '#596059',
+        'outline': '#727972',
+        'outline-variant': '#E6E2DA',
+        'soft-sage': '#DCE7DA',
+        'on-soft-sage': '#141E16',
+        'sage-subtle': '#E9F4E7',
+        'blush-pink': '#EAD5D2',
+        'on-blush-pink': '#241917',
+        'blush-subtle': '#FFEDEA',
+        'muted-lavender': '#D9D8E8',
+        'on-muted-lavender': '#1A1B26',
+        'lavender-subtle': '#F0EFFF',
+        'muted-gold': '#C5A978',
+        'on-muted-gold': '#271900',
+        'gold-subtle': '#FFEFD7',
+        'success': '#296B3C',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCB',
+        'on-success-container': '#00210B',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Floating Editorial Top Nav -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-gutter-xl py-gutter-md">
+      <div class="max-w-[1200px] mx-auto flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="font-display text-title-lg text-on-surface">
+          <span data-design-text-token="title-lg">Aarav <em class="italic">&amp;</em> Meera</span>
+        </a>
+        <nav aria-label="Wedding website sections" class="hidden md:flex items-center gap-gutter-lg bg-surface-container-lowest px-gutter-lg py-gutter-xs rounded-full">
+          <a href="#welcome" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-gutter-xs">Story</a>
+          <a href="#events" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-gutter-xs">Schedule</a>
+          <a href="#venue" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-gutter-xs">Venue</a>
+          <a href="#gallery" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-gutter-xs">Gallery</a>
+        </nav>
+        <a href="#rsvp" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Confirm RSVP</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Editorial Split Hero -->
+    <section id="top" class="max-w-[1200px] w-full mx-auto px-gutter-xl pt-gutter-md pb-section">
+      <div class="relative w-full min-h-[560px] rounded-xl overflow-hidden flex items-end">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRgy6pn7bT6-yZi9I8ZT-cJSu3iZGnCCZu7QR39f7FIPi2niGWGd1xKmhQ__ZiEaYPM1vogMfBhNwMIYcrBWEJiUOIVCbXsEUi_VkpYKZAk1yvXyFUX-ZP_r-vGu0v9DPaHPMzcX_N03AJOxvajLUprGeSfxWVQryVBw4Cvxyh2lL2J-Nil7GjzOUn5dd183J9Z8TkaP8J-47pajGbOO4DiRGH9Gp45e-2gk9MtjW0YeoIWjM" alt="Aarav and Meera at The Grand Palace in Jaipur" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/70 to-primary/20"></div>
+        <div class="relative z-10 w-full p-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary uppercase tracking-wider">Together with their families</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary">Aarav <em class="italic">&amp;</em> Meera</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary tabular-nums">12 – 14 November 2026 • The Grand Palace, Jaipur</p>
+          </div>
+          <div class="flex items-center gap-gutter-md bg-surface-container-lowest px-gutter-lg py-gutter-md rounded-xl">
+            <div class="text-center">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface tabular-nums block">43</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Days</span>
+            </div>
+            <span class="text-outline-variant">|</span>
+            <div class="text-center">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface tabular-nums block">14</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Hours</span>
+            </div>
+            <span class="text-outline-variant">|</span>
+            <div class="text-center">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface tabular-nums block">26</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Mins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-[1200px] w-full mx-auto px-gutter-xl pb-section flex flex-col gap-section">
+      <!-- Welcome Editorial Statement -->
+      <section id="welcome" class="max-w-prose mx-auto text-center flex flex-col items-center gap-gutter-md">
+        <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-gold-subtle text-on-muted-gold font-label text-label-sm">
+          <span data-design-text-token="label-sm">Jaipur • 2026</span>
+        </span>
+        <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">With joy in our hearts</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+          The Sharma and Verma families warmly invite you to join us in Jaipur as Aarav and Meera begin their life together. Your presence and blessings mean the world to us.
+        </p>
+      </section>
+
+      <!-- Editorial Celebration Timeline (No boxy grids) -->
+      <section id="events" class="bg-surface-container-lowest rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">Celebration Schedule</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Three days of music, traditions, and shared meals</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">5 Events • 12–14 Nov</span>
+        </header>
+
+        <div class="flex flex-col divide-y divide-outline-variant">
+          <article class="py-gutter-lg first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <div class="md:col-span-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-muted-gold bg-gold-subtle px-gutter-md py-gutter-xs rounded-full tabular-nums">12 Nov • 10:30 AM</span>
+            </div>
+            <div class="md:col-span-5">
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Haldi Ceremony</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Poolside Lawn</p>
+            </div>
+            <div class="md:col-span-4 md:text-right">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Yellow &amp; Ivory traditional attire</span>
+            </div>
+          </article>
+
+          <article class="py-gutter-lg first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <div class="md:col-span-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-soft-sage bg-soft-sage px-gutter-md py-gutter-xs rounded-full tabular-nums">12 Nov • 4:00 PM</span>
+            </div>
+            <div class="md:col-span-5">
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Mehendi Afternoon</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Verandah Courtyard</p>
+            </div>
+            <div class="md:col-span-4 md:text-right">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pastel festive wear</span>
+            </div>
+          </article>
+
+          <article class="py-gutter-lg first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <div class="md:col-span-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-muted-lavender bg-muted-lavender px-gutter-md py-gutter-xs rounded-full tabular-nums">13 Nov • 7:00 PM</span>
+            </div>
+            <div class="md:col-span-5">
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Sangeet Night</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Darbar Hall</p>
+            </div>
+            <div class="md:col-span-4 md:text-right">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Evening Indian &amp; Indo-western</span>
+            </div>
+          </article>
+
+          <article class="py-gutter-lg first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <div class="md:col-span-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-blush-pink bg-blush-pink px-gutter-md py-gutter-xs rounded-full tabular-nums">14 Nov • 4:30 PM</span>
+            </div>
+            <div class="md:col-span-5">
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Wedding Ceremony</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Royal Courtyard</p>
+            </div>
+            <div class="md:col-span-4 md:text-right">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Baraat followed by Pheras</span>
+            </div>
+          </article>
+
+          <article class="py-gutter-lg first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <div class="md:col-span-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface bg-surface-container-low px-gutter-md py-gutter-xs rounded-full tabular-nums">14 Nov • 8:00 PM</span>
+            </div>
+            <div class="md:col-span-5">
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Grand Reception</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Palace Gardens</p>
+            </div>
+            <div class="md:col-span-4 md:text-right">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dinner &amp; blessings</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Venue & Livestream Bento -->
+      <section id="venue" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <div class="lg:col-span-7 bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrJ2519x5paoY1ufV2iGvXJbGbs7Pbto1IzJT_GLYkgyBVQyRWEwDouQjloJzV0BzlJI3qLUlHkrnfEncbLfAKdv0KfAVRLF0G5TZ82yLVgzQWHNw70wARCzte45iXlEcvFE8-IxryHSGOuh65WhtEWIAQ3L-_rq3uia-a6rx9S-S59I1xyhKLoGKUVm-seCqeuMxQX1YakOpJGWEwunX3AT8noJ6-PsRb3FbEKuhxAx5TxJ_OekP9Ig" alt="The Grand Palace courtyard in Jaipur" class="w-full h-64 object-cover">
+          <div class="p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">The Grand Palace, Jaipur</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Bhawani Singh Road, Rambagh, Jaipur, Rajasthan 302005</p>
+            </div>
+            <a href="#maps" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-soft-sage text-on-soft-sage font-label text-label-lg hover:bg-sage-subtle">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions</span>
+              <span data-design-text-token="label-lg">Open Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-blush-pink rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface font-label text-label-sm self-start">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">live_tv</span>
+              <span data-design-text-token="label-sm">YouTube Livestream</span>
+            </span>
+            <h3 data-design-text-token="headline-md" class="font-display text-headline-md text-on-blush-pink">Joining us from afar?</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-blush-pink">
+              The Wedding Ceremony will be streamed live on 14 Nov 2026 starting at 4:00 PM IST for loved ones unable to travel to Jaipur.
+            </p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-container-lowest flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Announcement: Shuttle timings updated</span>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">campaign</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Photo Gallery Bento -->
+      <section id="gallery" class="flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">Moments &amp; Memories</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Share candid photos using your personal invitation link</p>
+          </div>
+          <a href="#upload" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-soft-sage hover:text-on-soft-sage">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_a_photo</span>
+            <span data-design-text-token="label-lg">Upload photos</span>
+          </a>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9r3wZAXh5IyB3h5fiuItjuAaBg40fLSI7zev3o0rteqyMnzUZugdK9JrBOPabWqFW0lzd_vNkfA8ZybkDJlgMsSQB4Hg12N9tNOLzwM5A6X8srFuFgiB2A3kOC6Rc8i_iqBPjpTBSxh5ZKwL3DVlMPyXkfBbeVuWuxpC9YkAiaL3UKCY8aL67JDOGV4WextD0bKi0YpNhClcRWepYZMdunQMtgZFFdvsafrXydmg2-JxXFE017U6JHhpw" alt="Haldi celebration decor" class="md:col-span-7 w-full h-80 object-cover rounded-xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgow__tWPfRmXGjfk-b470DxYfgvGYa0X6efJpqwWLpvDmoPCDHqaqIQp6HJeBofeCpd3tO71JTT4RtmZUrC3xDUIyvVvGkAjeu9LY3Spb6UNz4jPRvIcfVvY_WFdVwkf3M5yoEx4u-PEjCJlmF9qDAcjkZPH9Wte1T2CXzBSZI8XMu50HsnKI0WhTAYgiABDl-0ADBzuHnMSyihCeMklru9fu75rdw5_SnzfjXHwkqn1fPDfsaMVVmw" alt="Sangeet evening lights" class="md:col-span-5 w-full h-80 object-cover rounded-xl">
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest py-gutter-xl px-gutter-xl text-center">
+      <p data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Aarav &amp; Meera • 14 Nov 2026</p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Hosted with love on Wedora</p>
+    </footer>
+  </div>
+
+
+</body></html>
