@@ -13,7 +13,9 @@ This log records scaffolding choices and open questions from the product, archit
 | Private API paths | `/api/v1/workspaces/[workspaceId]/...` | API design endpoint catalogue |
 | API separation | `/api/auth/`, `/api/v1/public/`, `/api/v1/guest-access/`, `/api/v1/vendors/`, and workspace-scoped routes | Better Auth and API design |
 | Module service ownership | Business rules belong to the relevant domain module. Shared `src/server/services/` is reserved for cross-cutting orchestration, not duplicate domain services. | Keeps route handlers thin and avoids duplicate business logic |
-| Schema/auth implementation | Deferred | Phase 1 explicitly prohibits models, migrations, database connections, and authentication implementation |
+| Database provider type | PostgreSQL with Prisma ORM 7 | PRD and system architecture |
+| Initial persistence | Better Auth tables plus wedding workspace, membership and workspace-invitation models; Prisma migration created but not applied | `docs/DATABASE_SETUP.md` |
+| Authentication persistence | Better Auth Prisma adapter and App Router handler are configured; the sign-in/sign-up UI remains unconnected | Better Auth integration baseline |
 
 ## Open decisions
 
@@ -39,7 +41,7 @@ The architecture document shows an abbreviated route tree, while the API design 
 
 ### Provider choices
 
-Database hosting, email, object storage, and application hosting remain candidates in the architecture document. Environment variable names are provider-neutral where possible; choose providers and confirm their required configuration before integration.
+Database hosting, email, object storage, and application hosting remain provider choices. Neon is documented as the suggested simplest hosted PostgreSQL option, but no provider account or connection string has been selected. Email, object storage, and application hosting also remain undecided.
 
 ## Module boundaries
 

@@ -1,5 +1,4 @@
-/**
- * Better Auth App Router handler location.
- * The handler is intentionally not configured in the scaffolding phase.
- */
-export {};
+import { toNextJsHandler } from "better-auth/next-js";
+import { auth } from "@/lib/auth";
+
+export const { GET, POST } = toNextJsHandler(auth);

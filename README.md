@@ -1,17 +1,17 @@
 # Wedora
 
-Wedora is a planned wedding management platform for couples, families, and guests. This repository currently contains the project scaffold only; product workflows and services have not been implemented.
+Wedora is a wedding planning platform for couples, families, and guests. The public site and sample dashboard are UI prototypes; product workflows are still being implemented. PostgreSQL, Prisma, and Better Auth now have an initial persistence foundation.
 
 ## Technology
 
 - Next.js App Router and TypeScript
 - Tailwind CSS
-- PostgreSQL and Prisma (planned)
-- Better Auth (planned)
+- PostgreSQL and Prisma 7
+- Better Auth with Prisma persistence
 - Zod and React Hook Form (planned)
 - shadcn/ui (planned)
 
-The framework dependencies already present are listed in `package.json`. No new packages were added for this scaffold.
+The dependency versions are listed in `package.json`.
 
 ## Architecture
 
@@ -22,7 +22,7 @@ Private REST resources are workspace-scoped under `/api/v1/workspaces/[workspace
 ## Project structure
 
 - `docs/` — product, architecture, database, API, and decision documents.
-- `prisma/` — future Prisma schema and migrations; no models or migrations exist yet.
+- `prisma/` — PostgreSQL schema and initial auth/workspace migration.
 - `public/` — static, non-sensitive assets only. Private guest uploads will use object storage.
 - `src/app/` — Next.js route and layout entry points. Current route files are placeholders.
 - `src/components/` — shared UI, layout, and form components when UI work begins.
@@ -34,9 +34,9 @@ Private REST resources are workspace-scoped under `/api/v1/workspaces/[workspace
 
 ## Environment setup
 
-Copy `.env.example` to `.env.local` when beginning work that needs external services, then fill in values from the selected providers. The example contains variable names and blank secret values only. Never commit `.env.local` or real credentials.
+Follow [Database setup](docs/DATABASE_SETUP.md) to create a PostgreSQL database and configure `.env.local`, including Resend for password reset email. Keep database credentials, email keys, and auth secrets out of Git and chat.
 
-The future Prisma client integration point is `src/lib/prisma.ts`, with schema and migrations under root-level `prisma/`. Better Auth configuration will live in `src/lib/auth.ts` and its App Router handler at `src/app/api/auth/[...all]/route.ts`. These are placeholders and do not connect to a database or provide authentication.
+`src/lib/prisma.ts` creates the server-only Prisma client. Better Auth is configured in `src/lib/auth.ts` and mounted at `/api/auth/[...all]`. Sign-up, sign-in, and password reset use Better Auth; reset email delivery uses Resend when its environment values are configured.
 
 ## Development commands
 
@@ -44,6 +44,8 @@ Use Node.js compatible with the installed Next.js version and npm:
 
 ```bash
 npm install
+npm run db:generate
+npm run db:migrate -- --name init
 npm run dev
 ```
 
@@ -55,4 +57,4 @@ npm run typecheck
 npm run build
 ```
 
-The root page is only a scaffold marker. It does not represent a working dashboard or product feature.
+The initial database migration stores authentication accounts, sessions, verification records, wedding workspaces, memberships, and workspace invitations. Other product-domain tables and workflows will be added in later implementation phases.

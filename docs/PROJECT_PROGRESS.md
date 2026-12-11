@@ -1,6 +1,6 @@
 # Wedora Project Progress and Handoff
 
-**Last updated:** 2026-12-10  
+**Last updated:** 2026-12-11
 **Purpose:** Durable handoff for a new AI tool, chat, or developer session.
 
 Do not rely on the previous chat for project context. Start with this file and the linked source documents. No credentials or API keys belong in this file or in the repository.
@@ -16,9 +16,9 @@ Wedora has a product and architecture planning baseline, a Next.js repository sc
 | Repository | Next.js App Router + TypeScript scaffold. |
 | Public product page | Implemented at `/`; directs visitors to demo and account screens. |
 | Demo dashboard | Implemented at `/demo` with synthetic sample wedding data; no sign-in or persistence. |
-| Sign-up, sign-in, password reset | Responsive UI at `/sign-up`, `/sign-in`, `/forgot-password`; submits explicitly report that account access is not configured and do not send/save form data. |
-| Prisma schema and migrations | Not implemented; schema file is a placeholder. |
-| Authentication | Not implemented; Better Auth files are integration placeholders only. UI is not an auth integration. |
+| Sign-up, sign-in, password reset | Responsive UI at `/sign-up`, `/sign-in`, `/forgot-password`; these screens remain disconnected placeholders and do not send/save form data. |
+| Prisma schema and migrations | Prisma ORM 7 schema and initial migration exist for Better Auth plus workspaces, memberships, and workspace invitations. Apply the migration after the Neon database URL and DNS connection are working. |
+| Authentication | Better Auth is configured with the Prisma adapter and mounted at `/api/auth/[...all]`. Sign-up, sign-in, forgot-password, and reset-password forms call the auth API. Password-reset email uses Resend; delivery requires a Resend key and verified sender in `.env.local`. A working database is still required for auth requests. |
 | Google Stitch | Private project and 18 screens are available through the configured Stitch MCP API key. Designs are not wired into the application. |
 | Tests | No test framework or test cases are present. |
 
@@ -32,11 +32,11 @@ The intended architecture is a modular monolith using Next.js route handlers for
 
 - Framework versions currently declared in `package.json`: Next.js 16.5.0, React 19.3.1, and TypeScript 5.x. Tailwind CSS is present; the README lists PostgreSQL/Prisma, Better Auth, Zod, React Hook Form, and shadcn/ui as planned.
 - `src/app/page.tsx` renders the public product page; `src/app/demo/page.tsx` renders a sample dashboard. Auth screens are under `src/app/(auth)/`.
-- `src/lib/auth.ts` and `src/lib/prisma.ts` are comments-only integration points.
-- `prisma/schema.prisma` contains a placeholder comment; there are no models or migrations.
+- `src/lib/auth.ts` and `src/lib/prisma.ts` configure Better Auth persistence and the server-only Prisma client.
+- `prisma/schema.prisma` contains auth and initial workspace models; `prisma/migrations/202612110001_init/` is ready to apply.
 - `src/app/api/` contains route placeholders and README files describing future API boundaries; no product API behavior is implemented.
 - English and Hindi message catalog paths exist, but locale routing and runtime translation behavior are undecided.
-- `.env.example` has blank placeholders. No database, email, storage, or hosting provider has been selected and integrated.
+- `.env.example` documents the PostgreSQL, auth-secret, Resend email, and storage variables. Neon was selected by the user; verify its pooled/direct URLs and network DNS before applying the migration. Email delivery still needs the user's Resend account, API key, and verified sender domain.
 - `npm run typecheck`, `npm run lint`, and `npm run build` passed after the public/demo/auth UI work. No test suite exists.
 
 ### Existing working-tree changes to preserve
@@ -98,11 +98,12 @@ Resolve these in `docs/ARCHITECTURE_DECISIONS.md` before the relevant implementa
 
 ## Suggested next work
 
-1. Choose database and email providers; implement the schema and Better Auth integration before enabling real account actions.
-2. Add functional email verification and password reset, then connect the auth screens to session-aware routes.
-3. Build the private wedding workspace/onboarding and admin dashboard against the corresponding Stitch designs.
-4. Continue with guests/events/RSVP, invitations, expenses/tasks, vendors, public website, gallery/uploads, QR codes, and activity history.
-5. Reconcile the current UI with Stitch designs; the present public page and sample dashboard are independently designed and are not claimed to match Stitch.
+1. Confirm the Neon pooled/direct URLs and generated Better Auth secret in `.env.local`, then apply the initial migration using `docs/DATABASE_SETUP.md`.
+2. Create a Resend account, verify a sender domain, add `RESEND_API_KEY` and `EMAIL_FROM_ADDRESS` to `.env.local`, then verify password-reset email delivery.
+3. Add email verification and session-aware routes.
+4. Build the private wedding workspace/onboarding and admin dashboard against the corresponding Stitch designs.
+5. Continue with guests/events/RSVP, invitations, expenses/tasks, vendors, public website, gallery/uploads, QR codes, and activity history.
+6. Reconcile the current UI with Stitch designs; the present public page and sample dashboard are independently designed and are not claimed to match Stitch.
 
 ## Instructions for the next coding session
 

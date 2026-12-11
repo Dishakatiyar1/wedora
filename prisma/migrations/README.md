@@ -1,3 +1,3 @@
 # Prisma migrations
 
-Migration directories will be generated from reviewed Prisma schema changes. No database has been connected and no migrations have been created.
+`202612110001_init` creates the Better Auth persistence tables and the initial wedding workspace, membership, and invitation tables. Apply it to a configured PostgreSQL database with `npm run db:migrate -- --name init` during development or `npm run db:deploy` in a deployment environment.
