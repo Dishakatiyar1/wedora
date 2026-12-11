@@ -31,7 +31,6 @@ Private REST resources are workspace-scoped under `/api/v1/workspaces/[workspace
 - `src/server/` — server-only authorization and shared infrastructure boundaries.
 - `src/i18n/` — future English and Hindi message catalogs; locale routing is undecided.
 - `tests/` — future unit, integration, and end-to-end tests.
-- `stitch_wedora_wedding_saas_design_brief/` — supplied Stitch HTML references.
 
 ## Environment setup
 

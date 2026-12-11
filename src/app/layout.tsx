@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wedora",
-  description: "Project scaffold for the Wedora wedding management platform.",
+  title: "Wedora — A calmer way to plan your wedding",
+  description:
+    "Plan every celebration, guest, and detail together. Explore the Wedora sample dashboard without signing in.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
