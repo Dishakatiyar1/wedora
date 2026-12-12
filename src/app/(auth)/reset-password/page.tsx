@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ResetPasswordForm from "../reset-password-form";
 
 export const metadata: Metadata = { title: "Choose a new password | Wedora", robots: { index: false } };
+export const instant = false;
 
 export default async function ResetPasswordPage({
   searchParams,

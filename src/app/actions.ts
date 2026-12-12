@@ -1,9 +1,6 @@
-// app/actions.ts
 "use server";
-import { neon } from "@neondatabase/serverless";
+import { prisma } from "@/lib/prisma";
 
 export async function getData() {
-  const sql = neon(process.env.DATABASE_URL);
-  const data = await sql`...`;
-  return data;
+  return prisma.$queryRaw<Array<{ ok: number }>>`SELECT 1 AS ok`;
 }

@@ -2,7 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import PasswordInput from "./password-input";
+import { authErrorMessage } from "./auth-errors";
 import styles from "./auth.module.css";
 
 type Mode = "sign-up" | "sign-in" | "forgot-password";
@@ -10,14 +13,15 @@ type Mode = "sign-up" | "sign-in" | "forgot-password";
 const content = {
   "sign-up": { eyebrow: "YOUR WEDDING, YOUR WAY", title: "Create your account", intro: "Start a private space for your wedding plans.", action: "Create account" },
   "sign-in": { eyebrow: "WELCOME BACK", title: "Sign in to Wedora", intro: "Pick up where you left off with your plans.", action: "Sign in" },
-  "forgot-password": { eyebrow: "ACCOUNT HELP", title: "Reset your password", intro: "Enter your account email and we’ll send a reset link if an account matches.", action: "Send reset link" },
+  "forgot-password": { eyebrow: "ACCOUNT HELP", title: "Reset your password", intro: "Enter the email address on your Wedora account.", action: "Send reset link" },
 } as const;
 
-function errorMessage(error: unknown) {
-  return error instanceof Error ? error.message : "Something went wrong. Please try again.";
+export default function AuthForm({ mode }: { mode: Mode }) {
+  const pathname = usePathname();
+  return <AuthFormContent key={pathname} mode={mode} />;
 }
 
-export default function AuthForm({ mode }: { mode: Mode }) {
+function AuthFormContent({ mode }: { mode: Mode }) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -26,43 +30,64 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
+
     setMessage("");
     setError("");
     setPending(true);
 
     const form = new FormData(event.currentTarget);
     const email = String(form.get("email") ?? "").trim();
+    const name = String(form.get("name") ?? "").trim();
+    const password = String(form.get("password") ?? "");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      setError("Enter a valid email address (up to 254 characters).");
+      setPending(false);
+      return;
+    }
+    if (mode === "sign-up" && (name.length < 2 || name.length > 100)) {
+      setError("Enter your name using 2 to 100 characters.");
+      setPending(false);
+      return;
+    }
+    if (mode !== "forgot-password" && (password.length < (mode === "sign-up" ? 8 : 1) || password.length > 128)) {
+      setError(mode === "sign-up" ? "Choose a password between 8 and 128 characters." : "Enter your password.");
+      setPending(false);
+      return;
+    }
 
     try {
       if (mode === "forgot-password") {
-        const result = await authClient.requestPasswordReset({
-          email,
-          redirectTo: `${window.location.origin}/reset-password`,
+        const resetResponse = await fetch("/api/auth/password-reset/request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
         });
-        if (result.error) throw new Error(result.error.message);
-        setMessage("If an account matches that email, a password reset link is on its way.");
+        const reset = await resetResponse.json().catch(() => null);
+        if (!resetResponse.ok) throw new Error(reset?.error?.message || "We couldn’t send the reset email. Please try again shortly.");
+        setMessage(reset?.message || "The reset email was accepted by Gmail. Check your inbox and spam folder.");
         setComplete(true);
         return;
       }
 
-      const password = String(form.get("password") ?? "");
       if (mode === "sign-up") {
         const result = await authClient.signUp.email({
-          name: String(form.get("name") ?? "").trim(),
+          name,
           email,
           password,
         });
-        if (result.error) throw new Error(result.error.message);
+        if (result.error) throw result.error;
         setMessage("Your account is ready. Wedding workspace setup is the next step.");
         setComplete(true);
       } else {
         const result = await authClient.signIn.email({ email, password });
-        if (result.error) throw new Error(result.error.message);
+        if (result.error) throw result.error;
         setMessage("You’re signed in. The wedding workspace dashboard is still being built.");
         setComplete(true);
       }
     } catch (caught) {
-      setError(errorMessage(caught));
+      setError(authErrorMessage(caught, mode));
     } finally {
       setPending(false);
     }
@@ -72,20 +97,32 @@ export default function AuthForm({ mode }: { mode: Mode }) {
     <main className={styles.page}>
       <Link className={styles.brand} href="/">✳ <span>wedora</span></Link>
       <div className={styles.card}>
-        <div className={styles.mark}>✳</div>
+        <div className={styles.mark} aria-hidden="true">✳</div>
         <p className={styles.eyebrow}>{copy.eyebrow}</p>
         <h1>{copy.title}</h1>
         <p className={styles.intro}>{copy.intro}</p>
-        {!complete && <form onSubmit={handleSubmit}>
-          {mode === "sign-up" && <label>Your name<input name="name" autoComplete="name" placeholder="e.g. Aanya Sharma" required /></label>}
-          <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
-          {mode !== "forgot-password" && <label>Password<input name="password" type="password" autoComplete={mode === "sign-in" ? "current-password" : "new-password"} placeholder={mode === "sign-up" ? "At least 8 characters" : "Enter your password"} minLength={mode === "sign-up" ? 8 : undefined} required /></label>}
-          {error && <p className={styles.message} role="alert">{error}</p>}
-          <button className={styles.submit} type="submit" disabled={pending}>{pending ? "Please wait…" : copy.action} <span aria-hidden="true">→</span></button>
+        {!complete && <form onSubmit={handleSubmit} aria-busy={pending}>
+          {mode === "sign-up" && <label>Your name<input name="name" autoComplete="name" placeholder="e.g. Aanya Sharma" minLength={2} maxLength={100} required /></label>}
+          <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required /></label>
+          {mode !== "forgot-password" && <PasswordInput
+            label="Password"
+            name="password"
+            autoComplete={mode === "sign-in" ? "current-password" : "new-password"}
+            placeholder={mode === "sign-up" ? "At least 8 characters" : "Enter your password"}
+            minLength={mode === "sign-up" ? 8 : undefined}
+          />}
+          {error && <p className={styles.message} role="alert" aria-live="polite">{error}</p>}
+          <button className={styles.submit} type="submit" disabled={pending}>
+            {pending ? <><span className={styles.spinner} aria-hidden="true" />Please wait…</> : <>{copy.action}<span aria-hidden="true">→</span></>}
+          </button>
         </form>}
-        {complete && <p className={styles.message} role="status">{message}</p>}
+        {complete && <p className={styles.success} role="status" aria-live="polite">{message}</p>}
         {mode === "sign-in" && !complete && <Link className={styles.forgot} href="/forgot-password">Forgot password?</Link>}
-        <div className={styles.switcher}>{mode === "sign-up" ? <>Already have an account? <Link href="/sign-in">Sign in</Link></> : mode === "sign-in" || mode === "forgot-password" ? <>Remembered it? <Link href="/sign-in">Back to sign in</Link></> : null}</div>
+        <div className={styles.switcher}>
+          {mode === "sign-up" && <>Already have an account? <Link href="/sign-in">Sign in</Link></>}
+          {mode === "sign-in" && <>New to Wedora? <Link href="/sign-up">Create an account</Link></>}
+          {mode === "forgot-password" && <>Remembered your password? <Link href="/sign-in">Back to sign in</Link></>}
+        </div>
       </div>
       <p className={styles.demo}>Just looking around? <Link href="/demo">Explore the sample dashboard</Link></p>
       <p className={styles.privacy}>Your plans belong to you. We’ll never share your wedding details.</p>

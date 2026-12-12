@@ -128,6 +128,7 @@ export default function HomePage() {
             <Link href="#why-wedora">Why Wedora</Link>
             <Link href="#how-it-works">How it works</Link>
             <Link href="/sign-in">Sign in</Link>
+            <Link href="/sign-up">Create account</Link>
           </nav>
 
           <Link className={styles.headerCta} href="/demo">
@@ -374,7 +375,7 @@ export default function HomePage() {
             </details>
             <details>
               <summary>Can I start planning with Wedora today?<span>+</span></summary>
-              <p>The public sample dashboard is open to explore. To create a real wedding workspace, sign-up will be available when account setup is complete.</p>
+              <p>The public sample dashboard is open to explore, and you can create an account to get started. Wedding workspace setup is coming next.</p>
             </details>
           </div>
         </section>

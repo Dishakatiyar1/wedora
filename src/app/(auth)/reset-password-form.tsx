@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import PasswordInput from "./password-input";
+import { authErrorMessage } from "./auth-errors";
 import styles from "./auth.module.css";
 
 export default function ResetPasswordForm({ token }: { token: string }) {
@@ -13,13 +15,19 @@ export default function ResetPasswordForm({ token }: { token: string }) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    if (pending) return;
     setPending(true);
     const form = new FormData(event.currentTarget);
     const password = String(form.get("password") ?? "");
     const confirmation = String(form.get("confirmPassword") ?? "");
 
+    if (password.length < 8 || password.length > 128) {
+      setError("Choose a password between 8 and 128 characters.");
+      setPending(false);
+      return;
+    }
     if (password !== confirmation) {
-      setError("Those passwords do not match.");
+      setError("Those passwords do not match. Re-enter both password fields.");
       setPending(false);
       return;
     }
@@ -29,7 +37,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
       if (result.error) throw new Error(result.error.message);
       setComplete(true);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "The reset link may have expired. Request a new one and try again.");
+      setError(authErrorMessage(caught, "reset-password"));
     } finally {
       setPending(false);
     }
@@ -49,11 +57,13 @@ export default function ResetPasswordForm({ token }: { token: string }) {
         </> : !token ? <>
           <p className={styles.message} role="alert">This reset link is missing its token. Request a fresh link to continue.</p>
           <Link className={styles.submitLink} href="/forgot-password">Request a new link <span aria-hidden="true">→</span></Link>
-        </> : <form onSubmit={handleSubmit}>
-          <label>New password<input name="password" type="password" autoComplete="new-password" minLength={8} required /></label>
-          <label>Confirm new password<input name="confirmPassword" type="password" autoComplete="new-password" minLength={8} required /></label>
-          {error && <p className={styles.message} role="alert">{error}</p>}
-          <button className={styles.submit} type="submit" disabled={pending}>{pending ? "Please wait…" : "Update password"} <span aria-hidden="true">→</span></button>
+        </> : <form onSubmit={handleSubmit} aria-busy={pending}>
+          <PasswordInput label="New password" name="password" autoComplete="new-password" placeholder="8 to 128 characters" minLength={8} />
+          <PasswordInput label="Confirm new password" name="confirmPassword" autoComplete="new-password" placeholder="Enter the password again" minLength={8} />
+          {error && <p className={styles.message} role="alert" aria-live="polite">{error}</p>}
+          <button className={styles.submit} type="submit" disabled={pending}>
+            {pending ? <><span className={styles.spinner} aria-hidden="true" />Please wait…</> : <>Update password <span aria-hidden="true">→</span></>}
+          </button>
         </form>}
       </div>
       <p className={styles.privacy}>Your plans belong to you. We’ll never share your wedding details.</p>
