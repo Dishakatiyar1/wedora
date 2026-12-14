@@ -10,7 +10,19 @@ export function authErrorMessage(error: unknown, context: AuthContext) {
           ? String(error.message)
           : "";
   const message = rawMessage.toLowerCase();
+  const status = error && typeof error === "object" && "status" in error
+    ? Number(error.status)
+    : error && typeof error === "object" && "statusCode" in error
+      ? Number(error.statusCode)
+      : Number.NaN;
 
+  if (status >= 500) {
+    return "Wedora’s account service is temporarily unavailable. Please try again shortly.";
+  }
+
+  if (/\b(enotfound|eai_again|econnrefused|p1001|p1002)\b|database server.*unavailable|can.t reach database server|could not connect to (?:the )?database/.test(message)) {
+    return "Wedora can’t reach its database right now. Check your network connection and try again.";
+  }
   if (/failed to fetch|fetch failed|network|load failed|timed? ?out|connection/.test(message)) {
     return "We couldn’t reach Wedora. Check your internet connection and try again.";
   }

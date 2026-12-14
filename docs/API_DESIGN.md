@@ -97,6 +97,8 @@ Common status codes: 200, 201, 202, 204, 400, 401, 403, 404, 409, 422, 429 and 5
 
 | DELETE | /api/v1/workspaces/{workspaceId}/members/{membershipId} | Remove member with safeguards; Admin. |
 
+The first setup flow creates the signed-in user as the first Admin and sends the partner a seven-day Admin invitation. Admins can invite Managers from the wedding team; invitation links are single-use, hashed at rest, and only the invited email account can accept them. Email delivery failures leave a pending invitation that an Admin can resend. Admin memberships cannot be removed through the current member endpoint; Managers can be removed. Accepting a Manager invite never downgrades an existing Admin membership. Setup currently collects partner names, wedding date, city, venue, and partner email. The invite acceptance endpoint is `POST /api/v1/invitations/accept`.
+
 Invite acceptance requires the invited person to authenticate and accept a time-limited, single-use invitation. Do not allow another account to claim it.
 
 ## 4.3 Dashboard

@@ -6,6 +6,18 @@ describe("authErrorMessage", () => {
     expect(authErrorMessage(new Error("Failed to fetch"), "sign-in")).toMatch(/internet connection/i);
   });
 
+  it("explains when the database host cannot be reached", () => {
+    expect(authErrorMessage(new Error("getaddrinfo ENOTFOUND ep-example.aws.neon.tech"), "sign-in"))
+      .toMatch(/can’t reach its database/i);
+    expect(authErrorMessage(new Error("P1001: Can't reach database server"), "sign-up"))
+      .toMatch(/can’t reach its database/i);
+  });
+
+  it("shows an actionable error when Better Auth returns a server failure", () => {
+    expect(authErrorMessage({ status: 500, statusText: "Internal Server Error", message: "" }, "sign-in"))
+      .toMatch(/account service is temporarily unavailable/i);
+  });
+
   it("explains throttling", () => {
     expect(authErrorMessage({ message: "Too many requests" }, "forgot-password")).toMatch(/wait a few minutes/i);
   });

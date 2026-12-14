@@ -27,6 +27,7 @@ export default function PasswordInput({
       {label}
       <span className={styles.passwordControl}>
         <input
+          suppressHydrationWarning
           name={name}
           type={visible ? "text" : "password"}
           autoComplete={autoComplete}
@@ -35,6 +36,7 @@ export default function PasswordInput({
           required={required}
         />
         <button
+          suppressHydrationWarning
           className={styles.passwordToggle}
           type="button"
           aria-label={visible ? "Hide password" : "Show password"}

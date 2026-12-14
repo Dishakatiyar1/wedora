@@ -33,7 +33,7 @@ Keep V1 simple. Add infrastructure and complexity only when a real requirement j
 
 | Membership | Connects User to WeddingWorkspace with Admin or Manager role. Unique per user/workspace. |
 
-| WorkspaceInvitation | Invites a person to join. Stores email, intended role, token hash, expiry, inviter, accepted/revoked timestamps. |
+| WorkspaceInvitation | Invites a person to join. Stores email, intended role, delivery status, token hash, expiry, inviter, accepted/revoked timestamps. |
 
 ## Guests, events and RSVP
 

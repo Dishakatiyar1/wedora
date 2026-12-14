@@ -1,16 +1,17 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   pathname: { current: "/sign-in" },
+  router: { replace: vi.fn(), refresh: vi.fn() },
   signIn: vi.fn(),
   signUp: vi.fn(),
   requestPasswordReset: vi.fn(),
   resetPassword: vi.fn(),
 }));
 
-vi.mock("next/navigation", () => ({ usePathname: () => mocks.pathname.current }));
+vi.mock("next/navigation", () => ({ usePathname: () => mocks.pathname.current, useRouter: () => mocks.router }));
 vi.mock("@/lib/auth-client", () => ({
   authClient: {
     signIn: { email: mocks.signIn },
@@ -27,10 +28,13 @@ import PasswordInput from "./password-input";
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  window.history.replaceState({}, "", "/");
 });
 
 beforeEach(() => {
   mocks.pathname.current = "/sign-in";
+  mocks.router.replace.mockReset();
+  mocks.router.refresh.mockReset();
   mocks.signIn.mockResolvedValue({ data: { user: { id: "user-1" } } });
   mocks.signUp.mockResolvedValue({ data: { user: { id: "user-1" } } });
   mocks.requestPasswordReset.mockResolvedValue({ data: {} });
@@ -38,14 +42,14 @@ beforeEach(() => {
 });
 
 describe("sign-in form", () => {
-  it("submits valid credentials and shows success", async () => {
+  it("submits valid credentials and routes to the workspace resolver", async () => {
     const user = userEvent.setup();
     render(<AuthForm mode="sign-in" />);
     await user.type(screen.getByLabelText("Email address"), "person@example.com");
     await user.type(screen.getByLabelText("Password"), "correct-password");
     await user.click(screen.getByRole("button", { name: /sign in/i }));
 
-    await screen.findByText(/you’re signed in/i);
+    await waitFor(() => expect(mocks.router.replace).toHaveBeenCalledWith("/weddings"));
     expect(mocks.signIn).toHaveBeenCalledWith({ email: "person@example.com", password: "correct-password" });
   });
 
@@ -59,7 +63,7 @@ describe("sign-in form", () => {
     await user.click(screen.getByRole("button", { name: /sign in/i }));
     expect(screen.getByRole("button", { name: /please wait/i })).toBeDisabled();
     finishSignIn({ data: { user: { id: "user-1" } } });
-    await screen.findByText(/you’re signed in/i);
+    await waitFor(() => expect(mocks.router.replace).toHaveBeenCalledWith("/weddings"));
   });
 
   it("shows a useful error for invalid credentials", async () => {
@@ -72,18 +76,14 @@ describe("sign-in form", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/don’t match/i);
   });
 
-  it("clears completion when the route changes and the form is revisited", async () => {
+  it("uses a safe return path after sign-in", async () => {
+    window.history.replaceState({}, "", "/sign-in?returnTo=%2Finvitations%2Faccept");
     const user = userEvent.setup();
-    const view = render(<AuthForm mode="sign-in" />);
+    render(<AuthForm mode="sign-in" />);
     await user.type(screen.getByLabelText("Email address"), "person@example.com");
     await user.type(screen.getByLabelText("Password"), "correct-password");
     await user.click(screen.getByRole("button", { name: /sign in/i }));
-    await screen.findByText(/you’re signed in/i);
-
-    mocks.pathname.current = "/demo";
-    view.rerender(<AuthForm mode="sign-in" />);
-    expect(screen.queryByText(/you’re signed in/i)).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Email address")).toBeInTheDocument();
+    await waitFor(() => expect(mocks.router.replace).toHaveBeenCalledWith("/invitations/accept"));
   });
 });
 

@@ -13,13 +13,13 @@ enum MembershipRole {
 }
 
 model User {
-  id            String       @id
+  id            String                @id
   name          String
-  email         String       @unique
-  emailVerified Boolean      @default(false)
+  email         String                @unique
+  emailVerified Boolean               @default(false)
   image         String?
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
   sessions      Session[]
   accounts      Account[]
   memberships   Membership[]
@@ -46,18 +46,18 @@ model Session {
 model Account {
   id                    String    @id
   accountId             String
-  providerId             String
-  userId                 String
-  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  accessToken            String?
-  refreshToken           String?
-  idToken                String?
-  accessTokenExpiresAt   DateTime?
-  refreshTokenExpiresAt  DateTime?
-  scope                  String?
-  password               String?
-  createdAt              DateTime  @default(now())
-  updatedAt              DateTime  @updatedAt
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
 
   @@index([userId])
   @@map("account")
@@ -76,27 +76,29 @@ model Verification {
 }
 
 model WeddingWorkspace {
-  id          String       @id @default(cuid())
+  id          String                @id @default(cuid())
   name        String
   partnerOne  String?
   partnerTwo  String?
   weddingDate DateTime?
-  timezone    String       @default("Asia/Kolkata")
-  currency    String       @default("INR")
-  locale      String       @default("en")
-  publicSlug  String?      @unique
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  city        String?
+  venue       String?
+  timezone    String                @default("Asia/Kolkata")
+  currency    String                @default("INR")
+  locale      String                @default("en")
+  publicSlug  String?               @unique
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
   memberships Membership[]
   invitations WorkspaceInvitation[]
 }
 
 model Membership {
-  id          String          @id @default(cuid())
+  id          String           @id @default(cuid())
   workspaceId String
   userId      String
-  role        MembershipRole  @default(MANAGER)
-  createdAt   DateTime        @default(now())
+  role        MembershipRole   @default(MANAGER)
+  createdAt   DateTime         @default(now())
   workspace   WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -105,18 +107,19 @@ model Membership {
 }
 
 model WorkspaceInvitation {
-  id          String          @id @default(cuid())
-  workspaceId String
-  email       String
-  role        MembershipRole
-  tokenHash   String          @unique
-  expiresAt   DateTime
-  acceptedAt  DateTime?
-  revokedAt   DateTime?
-  invitedById String
-  createdAt   DateTime        @default(now())
-  workspace   WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  invitedBy   User             @relation("InvitationInviter", fields: [invitedById], references: [id], onDelete: Restrict)
+  id             String           @id @default(cuid())
+  workspaceId    String
+  email          String
+  role           MembershipRole
+  deliveryStatus String           @default("PENDING")
+  tokenHash      String           @unique
+  expiresAt      DateTime
+  acceptedAt     DateTime?
+  revokedAt      DateTime?
+  invitedById    String
+  createdAt      DateTime         @default(now())
+  workspace      WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invitedBy      User             @relation("InvitationInviter", fields: [invitedById], references: [id], onDelete: Restrict)
 
   @@index([workspaceId, email])
   @@index([invitedById])

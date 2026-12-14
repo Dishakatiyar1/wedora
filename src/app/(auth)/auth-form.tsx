@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import PasswordInput from "./password-input";
 import { authErrorMessage } from "./auth-errors";
@@ -16,12 +16,25 @@ const content = {
   "forgot-password": { eyebrow: "ACCOUNT HELP", title: "Reset your password", intro: "Enter the email address on your Wedora account.", action: "Send reset link" },
 } as const;
 
+function safeReturnTo(value: string | null) {
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return null;
+  try {
+    const destination = new URL(value, window.location.origin);
+    return destination.origin === window.location.origin
+      ? `${destination.pathname}${destination.search}${destination.hash}`
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function AuthForm({ mode }: { mode: Mode }) {
   const pathname = usePathname();
   return <AuthFormContent key={pathname} mode={mode} />;
 }
 
 function AuthFormContent({ mode }: { mode: Mode }) {
+  const router = useRouter();
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -78,13 +91,24 @@ function AuthFormContent({ mode }: { mode: Mode }) {
           password,
         });
         if (result.error) throw result.error;
+        const returnTo = safeReturnTo(new URLSearchParams(window.location.search).get("returnTo"));
+        if (returnTo) {
+          window.location.assign(returnTo);
+          return;
+        }
         setMessage("Your account is ready. Wedding workspace setup is the next step.");
         setComplete(true);
       } else {
         const result = await authClient.signIn.email({ email, password });
         if (result.error) throw result.error;
-        setMessage("You’re signed in. The wedding workspace dashboard is still being built.");
-        setComplete(true);
+        const returnTo = safeReturnTo(new URLSearchParams(window.location.search).get("returnTo"));
+        if (returnTo) {
+          router.replace(returnTo);
+          return;
+        }
+        router.replace("/weddings");
+        router.refresh();
+        return;
       }
     } catch (caught) {
       setError(authErrorMessage(caught, mode));
@@ -101,9 +125,9 @@ function AuthFormContent({ mode }: { mode: Mode }) {
         <p className={styles.eyebrow}>{copy.eyebrow}</p>
         <h1>{copy.title}</h1>
         <p className={styles.intro}>{copy.intro}</p>
-        {!complete && <form onSubmit={handleSubmit} aria-busy={pending}>
-          {mode === "sign-up" && <label>Your name<input name="name" autoComplete="name" placeholder="e.g. Aanya Sharma" minLength={2} maxLength={100} required /></label>}
-          <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required /></label>
+        {!complete && <form suppressHydrationWarning onSubmit={handleSubmit} aria-busy={pending}>
+          {mode === "sign-up" && <label>Your name<input suppressHydrationWarning name="name" autoComplete="name" placeholder="e.g. Aanya Sharma" minLength={2} maxLength={100} required /></label>}
+          <label>Email address<input suppressHydrationWarning name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required /></label>
           {mode !== "forgot-password" && <PasswordInput
             label="Password"
             name="password"
@@ -112,11 +136,14 @@ function AuthFormContent({ mode }: { mode: Mode }) {
             minLength={mode === "sign-up" ? 8 : undefined}
           />}
           {error && <p className={styles.message} role="alert" aria-live="polite">{error}</p>}
-          <button className={styles.submit} type="submit" disabled={pending}>
+          <button suppressHydrationWarning className={styles.submit} type="submit" disabled={pending}>
             {pending ? <><span className={styles.spinner} aria-hidden="true" />Please wait…</> : <>{copy.action}<span aria-hidden="true">→</span></>}
           </button>
         </form>}
-        {complete && <p className={styles.success} role="status" aria-live="polite">{message}</p>}
+        {complete && <>
+          <p className={styles.success} role="status" aria-live="polite">{message}</p>
+          {mode === "sign-up" && <Link className={styles.continueLink} href="/weddings/new"><span>Set up your wedding</span><span className={styles.continueArrow} aria-hidden="true">→</span></Link>}
+        </>}
         {mode === "sign-in" && !complete && <Link className={styles.forgot} href="/forgot-password">Forgot password?</Link>}
         <div className={styles.switcher}>
           {mode === "sign-up" && <>Already have an account? <Link href="/sign-in">Sign in</Link></>}

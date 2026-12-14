@@ -61,7 +61,7 @@
   padding: 0.35rem 1rem;
   color: #f9f4e9;
   background: #414b3d;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 550;
   letter-spacing: 0.055em;
   text-align: center;
@@ -123,7 +123,7 @@
   align-items: center;
   gap: clamp(1.3rem, 3vw, 3rem);
   color: #5d5d56;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 550;
 }
 
@@ -148,7 +148,7 @@
   gap: 0.75rem;
   padding: 0.75rem 1.15rem;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 650;
   transition: color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
@@ -230,7 +230,7 @@
 .mobileMenu nav a {
   padding: 0.75rem 0.8rem;
   border-radius: 0.65rem;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
 }
 
 .mobileMenu nav a:hover {
@@ -269,7 +269,7 @@
   gap: 0.7rem;
   margin: 0;
   color: var(--rose-dark);
-  font-size: 0.66rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1.4;
@@ -343,7 +343,7 @@
   align-items: center;
   gap: 0.5rem;
   color: #57584f !important;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 650;
   transition: color 180ms ease, transform 180ms ease;
 }
@@ -359,7 +359,7 @@
   gap: 0.75rem;
   margin-top: 2.25rem;
   color: #78776f;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
 }
 
 .avatarStack {
@@ -378,7 +378,7 @@
   color: #fff;
   background: var(--rose);
   font-family: var(--serif);
-  font-size: 0.62rem;
+  font-size: 0.875rem;
 }
 
 .avatarStack span:nth-child(2) {
@@ -485,7 +485,7 @@
 .workspaceStats > div > span,
 .eventsHeading {
   color: #85847a;
-  font-size: 0.51rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.13em;
 }
@@ -507,7 +507,7 @@
 
 .workspaceKicker {
   color: #a06c6c;
-  font-size: 0.48rem;
+  font-size: 0.875rem;
 }
 
 .workspaceHeading > strong {
@@ -527,7 +527,7 @@
 .workspaceDate {
   margin-top: 0.1rem;
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: 0.875rem;
 }
 
 .workspaceDate b {
@@ -547,7 +547,7 @@
 
 .countdownLabel {
   color: #6d665e;
-  font-size: 0.6rem;
+  font-size: 0.875rem;
 }
 
 .countdownNumber {
@@ -559,7 +559,7 @@
 
 .countdownNumber small {
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   letter-spacing: 0;
 }
 
@@ -594,7 +594,7 @@
 }
 
 .workspaceStats > div > span {
-  font-size: 0.43rem;
+  font-size: 0.875rem;
   letter-spacing: 0.1em;
 }
 
@@ -608,7 +608,7 @@
 .workspaceStats strong small {
   color: #79776f;
   font-family: var(--sans);
-  font-size: 0.56rem;
+  font-size: 0.875rem;
 }
 
 .workspaceEvents {
@@ -618,13 +618,13 @@
 
 .eventsHeading {
   margin-bottom: 0.35rem;
-  font-size: 0.48rem;
+  font-size: 0.875rem;
 }
 
 .eventsHeading > span:last-child {
   gap: 0.25rem;
   color: var(--rose);
-  font-size: 0.53rem;
+  font-size: 0.875rem;
   letter-spacing: 0;
 }
 
@@ -648,14 +648,14 @@
   flex: 0 0 auto;
   place-content: center;
   border-radius: 0.45rem;
-  font-size: 0.42rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1;
   text-align: center;
 }
 
 .eventDate b {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
 }
 
 .eventDateRose {
@@ -674,20 +674,20 @@
 }
 
 .eventRow strong {
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 650;
   line-height: 1.3;
 }
 
 .eventRow small {
   color: #85847a;
-  font-size: 0.55rem;
+  font-size: 0.875rem;
 }
 
 .eventDots {
   margin-left: auto;
   color: #aaa79d;
-  font-size: 0.56rem;
+  font-size: 0.875rem;
   letter-spacing: 0.1em;
 }
 
@@ -716,7 +716,7 @@
   border-radius: 50%;
   color: #fff;
   background: var(--sage);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 .floatingNote > span:last-child {
@@ -725,12 +725,12 @@
 }
 
 .floatingNote strong {
-  font-size: 0.62rem;
+  font-size: 0.875rem;
 }
 
 .floatingNote small {
   color: var(--muted);
-  font-size: 0.53rem;
+  font-size: 0.875rem;
 }
 
 .floatingPhoto {
@@ -745,9 +745,17 @@
   border: 6px solid #fffefa;
   border-bottom-width: 24px;
   border-radius: 0.4rem;
-  background: linear-gradient(160deg, #edc6ac, #f7e7c7 58%, #e3c39d);
+  background: #e8d9cb;
   box-shadow: 0 13px 28px rgba(78, 60, 48, 0.15);
   animation: photo-float 8s 400ms ease-in-out infinite;
+}
+
+.floatingPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% center;
 }
 
 .photoSun {
@@ -782,16 +790,41 @@
   background: #64705d;
 }
 
-.photoCaption {
-  position: absolute;
-  right: 0;
-  bottom: -19px;
-  left: 0;
-  color: #6d655e;
-  font-family: var(--serif);
-  font-size: 0.48rem;
-  font-style: italic;
-  text-align: center;
+.backToTop {
+  position: fixed;
+  z-index: 15;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 50%;
+  color: #fffaf6;
+  background: var(--rose-dark);
+  box-shadow: 0 8px 24px rgba(62, 35, 39, 0.25);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.backToTop:hover {
+  transform: translateY(-3px);
+  background: #6f2f43;
+  box-shadow: 0 12px 28px rgba(62, 35, 39, 0.3);
+}
+
+.backToTop:focus-visible {
+  outline: 3px solid #b98a7d;
+  outline-offset: 3px;
+}
+
+.backToTop svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .heroBottom {
@@ -804,7 +837,7 @@
   border-top: 1px solid var(--line);
   color: #77766f;
   font-family: var(--serif);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-style: italic;
 }
 
@@ -813,7 +846,7 @@
   align-items: center;
   gap: 0.55rem;
   font-family: var(--sans);
-  font-size: 0.63rem;
+  font-size: 0.875rem;
   font-style: normal;
   font-weight: 600;
 }
@@ -838,7 +871,7 @@
 
 .sectionEyebrow {
   color: #77766f;
-  font-size: 0.62rem;
+  font-size: 0.875rem;
   letter-spacing: 0.16em;
 }
 
@@ -954,7 +987,7 @@
 .featureNumber {
   color: #aaa79d;
   font-family: var(--serif);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-style: italic;
 }
 
@@ -970,7 +1003,7 @@
 .featureCard p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.7;
 }
 
@@ -1056,7 +1089,7 @@
   align-items: center;
   gap: 0.6rem;
   color: #f0d2c9 !important;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 650;
 }
 
@@ -1104,7 +1137,7 @@
   place-items: center;
   border-radius: 50%;
   font-family: var(--serif);
-  font-size: 0.77rem;
+  font-size: 0.875rem;
 }
 
 .peopleIconRose {
@@ -1135,7 +1168,7 @@
 
 .peopleCard small {
   color: #c6c8bd;
-  font-size: 0.66rem;
+  font-size: 0.875rem;
 }
 
 .peopleCardCheck {
@@ -1148,7 +1181,7 @@
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
   color: #e5d2ad;
-  font-size: 0.63rem;
+  font-size: 0.875rem;
 }
 
 .peopleFootnote {
@@ -1159,7 +1192,7 @@
   margin-left: 2.2rem;
   color: #c5c8bd;
   font-family: var(--serif);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-style: italic;
 }
 
@@ -1187,7 +1220,7 @@
   max-width: 300px;
   margin: 0 0 0.25rem;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.8;
 }
 
@@ -1261,7 +1294,7 @@
 .stepShapeCalendar small {
   margin-top: 0.3rem;
   font-family: var(--sans);
-  font-size: 0.48rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
@@ -1296,7 +1329,7 @@
   border-radius: 50%;
   color: #fff;
   background: var(--sage);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-style: normal;
 }
 
@@ -1318,7 +1351,7 @@
   max-width: 300px;
   margin: 0;
   color: var(--muted);
-  font-size: 0.77rem;
+  font-size: 0.875rem;
   line-height: 1.75;
 }
 
@@ -1386,7 +1419,7 @@
 .inviteLabel,
 .inviteDate {
   color: #7e746b;
-  font-size: 0.43rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-align: center;
@@ -1425,7 +1458,7 @@
   color: #58664f;
   background: #f1f1e8;
   font-family: var(--serif);
-  font-size: 0.58rem;
+  font-size: 0.875rem;
   line-height: 1.25;
   text-align: center;
 }
@@ -1439,7 +1472,7 @@
   max-width: 430px;
   margin: 1rem 0 1.45rem;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   line-height: 1.8;
 }
 
@@ -1471,7 +1504,7 @@
   max-width: 310px;
   margin: 0.85rem 0 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   line-height: 1.75;
 }
 
@@ -1523,7 +1556,7 @@
   max-width: 610px;
   margin: -0.25rem 2.5rem 1.15rem 0;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.8;
   animation: reveal 220ms ease both;
 }
@@ -1564,7 +1597,7 @@
 .finalEyebrow {
   margin: 0 0 1.3rem;
   color: #f0d5c8;
-  font-size: 0.62rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.17em;
 }
@@ -1582,7 +1615,7 @@
   max-width: 440px;
   margin: 1.15rem 0 1.4rem;
   color: #ead9d1;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.8;
 }
 
@@ -1601,7 +1634,7 @@
 .finalNote {
   margin-top: 0.95rem;
   color: #e2c9c3;
-  font-size: 0.65rem;
+  font-size: 0.875rem;
 }
 
 .footer {
@@ -1630,7 +1663,7 @@
   margin: 0;
   color: #77766f;
   font-family: var(--serif);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-style: italic;
 }
 
@@ -1639,7 +1672,7 @@
   flex-wrap: wrap;
   gap: 1.4rem;
   color: #66665e;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 550;
 }
 
@@ -1650,7 +1683,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--line);
   color: #8a8980;
-  font-size: 0.61rem;
+  font-size: 0.875rem;
 }
 
 @keyframes rise-in {
@@ -1700,6 +1733,11 @@
     left: 0;
     width: 110px;
     height: 130px;
+  }
+
+  .backToTop {
+    width: 3rem;
+    height: 3rem;
   }
 
   .floatingNote {
@@ -1809,7 +1847,7 @@
     min-height: 38px;
     flex-wrap: wrap;
     gap: 0.35rem;
-    font-size: 0.61rem;
+    font-size: 0.875rem;
   }
 
   .headerInner,
@@ -1834,7 +1872,7 @@
   }
 
   .eyebrow {
-    font-size: 0.57rem;
+    font-size: 0.875rem;
     letter-spacing: 0.11em;
   }
 
@@ -1864,7 +1902,7 @@
     align-items: flex-start;
     max-width: 320px;
     margin-top: 1.2rem;
-    font-size: 0.64rem;
+    font-size: 0.875rem;
   }
 
   .heroVisual {
@@ -1903,7 +1941,7 @@
   }
 
   .workspaceStats > div > span {
-    font-size: 0.36rem;
+    font-size: 0.875rem;
     letter-spacing: 0.07em;
   }
 
@@ -1926,7 +1964,7 @@
 
   .photoCaption {
     bottom: -16px;
-    font-size: 0.39rem;
+    font-size: 0.875rem;
   }
 
   .floatingNote {
@@ -1937,21 +1975,21 @@
   }
 
   .floatingNote strong {
-    font-size: 0.55rem;
+    font-size: 0.875rem;
   }
 
   .floatingNote small {
-    font-size: 0.48rem;
+    font-size: 0.875rem;
   }
 
   .heroBottom {
     padding-block: 0.9rem 1.1rem;
-    font-size: 0.72rem;
+    font-size: 0.875rem;
   }
 
   .heroBottom a {
     gap: 0.4rem;
-    font-size: 0.57rem;
+    font-size: 0.875rem;
   }
 
   .heroBottom a span {
@@ -1964,7 +2002,7 @@
   }
 
   .sectionEyebrow {
-    font-size: 0.54rem;
+    font-size: 0.875rem;
     letter-spacing: 0.12em;
   }
 
@@ -1983,7 +2021,7 @@
   }
 
   .introText {
-    font-size: 0.82rem;
+    font-size: 0.875rem;
   }
 
   .featureGrid {
@@ -2013,7 +2051,7 @@
 
   .featureCard p {
     max-width: 390px;
-    font-size: 0.72rem;
+    font-size: 0.875rem;
   }
 
   .peopleSection {
@@ -2028,7 +2066,7 @@
   }
 
   .peopleCopy > p {
-    font-size: 0.82rem;
+    font-size: 0.875rem;
   }
 
   .peopleCards {
@@ -2043,12 +2081,12 @@
   }
 
   .peopleCard small {
-    font-size: 0.58rem;
+    font-size: 0.875rem;
   }
 
   .peopleFootnote {
     margin-left: 0.6rem;
-    font-size: 0.72rem;
+    font-size: 0.875rem;
   }
 
   .stepsSection {
@@ -2067,7 +2105,7 @@
 
   .stepsHeader > p {
     max-width: 430px;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
 
   .stepsGrid {
@@ -2091,7 +2129,7 @@
   }
 
   .stepCard p {
-    font-size: 0.72rem;
+    font-size: 0.875rem;
   }
 
   .guestSection {
@@ -2124,7 +2162,7 @@
     bottom: 12%;
     width: 65px;
     height: 65px;
-    font-size: 0.52rem;
+    font-size: 0.875rem;
   }
 
   .guestCopy {
@@ -2133,7 +2171,7 @@
   }
 
   .guestCopy > p {
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
 
   .faqSection {
@@ -2142,7 +2180,7 @@
   }
 
   .faqIntro > p {
-    font-size: 0.76rem;
+    font-size: 0.875rem;
   }
 
   .faqList summary {
@@ -2152,7 +2190,7 @@
 
   .faqList details p {
     margin-right: 1rem;
-    font-size: 0.72rem;
+    font-size: 0.875rem;
   }
 
   .finalCta {
@@ -2165,7 +2203,7 @@
 
   .finalDescription {
     max-width: 360px;
-    font-size: 0.77rem;
+    font-size: 0.875rem;
   }
 
   .footer {
@@ -2179,19 +2217,19 @@
   }
 
   .footerMain > p {
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
 
   .footerMain nav {
     gap: 1rem;
     margin-top: 0.65rem;
-    font-size: 0.64rem;
+    font-size: 0.875rem;
   }
 
   .footerBottom {
     flex-direction: column;
     gap: 0.25rem;
-    font-size: 0.58rem;
+    font-size: 0.875rem;
   }
 }
 

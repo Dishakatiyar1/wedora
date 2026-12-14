@@ -25,7 +25,7 @@ The PRD says one wedding workspace per account in V1. The database design descri
 
 ### Admin membership limits and safeguards
 
-The PRD specifies two Admins per wedding, while the database and API documents do not define the exact enforcement and removal rules. Confirm whether the limit is “at most two,” how the second Admin invitation is distinguished, and how the last or required Admin is protected from removal. No authorization rules are implemented here.
+The PRD specifies two Admins per wedding. The current member-management rule protects every Admin from removal; Admins may remove Managers and invite new Managers. The app-created Admin is not separately recorded as an owner yet. The “at most two Admins” limit and future Admin handoff/removal behavior remain open decisions.
 
 ### Locale routing and translation library
 

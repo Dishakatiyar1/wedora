@@ -1,13 +1,13 @@
 # Wedora Project Progress and Handoff
 
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-14
 **Purpose:** Durable handoff for a new AI tool, chat, or developer session.
 
 Do not rely on the previous chat for project context. Start with this file and the linked source documents. No credentials or API keys belong in this file or in the repository.
 
 ## Current status
 
-Wedora has a product and architecture planning baseline, a Next.js repository scaffold, and a separate set of visual designs in Google Stitch. The public product page, a clearly marked sample dashboard, and sign-up/sign-in/password-reset screens now exist in the app. These are UI routes; account creation, sessions, password reset, database persistence, and product APIs are not implemented.
+Wedora has a product and architecture planning baseline, a Next.js application, and a separate set of visual designs in Google Stitch. Public/demo pages, Better Auth account flows, and the initial wedding setup/invitation slice are implemented. The Neon database is connected and its current Prisma migrations are applied. Broader wedding-management features remain pending.
 
 | Area | Status |
 | --- | --- |
@@ -16,11 +16,14 @@ Wedora has a product and architecture planning baseline, a Next.js repository sc
 | Repository | Next.js App Router + TypeScript scaffold. |
 | Public product page | Implemented at `/`; directs visitors to demo and account screens. |
 | Demo dashboard | Implemented at `/demo` with synthetic sample wedding data; no sign-in or persistence. |
-| Sign-up, sign-in, password reset | Responsive UI at `/sign-up`, `/sign-in`, `/forgot-password`; these screens remain disconnected placeholders and do not send/save form data. |
-| Prisma schema and migrations | Prisma ORM 7 schema and initial migration exist for Better Auth plus workspaces, memberships, and workspace invitations. Apply the migration after the Neon database URL and DNS connection are working. |
-| Authentication | Better Auth is configured with the Prisma adapter and mounted at `/api/auth/[...all]`. Sign-up, sign-in, forgot-password, and reset-password forms call the auth API. Password-reset email uses Resend; delivery requires a Resend key and verified sender in `.env.local`. A working database is still required for auth requests. |
+| Sign-up, sign-in, password reset | Better Auth forms are implemented at `/sign-up`, `/sign-in`, `/forgot-password`, and `/reset-password`. |
+| Prisma schema and migrations | Prisma ORM 7 schema includes Better Auth plus workspaces, memberships, and invitations. Neon is connected; migrations through `202612130001_workspace_location` were confirmed applied on 2026-12-13. |
+| Authentication | Better Auth is configured with the Prisma adapter and mounted at `/api/auth/[...all]`. Password-reset email uses Resend; delivery requires its key and verified sender configuration. |
+| Wedding setup and membership | Sign-in resolves memberships: existing single-workspace users go directly to the wedding; users with multiple workspaces choose one; users with none enter setup. Admins can edit wedding names/date/location, invite Managers, and remove Managers. Admin memberships are protected from removal in the UI and API. |
+| Screen typography | Application screens use a 14px minimum for previously undersized UI text; larger headings and layout dimensions keep their existing scale. |
+| Public page follow-up | Contact email configured; homepage wedding photo and a scroll-triggered, accessible top button added. Route-by-route UI review is complete at desktop and phone widths; the demo header was tightened for mobile. |
 | Google Stitch | Private project and 18 screens are available through the configured Stitch MCP API key. Designs are not wired into the application. |
-| Tests | No test framework or test cases are present. |
+| Tests | Vitest and targeted auth/workspace API tests are present. Latest validation: lint and typecheck pass; all 83 tests pass. |
 
 ## Product summary
 
@@ -32,12 +35,15 @@ The intended architecture is a modular monolith using Next.js route handlers for
 
 - Framework versions currently declared in `package.json`: Next.js 16.5.0, React 19.3.1, and TypeScript 5.x. Tailwind CSS is present; the README lists PostgreSQL/Prisma, Better Auth, Zod, React Hook Form, and shadcn/ui as planned.
 - `src/app/page.tsx` renders the public product page; `src/app/demo/page.tsx` renders a sample dashboard. Auth screens are under `src/app/(auth)/`.
+- All screen CSS modules received a typography pass to raise previously tiny text to at least 14px while preserving larger type sizes.
+- Public and account routes were visually reviewed at desktop and 390px mobile widths. The `/weddings` and `/weddings/new` screens redirect signed-out users to sign-in; invitation acceptance displays its inactive-link guidance when no valid token is supplied.
+- Invitation acceptance tests were updated to match the route’s current membership create/promotion behavior; added coverage for promoting an existing Manager to Admin.
 - `src/lib/auth.ts` and `src/lib/prisma.ts` configure Better Auth persistence and the server-only Prisma client.
-- `prisma/schema.prisma` contains auth and initial workspace models; `prisma/migrations/202612110001_init/` is ready to apply.
-- `src/app/api/` contains route placeholders and README files describing future API boundaries; no product API behavior is implemented.
+- `prisma/schema.prisma` contains auth and initial workspace models; migrations `202612110001_init` and `202612130001_workspace_location` have been applied to Neon.
+- `src/app/api/` includes Better Auth routes and the initial workspace/invitation API slice; other product APIs remain planned.
 - English and Hindi message catalog paths exist, but locale routing and runtime translation behavior are undecided.
-- `.env.example` documents the PostgreSQL, auth-secret, Resend email, and storage variables. Neon was selected by the user; verify its pooled/direct URLs and network DNS before applying the migration. Email delivery still needs the user's Resend account, API key, and verified sender domain.
-- `npm run typecheck`, `npm run lint`, and `npm run build` passed after the public/demo/auth UI work. No test suite exists.
+- `.env.example` documents PostgreSQL, auth-secret, Resend email, and storage variables. Secrets stay in the ignored `.env` file and must not be recorded here.
+- After the workspace bug fix, `npm run typecheck`, `npm run lint`, and `npm run build` passed. Prisma confirmed the database schema is up to date. The build needed to run outside the sandbox because Windows denied Turbopack's temporary Prisma junction creation.
 
 ### Existing working-tree changes to preserve
 
@@ -98,12 +104,11 @@ Resolve these in `docs/ARCHITECTURE_DECISIONS.md` before the relevant implementa
 
 ## Suggested next work
 
-1. Confirm the Neon pooled/direct URLs and generated Better Auth secret in `.env.local`, then apply the initial migration using `docs/DATABASE_SETUP.md`.
-2. Create a Resend account, verify a sender domain, add `RESEND_API_KEY` and `EMAIL_FROM_ADDRESS` to `.env.local`, then verify password-reset email delivery.
-3. Add email verification and session-aware routes.
-4. Build the private wedding workspace/onboarding and admin dashboard against the corresponding Stitch designs.
-5. Continue with guests/events/RSVP, invitations, expenses/tasks, vendors, public website, gallery/uploads, QR codes, and activity history.
-6. Reconcile the current UI with Stitch designs; the present public page and sample dashboard are independently designed and are not claimed to match Stitch.
+1. Verify password-reset and invitation delivery with the configured Resend account and verified sender.
+2. Decide and implement the V1 one-workspace-per-account policy and remaining Admin membership safeguards.
+3. Build the private admin dashboard and workspace features against the corresponding Stitch designs.
+4. Continue with guests/events/RSVP, expenses/tasks, vendors, guest website, gallery/uploads, QR codes, and activity history.
+5. Reconcile the public page and demo with Stitch where appropriate; they are not currently claimed to match those designs.
 
 ## Instructions for the next coding session
 

@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wedora — A calmer way to plan your wedding",
+  title: "Wedora — Plan your wedding together",
   description:
-    "Plan every celebration, guest, and detail together. Explore the Wedora sample dashboard without signing in.",
+    "Create a private wedding workspace and invite your partner to plan with you. More wedding planning tools are on the way.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

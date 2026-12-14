@@ -1,52 +1,54 @@
 import Link from "next/link";
+import Image from "next/image";
+import ScrollToTop from "./scroll-to-top";
 import styles from "./page.module.css";
 
 const features = [
   {
     number: "01",
     icon: "calendar",
-    title: "Every ceremony, in view",
+    title: "Create your wedding space",
     description:
-      "Keep dates, venues, guest lists, and the little details for each function together.",
+      "Add your wedding names, date, and location to start a private workspace.",
   },
   {
     number: "02",
     icon: "people",
-    title: "Your people, included",
+    title: "Invite your co-admin",
     description:
-      "Give your family a place to help, while keeping important wedding decisions with you.",
+      "Invite your partner to join the workspace as an Admin and plan together.",
   },
   {
     number: "03",
     icon: "sparkle",
-    title: "The details, under control",
+    title: "A private place to begin",
     description:
-      "Bring tasks, budgets, vendors, and invitations into one shared wedding workspace.",
+      "Your workspace is shared with the people you invite. You can update its details later.",
   },
   {
     number: "04",
     icon: "photo",
-    title: "A warm welcome for guests",
+    title: "More planning tools are coming",
     description:
-      "Share your wedding information, collect RSVPs, and make room for everyone’s photos.",
+      "Guest lists, event planning, budgets, vendors, and RSVP tools are in progress.",
   },
 ] as const;
 
 const steps = [
   {
     number: "01",
-    title: "Make it yours",
-    description: "Start with the wedding you’re planning: your dates, traditions, and people.",
+    title: "Create your account",
+    description: "Sign up with your email and password to open your private planning space.",
   },
   {
     number: "02",
-    title: "Bring everyone together",
-    description: "Share the right details with your partner, family, and invited guests.",
+    title: "Set up your wedding",
+    description: "Add both partner names, the wedding date, and an optional city and venue.",
   },
   {
     number: "03",
-    title: "Enjoy what you planned",
-    description: "Keep the moving pieces close, so you can be present for the moments that matter.",
+    title: "Invite your partner",
+    description: "Send an Admin invitation so your partner can join the same workspace.",
   },
 ] as const;
 
@@ -114,7 +116,7 @@ export default function HomePage() {
 
       <div className={styles.announcement}>
         <span className={styles.announcementDot} />
-        A calmer way to plan an Indian wedding <span className={styles.announcementDivider}>·</span> Explore the sample dashboard, no account needed
+        A shared starting point for your wedding plans
       </div>
 
       <header className={styles.header}>
@@ -125,14 +127,14 @@ export default function HomePage() {
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Main navigation">
-            <Link href="#why-wedora">Why Wedora</Link>
+            <Link href="#why-wedora">What you can do</Link>
             <Link href="#how-it-works">How it works</Link>
+            <Link href="/demo">Product preview</Link>
             <Link href="/sign-in">Sign in</Link>
-            <Link href="/sign-up">Create account</Link>
           </nav>
 
-          <Link className={styles.headerCta} href="/demo">
-            Explore the demo <ArrowIcon diagonal />
+          <Link className={styles.headerCta} href="/sign-up">
+            Create your wedding space <ArrowIcon diagonal />
           </Link>
 
           <details className={styles.mobileMenu}>
@@ -141,10 +143,10 @@ export default function HomePage() {
               <span />
             </summary>
             <nav aria-label="Mobile navigation">
-              <Link href="#why-wedora">Why Wedora</Link>
+              <Link href="#why-wedora">What you can do</Link>
               <Link href="#how-it-works">How it works</Link>
-              <Link href="#for-everyone">For your people</Link>
-              <Link href="/demo">Explore demo</Link>
+              <Link href="#for-everyone">Coming next</Link>
+              <Link href="/demo">Product preview</Link>
               <Link href="/sign-in">Sign in</Link>
               <Link href="/sign-up">Create account</Link>
             </nav>
@@ -168,14 +170,14 @@ export default function HomePage() {
                 <em>The plan to<br />match.</em>
               </h1>
               <p className={styles.heroDescription}>
-                The celebrations are many. The people are precious. Keep every part of your wedding moving together, in one thoughtful place.
+                Create a private wedding workspace, add your wedding details, and invite your partner to plan alongside you.
               </p>
               <div className={styles.heroActions}>
-                <Link className={styles.primaryButton} href="/demo">
-                  Explore the demo <ArrowIcon />
+                <Link className={styles.primaryButton} href="/sign-up">
+                  Create your wedding space <ArrowIcon />
                 </Link>
-                <Link className={styles.textButton} href="/sign-up">
-                  Start planning <span>→</span>
+                <Link className={styles.textButton} href="/demo">
+                  See the product preview <span>→</span>
                 </Link>
               </div>
               <div className={styles.heroNote}>
@@ -184,7 +186,7 @@ export default function HomePage() {
                   <span>F</span>
                   <span>G</span>
                 </span>
-                <span>For the couple, the family, and everyone celebrating</span>
+                <span>Start with you and your partner</span>
               </div>
             </div>
 
@@ -206,14 +208,14 @@ export default function HomePage() {
                 <div className={styles.countdownPanel}>
                   <div>
                     <span className={styles.countdownLabel}>Until your first celebration</span>
-                    <div className={styles.countdownNumber}>112 <small>days</small></div>
+                    <div className={styles.countdownNumber}>Sample <small>illustrative only</small></div>
                   </div>
                   <span className={styles.countdownFlower} aria-hidden="true">✳</span>
                 </div>
                 <div className={styles.workspaceStats}>
-                  <div><span>GUESTS INVITED</span><strong>186</strong></div>
-                  <div><span>PLANS IN MOTION</span><strong>24 <small>tasks</small></strong></div>
-                  <div><span>CELEBRATIONS</span><strong>04 <small>days</small></strong></div>
+                  <div><span>SAMPLE GUESTS</span><strong>186</strong></div>
+                  <div><span>SAMPLE TASKS</span><strong>24</strong></div>
+                  <div><span>SAMPLE EVENTS</span><strong>04</strong></div>
                 </div>
                 <div className={styles.workspaceEvents}>
                   <div className={styles.eventsHeading}><span>UP NEXT</span><span>View all <ArrowIcon diagonal /></span></div>
@@ -235,10 +237,14 @@ export default function HomePage() {
                 <span><strong>One less thing to hold</strong><small>Your people are in the loop</small></span>
               </div>
               <div className={styles.floatingPhoto} aria-hidden="true">
-                <span className={styles.photoSun} />
-                <span className={styles.photoHillOne} />
-                <span className={styles.photoHillTwo} />
-                <span className={styles.photoCaption}>A day worth remembering</span>
+                <Image
+                  src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=640&q=85"
+                  alt=""
+                  width={640}
+                  height={960}
+                  loading="eager"
+                  unoptimized
+                />
               </div>
             </div>
           </div>
@@ -251,13 +257,13 @@ export default function HomePage() {
         <section className={styles.introSection} id="why-wedora" aria-labelledby="intro-heading">
           <div className={styles.sectionEyebrow}><span>01</span> THE WEDDING IS MORE THAN ONE DAY</div>
           <div className={styles.introGrid}>
-            <h2 id="intro-heading">All the big feelings.<br /><em>Fewer loose ends.</em></h2>
+            <h2 id="intro-heading">A shared place to start.<br /><em>More tools to come.</em></h2>
             <div className={styles.introText}>
               <p>
-                A wedding brings together rituals, relatives, friends, and a hundred details. Wedora is being designed to give all of it a little more room to breathe.
+                Wedding planning brings together two people, families, and many important details. Wedora gives you a private workspace to get started together.
               </p>
               <p>
-                From the first guest list to the last dance, your plans can live in one place that feels clear to you and welcoming to your people.
+                Today, you can create your wedding workspace and invite your partner as an Admin. Guest lists, events, budgets, and other planning tools are being built.
               </p>
             </div>
           </div>
@@ -280,11 +286,11 @@ export default function HomePage() {
           <div className={styles.peopleDecor} aria-hidden="true">✳</div>
           <div className={styles.peopleCopy}>
             <div className={styles.sectionEyebrow}><span>02</span> A PLACE FOR YOUR PEOPLE</div>
-            <h2 id="people-heading">Planning is better<br />when it’s <em>shared.</em></h2>
+            <h2 id="people-heading">Make the first step<br /><em>together.</em></h2>
             <p>
-              Your partner sees the whole picture. Your family can help with the details. Your guests know where to be. Everyone gets the information they need, with less of the back-and-forth.
+              Create one wedding workspace and invite your partner to join as an Admin. Broader family collaboration and guest tools are on the roadmap.
             </p>
-            <Link className={styles.lightTextLink} href="#how-it-works">See how it comes together <ArrowIcon /></Link>
+              <Link className={styles.lightTextLink} href="/sign-up">Start your wedding space <ArrowIcon /></Link>
           </div>
           <div className={styles.peopleCards}>
             <article className={styles.peopleCard}>
@@ -294,15 +300,15 @@ export default function HomePage() {
             </article>
             <article className={`${styles.peopleCard} ${styles.peopleCardOffset}`}>
               <span className={`${styles.peopleIcon} ${styles.peopleIconGold}`}>02</span>
-              <span><strong>Your family</strong><small>The helping hands and shared details</small></span>
-              <span className={styles.peopleCardCheck}>✓</span>
+              <span><strong>Your family</strong><small>Family member roles are in progress</small></span>
+              <span className={styles.peopleCardCheck}>…</span>
             </article>
             <article className={styles.peopleCard}>
               <span className={`${styles.peopleIcon} ${styles.peopleIconSage}`}>03</span>
-              <span><strong>Your guests</strong><small>The schedule, RSVP, and little updates</small></span>
-              <span className={styles.peopleCardCheck}>✓</span>
+              <span><strong>Your guests</strong><small>Guest pages and RSVPs are in progress</small></span>
+              <span className={styles.peopleCardCheck}>…</span>
             </article>
-            <div className={styles.peopleFootnote}><span>✳</span> A little more together, at every step.</div>
+            <div className={styles.peopleFootnote}><span>✳</span> Start with a workspace for the two of you.</div>
           </div>
         </section>
 
@@ -312,7 +318,7 @@ export default function HomePage() {
               <div className={styles.sectionEyebrow}><span>03</span> A PLAN THAT FEELS LIKE YOURS</div>
               <h2 id="steps-heading">From “where do we start?”<br /><em>to “we’ve got this.”</em></h2>
             </div>
-            <p>One welcoming space for the people and plans that make your celebration yours.</p>
+            <p>Your first step is ready: create an account, set up your wedding, and invite your partner.</p>
           </div>
           <div className={styles.stepsGrid}>
             {steps.map((step, index) => (
@@ -347,9 +353,9 @@ export default function HomePage() {
               <div className={styles.sectionEyebrow}><span>04</span> FOR THE PEOPLE YOU LOVE</div>
               <h2 id="guest-heading">Your guests have<br />a place <em>in the story.</em></h2>
               <p>
-                A simple wedding link can bring the schedule, venue details, RSVP, and photo sharing within easy reach—without asking guests to download an app.
+                Public wedding pages, guest lists, RSVPs, and photo sharing are planned for future releases. The preview shows an illustrative direction, not live features.
               </p>
-              <Link className={styles.outlineButton} href="/demo">View the sample dashboard <ArrowIcon /></Link>
+              <Link className={styles.outlineButton} href="/demo">View the product preview <ArrowIcon /></Link>
             </div>
           </div>
         </section>
@@ -363,19 +369,19 @@ export default function HomePage() {
           <div className={styles.faqList}>
             <details>
               <summary>Is Wedora designed for Indian weddings?<span>+</span></summary>
-              <p>Yes. Wedora is being shaped around multi-day celebrations, different traditions, and the many people who help make a wedding happen.</p>
+              <p>Wedora is being designed for Indian weddings, including multi-day celebrations and different traditions. The current version focuses on creating a wedding workspace and inviting your partner.</p>
             </details>
             <details>
               <summary>Do guests need to create an account?<span>+</span></summary>
-              <p>The V1 plan is to let guests see wedding information and respond to invitations through a shared or personal link, without creating an account.</p>
+              <p>Guest access and RSVPs are not available yet. We plan to let guests view wedding details and respond without creating an account.</p>
             </details>
             <details>
               <summary>Can our family help with the planning?<span>+</span></summary>
-              <p>That’s part of the plan. Couples will have a private workspace and be able to invite family members to help with day-to-day wedding details.</p>
+              <p>Right now, you can invite your partner as a second Admin. Additional family roles and collaboration tools are in progress.</p>
             </details>
             <details>
               <summary>Can I start planning with Wedora today?<span>+</span></summary>
-              <p>The public sample dashboard is open to explore, and you can create an account to get started. Wedding workspace setup is coming next.</p>
+              <p>Yes. Create an account, set up your wedding workspace, and invite your partner as an Admin. Guest management and broader planning tools are still being built.</p>
             </details>
           </div>
         </section>
@@ -386,7 +392,7 @@ export default function HomePage() {
           <h2 id="final-heading">Make room for<br /><em>the moments.</em></h2>
           <p className={styles.finalDescription}>We’re thoughtfully building a calmer way to bring every part of your wedding together.</p>
           <Link className={styles.finalButton} href="/sign-up">Create your wedding space <ArrowIcon diagonal /></Link>
-          <span className={styles.finalNote}>Want a preview first? <Link href="/demo">Explore the sample dashboard</Link></span>
+          <span className={styles.finalNote}>Want a preview first? <Link href="/demo">View the product preview</Link></span>
         </section>
       </main>
 
@@ -395,15 +401,20 @@ export default function HomePage() {
           <Link className={styles.brand} href="#top" aria-label="Wedora home"><BrandMark /><span>wedora</span></Link>
           <p>Thoughtful planning for days you’ll remember.</p>
           <nav aria-label="Footer navigation">
-            <Link href="#why-wedora">Why Wedora</Link>
+            <Link href="#why-wedora">What you can do</Link>
             <Link href="#how-it-works">How it works</Link>
-            <Link href="#for-everyone">For your people</Link>
-            <Link href="/demo">Demo</Link>
+            <Link href="#for-everyone">Coming next</Link>
+            <Link href="/demo">Product preview</Link>
             <Link href="/sign-in">Sign in</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/contact">Contact</Link>
           </nav>
         </div>
         <div className={styles.footerBottom}><span>© 2026 Wedora</span><span>Made with care, for all the days around your day.</span></div>
       </footer>
+
+      <ScrollToTop />
     </div>
   );
 }

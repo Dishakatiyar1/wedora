@@ -57,11 +57,11 @@ export default function ResetPasswordForm({ token }: { token: string }) {
         </> : !token ? <>
           <p className={styles.message} role="alert">This reset link is missing its token. Request a fresh link to continue.</p>
           <Link className={styles.submitLink} href="/forgot-password">Request a new link <span aria-hidden="true">→</span></Link>
-        </> : <form onSubmit={handleSubmit} aria-busy={pending}>
+        </> : <form suppressHydrationWarning onSubmit={handleSubmit} aria-busy={pending}>
           <PasswordInput label="New password" name="password" autoComplete="new-password" placeholder="8 to 128 characters" minLength={8} />
           <PasswordInput label="Confirm new password" name="confirmPassword" autoComplete="new-password" placeholder="Enter the password again" minLength={8} />
           {error && <p className={styles.message} role="alert" aria-live="polite">{error}</p>}
-          <button className={styles.submit} type="submit" disabled={pending}>
+          <button suppressHydrationWarning className={styles.submit} type="submit" disabled={pending}>
             {pending ? <><span className={styles.spinner} aria-hidden="true" />Please wait…</> : <>Update password <span aria-hidden="true">→</span></>}
           </button>
         </form>}
