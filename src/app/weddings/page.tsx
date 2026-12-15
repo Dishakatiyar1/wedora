@@ -6,12 +6,13 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import SignOutButton from "@/components/shared/sign-out-button";
+import RouteLoading from "@/components/shared/route-loading";
 import styles from "./weddings.module.css";
 
 export const metadata: Metadata = { title: "Your weddings | Wedora", robots: { index: false } };
 
 export default function WeddingsPage() {
-  return <Suspense fallback={<main className={styles.page} aria-busy="true">Loading your weddings…</main>}><WeddingsContent /></Suspense>;
+  return <Suspense fallback={<RouteLoading title="Finding your wedding space" description="Checking your membership so we can open the right wedding." />}><WeddingsContent /></Suspense>;
 }
 
 async function WeddingsContent() {

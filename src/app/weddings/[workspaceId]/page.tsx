@@ -1,73 +1,168 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import SignOutButton from "@/components/shared/sign-out-button";
+import RouteLoading from "@/components/shared/route-loading";
 import InvitationDelivery from "./invitation-delivery";
 import { InviteManager, WorkspaceDetailsEditor, WorkspaceMembers } from "./workspace-controls";
+import { NavIcon, WorkspaceShell } from "./workspace-shell";
 import styles from "./workspace.module.css";
 
-export const metadata: Metadata = { title: "Wedding workspace | Wedora", robots: { index: false } };
+export const metadata: Metadata = { title: "Wedding overview | Wedora", robots: { index: false } };
 
 export default function WeddingWorkspacePage({ params }: { params: Promise<{ workspaceId: string }> }) {
-  return <Suspense fallback={<WorkspaceLoading />}><WorkspaceContent params={params} /></Suspense>;
+  return <Suspense fallback={<RouteLoading title="Opening your wedding space" description="Loading your wedding details and confirming your access." />}><WorkspaceContent params={params} /></Suspense>;
 }
 
 async function WorkspaceContent({ params }: { params: Promise<{ workspaceId: string }> }) {
   const { workspaceId } = await params;
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) redirect(`/sign-in?returnTo=${encodeURIComponent(`/weddings/${workspaceId}`)}`);
+
   const workspace = await prisma.weddingWorkspace.findFirst({
     where: { id: workspaceId, memberships: { some: { userId: session.user.id } } },
     include: {
-      memberships: { include: { user: { select: { name: true, email: true } } } },
+      memberships: { include: { user: { select: { name: true, email: true } } }, orderBy: { createdAt: "asc" } },
       invitations: { where: { role: "ADMIN", revokedAt: null }, orderBy: { createdAt: "desc" }, take: 1 },
     },
   });
   if (!workspace) notFound();
-  const partnerInvitation = workspace.invitations[0];
+
   const currentMembership = workspace.memberships.find((member) => member.userId === session.user.id);
   const isAdmin = currentMembership?.role === "ADMIN";
+  const now = new Date();
   const managerInvitations = isAdmin ? await prisma.workspaceInvitation.findMany({
     where: { workspaceId: workspace.id, role: "MANAGER", acceptedAt: null, revokedAt: null },
     orderBy: { createdAt: "desc" },
     take: 20,
   }) : [];
+  const activeInviteCount = await prisma.workspaceInvitation.count({
+    where: { workspaceId: workspace.id, acceptedAt: null, revokedAt: null, expiresAt: { gt: now } },
+  });
+  const dateLabel = workspace.weddingDate
+    ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: workspace.timezone }).format(workspace.weddingDate)
+    : "Date not set";
+  const countdown = workspace.weddingDate ? getWeddingCountdown(workspace.weddingDate, workspace.timezone) : null;
+  const location = [workspace.venue, workspace.city].filter(Boolean).join(", ");
+  const couple = workspace.partnerOne && workspace.partnerTwo ? `${workspace.partnerOne} & ${workspace.partnerTwo}` : workspace.name;
+  const monogram = [workspace.partnerOne, workspace.partnerTwo]
+    .map((name) => name?.trim().slice(0, 1).toUpperCase())
+    .filter(Boolean)
+    .join(" & ") || workspace.name.trim().slice(0, 1).toUpperCase();
+  const greetingName = session.user.name?.trim().split(/\s+/)[0] || "there";
+  const partnerInvitation = workspace.invitations[0];
+  const memberCount = workspace.memberships.length;
+  const managerCount = workspace.memberships.filter((member) => member.role === "MANAGER").length;
+  const adminCount = workspace.memberships.filter((member) => member.role === "ADMIN").length;
 
-  return <main className={styles.page}>
-    <header className={styles.header}><Link className={styles.brand} href="/">✳ <span>wedora</span></Link><div className={styles.accountActions}><span className={styles.account}>Signed in as {session.user.email}</span><SignOutButton /></div></header>
-    <section className={styles.hero}>
-      <p className={styles.eyebrow}>YOUR PRIVATE WEDDING SPACE</p>
-      <h1>{workspace.name}</h1>
-      <p className={styles.subtitle}>{isAdmin ? "You are an Admin and can manage wedding details and members." : "You are a Manager and can help with wedding planning."}</p>
-      <WorkspaceDetailsEditor isAdmin={isAdmin} workspace={{ id: workspace.id, partnerOne: workspace.partnerOne, partnerTwo: workspace.partnerTwo, weddingDate: workspace.weddingDate?.toISOString().slice(0, 10) ?? "", timezone: workspace.timezone, city: workspace.city ?? "", venue: workspace.venue ?? "" }} />
-    </section>
-    <section className={styles.panels} aria-label="Workspace setup status">
-      <article className={styles.panel}>
-        <div className={styles.panelIcon} aria-hidden="true">♙</div>
-        <p className={styles.eyebrow}>WEDDING TEAM</p>
-        <h2>Your wedding team</h2>
-        <WorkspaceMembers workspaceId={workspace.id} currentUserId={session.user.id} members={workspace.memberships} isAdmin={isAdmin} />
-        {partnerInvitation && <InvitationDelivery workspaceId={workspace.id} invitationId={partnerInvitation.id} email={partnerInvitation.email} status={partnerInvitation.acceptedAt ? "accepted" : partnerInvitation.expiresAt <= new Date() ? "expired" : partnerInvitation.deliveryStatus === "SENT" ? "sent" : "pending"} />}
-        {isAdmin && <><InviteManager workspaceId={workspace.id} />{managerInvitations.map((invitation) => <InvitationDelivery key={invitation.id} workspaceId={workspace.id} invitationId={invitation.id} email={invitation.email} role="MANAGER" status={invitation.expiresAt <= new Date() ? "expired" : invitation.deliveryStatus === "SENT" ? "sent" : "pending"} />)}</>}
-      </article>
-      <article className={styles.panel}>
-        <div className={styles.panelIcon} aria-hidden="true">✳</div>
-        <p className={styles.eyebrow}>NEXT UP</p>
-        <h2>Your planning space</h2>
-        <p className={styles.panelCopy}>Your wedding details and team are in place. Guest lists, events, tasks, and the wedding dashboard are the next pieces to build.</p>
-        <span className={styles.comingSoon}>Planning tools are coming next</span>
-      </article>
-    </section>
-  </main>;
+  return <WorkspaceShell workspaceId={workspace.id} couple={couple} userName={session.user.name || session.user.email} userEmail={session.user.email} role={isAdmin ? "ADMIN" : "MANAGER"} active="overview">
+      <div className={styles.content}>
+        <section className={styles.welcome} aria-labelledby="overview-title">
+          <div className={styles.welcomeText}>
+            <p className={styles.eyebrow}>YOUR WEDDING WORKSPACE</p>
+            <h1 id="overview-title">Namaste, {greetingName}</h1>
+            <p className={styles.welcomeCopy}>A thoughtful place to plan your celebration, together.</p>
+          </div>
+        </section>
+
+        <section className={styles.celebrationCard} aria-labelledby="celebration-title">
+          <div className={styles.celebrationMonogram} aria-hidden="true">{monogram}</div>
+          <div className={styles.celebrationDetails}>
+            <p className={styles.celebrationEyebrow}>THE WEDDING OF</p>
+            <h2 id="celebration-title">{couple}</h2>
+            <div className={styles.celebrationMeta}>
+              <span><NavIcon name="calendar" />{dateLabel}</span>
+              <span><NavIcon name="pin" />{location || "Venue and city not set"}</span>
+            </div>
+            <a className={styles.celebrationEdit} href="#wedding-settings">Edit wedding details <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className={styles.countdownBlock}>
+            <span className={styles.countdownOrnament} aria-hidden="true">✳</span>
+            <strong>{countdown?.value ?? "—"}</strong>
+            <span>{countdown?.label ?? "Set your wedding date"}</span>
+          </div>
+        </section>
+
+        <section className={styles.overviewGrid} aria-label="Planning overview and wedding team">
+          <article className={`${styles.panel} ${styles.planningPanel}`}>
+            <div className={styles.panelHeading}>
+              <div><p className={styles.panelEyebrow}>YOUR CELEBRATION, STEP BY STEP</p><h2>Planning overview</h2></div>
+              <span className={styles.planStatus}>Getting started</span>
+            </div>
+            <p className={styles.planningIntro}>Your wedding details are in place. Guest planning is the next step.</p>
+            <ol className={styles.planList}>
+              <li className={styles.planNext}>
+                <span className={styles.planIcon}><NavIcon name="guests" /></span>
+                <span className={styles.planCopy}><strong>Guest list & RSVPs</strong><small>Bring your guests and responses together.</small></span>
+                <span className={styles.planBadge}>NEXT</span>
+              </li>
+              <li>
+                <span className={styles.planIcon}><NavIcon name="events" /></span>
+                <span className={styles.planCopy}><strong>Events & schedule</strong><small>Plan each ceremony, time, and venue.</small></span>
+                <span className={styles.planLater}>UP NEXT</span>
+              </li>
+              <li>
+                <span className={styles.planIcon}><NavIcon name="budget" /></span>
+                <span className={styles.planCopy}><strong>Budget & tasks</strong><small>Keep costs and to-dos in one place.</small></span>
+                <span className={styles.planLater}>PLANNED</span>
+              </li>
+            </ol>
+          </article>
+
+          <article className={`${styles.panel} ${styles.teamPanel}`}>
+            <div className={styles.panelHeading}>
+              <div><p className={styles.panelEyebrow}>PLAN TOGETHER</p><h2>Your wedding team</h2></div>
+              <a className={styles.teamManage} href="#wedding-settings">Manage <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className={styles.teamCount}><strong>{memberCount}</strong><span>{memberCount === 1 ? "person has" : "people have"} access to this wedding</span></div>
+            <ul className={styles.teamList}>
+              {workspace.memberships.map((member) => <li key={member.id}>
+                <span className={styles.teamAvatar}>{(member.user.name || member.user.email).slice(0, 1).toUpperCase()}</span>
+                <span className={styles.teamIdentity}><strong>{member.user.name || "Wedora member"}{member.userId === session.user.id ? " · you" : ""}</strong><small>{member.user.email}</small></span>
+                <span className={member.role === "ADMIN" ? styles.adminRole : styles.managerRole}>{member.role === "ADMIN" ? "Admin" : "Manager"}</span>
+              </li>)}
+            </ul>
+            <div className={styles.teamFooter}>
+              <span>{adminCount} {adminCount === 1 ? "Admin" : "Admins"} · {managerCount} {managerCount === 1 ? "Manager" : "Managers"}</span>
+              {activeInviteCount > 0 && <span>{activeInviteCount} pending {activeInviteCount === 1 ? "invite" : "invites"}</span>}
+            </div>
+          </article>
+        </section>
+
+        <section className={styles.settingsSection} id="wedding-settings" aria-labelledby="settings-title">
+          <div className={styles.settingsHeading}><div><p className={styles.panelEyebrow}>WORKSPACE SETTINGS</p><h2 id="settings-title">Wedding details & team</h2><p>Keep the celebration information accurate and invite the people planning with you.</p></div></div>
+          <div className={styles.settingsGrid}>
+            <article className={styles.settingsCard}>
+              <div className={styles.settingsCardTitle}><span className={`${styles.metricIcon} ${styles.iconRose}`}><NavIcon name="settings" /></span><div><h3>Wedding details</h3><p>Names, date, and location for your celebration.</p></div></div>
+              <WorkspaceDetailsEditor isAdmin={isAdmin} workspace={{ id: workspace.id, partnerOne: workspace.partnerOne, partnerTwo: workspace.partnerTwo, weddingDate: workspace.weddingDate?.toISOString().slice(0, 10) ?? "", timezone: workspace.timezone, city: workspace.city ?? "", venue: workspace.venue ?? "" }} />
+            </article>
+            <article className={styles.settingsCard}>
+              <div className={styles.settingsCardTitle}><span className={`${styles.metricIcon} ${styles.iconSage}`}><NavIcon name="team" /></span><div><h3>Your wedding team</h3><p>Admins and Managers who can access this workspace.</p></div></div>
+              <WorkspaceMembers workspaceId={workspace.id} currentUserId={session.user.id} members={workspace.memberships} isAdmin={isAdmin} />
+              {partnerInvitation && <InvitationDelivery workspaceId={workspace.id} invitationId={partnerInvitation.id} email={partnerInvitation.email} status={partnerInvitation.acceptedAt ? "accepted" : partnerInvitation.expiresAt <= now ? "expired" : partnerInvitation.deliveryStatus === "SENT" ? "sent" : "pending"} />}
+              {isAdmin && <><InviteManager workspaceId={workspace.id} />{managerInvitations.map((invitation) => <InvitationDelivery key={invitation.id} workspaceId={workspace.id} invitationId={invitation.id} email={invitation.email} role="MANAGER" status={invitation.expiresAt <= now ? "expired" : invitation.deliveryStatus === "SENT" ? "sent" : "pending"} />)}</>}
+            </article>
+          </div>
+        </section>
+
+        <footer className={styles.footer}><span>Wedora</span><span>Your wedding details are private to the people you invite.</span><a href="#overview-title">Back to top ↑</a></footer>
+      </div>
+  </WorkspaceShell>;
 }
 
-function WorkspaceLoading() {
-  return <main className={styles.page} aria-busy="true">
-    <header className={styles.header}><Link className={styles.brand} href="/">✳ <span>wedora</span></Link></header>
-    <section className={styles.hero}><p className={styles.eyebrow}>YOUR PRIVATE WEDDING SPACE</p><h1>Loading your wedding…</h1><p className={styles.subtitle}>Checking your workspace access.</p></section>
-  </main>;
+function getWeddingCountdown(weddingDate: Date, timeZone: string) {
+  const getKey = (date: Date) => {
+    const parts = new Intl.DateTimeFormat("en", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+    const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+    return `${values.year}-${values.month}-${values.day}`;
+  };
+  const dateKey = getKey(weddingDate);
+  const todayKey = getKey(new Date());
+  const delta = Math.round((Date.parse(`${dateKey}T00:00:00Z`) - Date.parse(`${todayKey}T00:00:00Z`)) / 86_400_000);
+  if (delta < 0) return { value: String(Math.abs(delta)), label: Math.abs(delta) === 1 ? "day since the wedding" : "days since the wedding" };
+  if (delta === 0) return { value: "Today", label: "your celebration day" };
+  return { value: String(delta), label: delta === 1 ? "day to your wedding" : "days to your wedding" };
 }
+

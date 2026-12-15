@@ -4,6 +4,18 @@
   color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 1.5rem;
+
+  --wedora-ink: #343b35;
+  --wedora-muted: #596059;
+  --wedora-paper: #f7f3eb;
+  --wedora-surface: #fff;
+  --wedora-surface-soft: #f4f0e8;
+  --wedora-line: #e6e2da;
+  --wedora-sage: #343b35;
+  --wedora-blush: #ead5d2;
+  --wedora-blush-soft: #ffedea;
+  --wedora-success: #296b3c;
+  --wedora-danger: #a62b28;
 }
 
 * {
@@ -17,8 +29,10 @@ body {
 }
 
 body {
-  background: #f8f6f0;
-  color: #282921;
+  background: var(--wedora-paper);
+  color: var(--wedora-ink);
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {

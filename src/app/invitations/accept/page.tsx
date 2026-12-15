@@ -6,15 +6,15 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import SignOutButton from "@/components/shared/sign-out-button";
+import RouteLoading from "@/components/shared/route-loading";
 import AcceptInvitation from "./accept-invitation";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Accept wedding invitation | Wedora", robots: { index: false } };
 
 export default function AcceptInvitationPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
-  return <Suspense fallback={<InvitationLoading />}><InvitationContent searchParams={searchParams} /></Suspense>;
+  return <Suspense fallback={<RouteLoading title="Checking your invitation" description="We’re verifying the link and preparing the right next step." />}><InvitationContent searchParams={searchParams} /></Suspense>;
 }
-
 async function InvitationContent({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   const { token = "" } = await searchParams;
   const safeToken = token.length >= 32 && token.length <= 100 ? token : "";
@@ -50,14 +50,3 @@ async function InvitationContent({ searchParams }: { searchParams: Promise<{ tok
   </main>;
 }
 
-function InvitationLoading() {
-  return <main className={styles.page}>
-    <Link className={styles.brand} href="/">✳ <span>wedora</span></Link>
-    <section className={styles.card} aria-busy="true">
-      <div className={styles.mark} aria-hidden="true">✳</div>
-      <p className={styles.eyebrow}>WEDDING WORKSPACE INVITATION</p>
-      <h1>Loading invitation…</h1>
-      <p className={styles.intro}>Checking that this private invitation is still active.</p>
-    </section>
-  </main>;
-}

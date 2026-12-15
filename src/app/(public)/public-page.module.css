@@ -39,7 +39,7 @@
   text-decoration: none;
 }
 
-.brand span { color: #b77e70; }
+.brand span { color: #805047; }
 
 .nav,
 .footerLinks {
@@ -67,8 +67,8 @@
 
 .eyebrow {
   margin: 0 0 0.6rem;
-  color: #8c5d55;
-  font-size: 0.875rem;
+  color: #70483f;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -90,8 +90,8 @@
 
 .updated {
   margin: 1.2rem 0 0;
-  color: #77786f;
-  font-size: 0.875rem;
+  color: #55564e;
+  font-size: 0.9375rem;
 }
 
 .body {
@@ -139,7 +139,7 @@
   justify-content: space-between;
   gap: 1rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .footerLinks { gap: 0.85rem; }
@@ -164,3 +164,18 @@
   .main { width: min(100% - 2rem, 820px); margin-block: 2.5rem; }
   .footerInner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 1rem; }
 }
+
+.page { background: var(--wedora-paper); color: var(--wedora-ink); font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.header, .footer { border-color: var(--wedora-line); background: #fbfaf7; }
+.headerInner { min-height: 64px; }
+.brand, .brand span { color: var(--wedora-ink); }
+.nav a, .footerLinks a, .body a { color: #75434c; }
+.main { margin-block: 3rem; }
+.title { font-size: clamp(2.2rem, 5vw, 3.25rem); line-height: 1.04; }
+.description { font-size: 1rem; }
+.body { margin-top: 2rem; }
+.body section { padding-block: 1.1rem; border-color: var(--wedora-line); }
+.body h2 { font-size: 1.35rem; }
+.note, .contactCard { border-color: var(--wedora-line); border-radius: 8px; background: #fff; }
+.footerInner { min-height: 64px; }
+@media(max-width:600px){.main{margin-block:2rem}.headerInner{min-height:0}}

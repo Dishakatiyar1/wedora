@@ -31,7 +31,7 @@ describe("email helpers", () => {
   });
 
   it("sends Gmail mail using a normalized App Password and the authenticated sender", async () => {
-    await sendTransactionalEmail(message);
+    const result = await sendTransactionalEmail(message);
 
     expect(createTransport).toHaveBeenCalledWith(expect.objectContaining({
       host: "smtp.gmail.com",
@@ -45,6 +45,7 @@ describe("email helpers", () => {
       subject: message.subject,
     }));
     expect(smtp.close).toHaveBeenCalledOnce();
+    expect(result.providerMessageId).toBe("test-id");
   });
 
   it("fails before connecting when the Gmail App Password is missing", async () => {
@@ -75,16 +76,17 @@ describe("email helpers", () => {
     process.env.EMAIL_PROVIDER = "resend";
     process.env.RESEND_API_KEY = "re_test_key";
     process.env.EMAIL_FROM_ADDRESS = "Wedora <auth@example.com>";
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ id: "resend-test-id" }) });
     vi.stubGlobal("fetch", fetchMock);
 
-    await sendTransactionalEmail(message);
+    const result = await sendTransactionalEmail(message);
 
     expect(fetchMock).toHaveBeenCalledWith("https://api.resend.com/emails", expect.objectContaining({
       method: "POST",
       headers: expect.objectContaining({ Authorization: "Bearer re_test_key" }),
       body: expect.stringContaining(message.to),
     }));
+    expect(result.providerMessageId).toBe("resend-test-id");
   });
 
   it("includes Resend's rejection reason in the server error", async () => {

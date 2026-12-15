@@ -1,6 +1,6 @@
 .site {
   --ink: #282921;
-  --muted: #77766f;
+  --muted: #55564e;
   --paper: #f8f6f0;
   --paper-deep: #f0ede5;
   --rose: #a3445b;
@@ -61,7 +61,7 @@
   padding: 0.35rem 1rem;
   color: #f9f4e9;
   background: #414b3d;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 550;
   letter-spacing: 0.055em;
   text-align: center;
@@ -123,7 +123,7 @@
   align-items: center;
   gap: clamp(1.3rem, 3vw, 3rem);
   color: #5d5d56;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 550;
 }
 
@@ -148,7 +148,7 @@
   gap: 0.75rem;
   padding: 0.75rem 1.15rem;
   border-radius: 999px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 650;
   transition: color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
@@ -230,7 +230,7 @@
 .mobileMenu nav a {
   padding: 0.75rem 0.8rem;
   border-radius: 0.65rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .mobileMenu nav a:hover {
@@ -269,7 +269,7 @@
   gap: 0.7rem;
   margin: 0;
   color: var(--rose-dark);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1.4;
@@ -343,7 +343,7 @@
   align-items: center;
   gap: 0.5rem;
   color: #57584f !important;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 650;
   transition: color 180ms ease, transform 180ms ease;
 }
@@ -359,7 +359,7 @@
   gap: 0.75rem;
   margin-top: 2.25rem;
   color: #78776f;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .avatarStack {
@@ -378,7 +378,7 @@
   color: #fff;
   background: var(--rose);
   font-family: var(--serif);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .avatarStack span:nth-child(2) {
@@ -484,8 +484,8 @@
 .workspaceKicker,
 .workspaceStats > div > span,
 .eventsHeading {
-  color: #85847a;
-  font-size: 0.875rem;
+  color: #55564e;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.13em;
 }
@@ -506,8 +506,8 @@
 }
 
 .workspaceKicker {
-  color: #a06c6c;
-  font-size: 0.875rem;
+  color: #764a48;
+  font-size: 0.9375rem;
 }
 
 .workspaceHeading > strong {
@@ -527,7 +527,7 @@
 .workspaceDate {
   margin-top: 0.1rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .workspaceDate b {
@@ -547,7 +547,7 @@
 
 .countdownLabel {
   color: #6d665e;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .countdownNumber {
@@ -559,7 +559,7 @@
 
 .countdownNumber small {
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   letter-spacing: 0;
 }
 
@@ -594,7 +594,7 @@
 }
 
 .workspaceStats > div > span {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   letter-spacing: 0.1em;
 }
 
@@ -608,7 +608,7 @@
 .workspaceStats strong small {
   color: #79776f;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .workspaceEvents {
@@ -618,13 +618,13 @@
 
 .eventsHeading {
   margin-bottom: 0.35rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .eventsHeading > span:last-child {
   gap: 0.25rem;
   color: var(--rose);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   letter-spacing: 0;
 }
 
@@ -648,14 +648,14 @@
   flex: 0 0 auto;
   place-content: center;
   border-radius: 0.45rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1;
   text-align: center;
 }
 
 .eventDate b {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .eventDateRose {
@@ -674,20 +674,20 @@
 }
 
 .eventRow strong {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 650;
   line-height: 1.3;
 }
 
 .eventRow small {
-  color: #85847a;
-  font-size: 0.875rem;
+  color: #55564e;
+  font-size: 0.9375rem;
 }
 
 .eventDots {
   margin-left: auto;
-  color: #aaa79d;
-  font-size: 0.875rem;
+  color: #59584f;
+  font-size: 0.9375rem;
   letter-spacing: 0.1em;
 }
 
@@ -716,7 +716,7 @@
   border-radius: 50%;
   color: #fff;
   background: var(--sage);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .floatingNote > span:last-child {
@@ -725,12 +725,12 @@
 }
 
 .floatingNote strong {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .floatingNote small {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .floatingPhoto {
@@ -835,9 +835,9 @@
   margin-inline: auto;
   padding: 1.2rem 0 1.4rem;
   border-top: 1px solid var(--line);
-  color: #77766f;
+  color: #55564e;
   font-family: var(--serif);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-style: italic;
 }
 
@@ -846,7 +846,7 @@
   align-items: center;
   gap: 0.55rem;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-style: normal;
   font-weight: 600;
 }
@@ -870,8 +870,8 @@
 }
 
 .sectionEyebrow {
-  color: #77766f;
-  font-size: 0.875rem;
+  color: #55564e;
+  font-size: 0.9375rem;
   letter-spacing: 0.16em;
 }
 
@@ -966,7 +966,7 @@
 }
 
 .featureCard:nth-child(3) .featureIcon {
-  color: #92703d;
+  color: #6e501c;
   background: #f0e9d8;
 }
 
@@ -985,9 +985,9 @@
 }
 
 .featureNumber {
-  color: #aaa79d;
+  color: #59584f;
   font-family: var(--serif);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-style: italic;
 }
 
@@ -1003,7 +1003,7 @@
 .featureCard p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.7;
 }
 
@@ -1089,7 +1089,7 @@
   align-items: center;
   gap: 0.6rem;
   color: #f0d2c9 !important;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 650;
 }
 
@@ -1137,7 +1137,7 @@
   place-items: center;
   border-radius: 50%;
   font-family: var(--serif);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .peopleIconRose {
@@ -1168,7 +1168,7 @@
 
 .peopleCard small {
   color: #c6c8bd;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .peopleCardCheck {
@@ -1181,7 +1181,7 @@
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
   color: #e5d2ad;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .peopleFootnote {
@@ -1192,7 +1192,7 @@
   margin-left: 2.2rem;
   color: #c5c8bd;
   font-family: var(--serif);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-style: italic;
 }
 
@@ -1220,7 +1220,7 @@
   max-width: 300px;
   margin: 0 0 0.25rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.8;
 }
 
@@ -1294,7 +1294,7 @@
 .stepShapeCalendar small {
   margin-top: 0.3rem;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
@@ -1329,7 +1329,7 @@
   border-radius: 50%;
   color: #fff;
   background: var(--sage);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-style: normal;
 }
 
@@ -1351,7 +1351,7 @@
   max-width: 300px;
   margin: 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.75;
 }
 
@@ -1419,7 +1419,7 @@
 .inviteLabel,
 .inviteDate {
   color: #7e746b;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-align: center;
@@ -1458,7 +1458,7 @@
   color: #58664f;
   background: #f1f1e8;
   font-family: var(--serif);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.25;
   text-align: center;
 }
@@ -1472,7 +1472,7 @@
   max-width: 430px;
   margin: 1rem 0 1.45rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.8;
 }
 
@@ -1504,7 +1504,7 @@
   max-width: 310px;
   margin: 0.85rem 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.75;
 }
 
@@ -1556,7 +1556,7 @@
   max-width: 610px;
   margin: -0.25rem 2.5rem 1.15rem 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.8;
   animation: reveal 220ms ease both;
 }
@@ -1597,7 +1597,7 @@
 .finalEyebrow {
   margin: 0 0 1.3rem;
   color: #f0d5c8;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.17em;
 }
@@ -1615,7 +1615,7 @@
   max-width: 440px;
   margin: 1.15rem 0 1.4rem;
   color: #ead9d1;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.8;
 }
 
@@ -1634,7 +1634,7 @@
 .finalNote {
   margin-top: 0.95rem;
   color: #e2c9c3;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .footer {
@@ -1661,9 +1661,9 @@
 
 .footerMain > p {
   margin: 0;
-  color: #77766f;
+  color: #55564e;
   font-family: var(--serif);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-style: italic;
 }
 
@@ -1672,7 +1672,7 @@
   flex-wrap: wrap;
   gap: 1.4rem;
   color: #66665e;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 550;
 }
 
@@ -1682,8 +1682,8 @@
   gap: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
-  color: #8a8980;
-  font-size: 0.875rem;
+  color: #59584f;
+  font-size: 0.9375rem;
 }
 
 @keyframes rise-in {
@@ -1847,7 +1847,7 @@
     min-height: 38px;
     flex-wrap: wrap;
     gap: 0.35rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .headerInner,
@@ -1872,7 +1872,7 @@
   }
 
   .eyebrow {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     letter-spacing: 0.11em;
   }
 
@@ -1902,7 +1902,7 @@
     align-items: flex-start;
     max-width: 320px;
     margin-top: 1.2rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .heroVisual {
@@ -1941,7 +1941,7 @@
   }
 
   .workspaceStats > div > span {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     letter-spacing: 0.07em;
   }
 
@@ -1964,7 +1964,7 @@
 
   .photoCaption {
     bottom: -16px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .floatingNote {
@@ -1975,21 +1975,21 @@
   }
 
   .floatingNote strong {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .floatingNote small {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .heroBottom {
     padding-block: 0.9rem 1.1rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .heroBottom a {
     gap: 0.4rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .heroBottom a span {
@@ -2002,7 +2002,7 @@
   }
 
   .sectionEyebrow {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     letter-spacing: 0.12em;
   }
 
@@ -2021,7 +2021,7 @@
   }
 
   .introText {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .featureGrid {
@@ -2051,7 +2051,7 @@
 
   .featureCard p {
     max-width: 390px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .peopleSection {
@@ -2066,7 +2066,7 @@
   }
 
   .peopleCopy > p {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .peopleCards {
@@ -2081,12 +2081,12 @@
   }
 
   .peopleCard small {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .peopleFootnote {
     margin-left: 0.6rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .stepsSection {
@@ -2105,7 +2105,7 @@
 
   .stepsHeader > p {
     max-width: 430px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .stepsGrid {
@@ -2129,7 +2129,7 @@
   }
 
   .stepCard p {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .guestSection {
@@ -2162,7 +2162,7 @@
     bottom: 12%;
     width: 65px;
     height: 65px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .guestCopy {
@@ -2171,7 +2171,7 @@
   }
 
   .guestCopy > p {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .faqSection {
@@ -2180,7 +2180,7 @@
   }
 
   .faqIntro > p {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .faqList summary {
@@ -2190,7 +2190,7 @@
 
   .faqList details p {
     margin-right: 1rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .finalCta {
@@ -2203,7 +2203,7 @@
 
   .finalDescription {
     max-width: 360px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .footer {
@@ -2217,19 +2217,19 @@
   }
 
   .footerMain > p {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .footerMain nav {
     gap: 1rem;
     margin-top: 0.65rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .footerBottom {
     flex-direction: column;
     gap: 0.25rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -2274,4 +2274,251 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* A tighter page rhythm keeps the public homepage focused and easier to scan. */
+.heroInner {
+  min-height: 590px;
+  padding-block: 3.5rem 3.2rem;
+}
+
+.heroVisual { min-height: 455px; }
+.heroBottom { padding-block: 0.85rem 1rem; }
+.introSection { padding-block: 4.8rem 5rem; }
+.featureGrid { margin-top: 2.35rem; }
+.peopleSection { padding-block: 4.7rem; }
+.stepsSection { padding-block: 4.8rem 5rem; }
+.stepsGrid { margin-top: 2.2rem; }
+.guestSection { padding-bottom: 4.8rem; }
+.guestCard { min-height: 320px; gap: 3.4rem; padding: 2.5rem 3.8rem; }
+.guestIllustration { min-height: 260px; }
+.inviteCard { min-height: 240px; }
+.faqSection { gap: 4rem; padding-block: 0.5rem 5.5rem; }
+.finalCta { padding-block: 4.5rem 4rem; }
+.footer { padding-top: 2rem; }
+.footerMain { padding-bottom: 1.5rem; }
+
+@media (max-width: 1120px) {
+  .heroInner { min-height: 550px; padding-block: 3.2rem 2.8rem; }
+  .heroVisual { min-height: 430px; }
+  .guestCard { gap: 2.6rem; padding-inline: 2.7rem; }
+}
+
+@media (max-width: 900px) {
+  .heroInner { min-height: 0; padding-block: 3.5rem 1rem; }
+  .heroVisual { min-height: 500px; }
+  .introSection { padding-block: 4rem 4.4rem; }
+  .peopleSection { padding-block: 4.2rem; }
+  .stepsSection { padding-block: 4.2rem 4.6rem; }
+  .stepsGrid { margin-top: 2rem; }
+  .guestCard { min-height: 0; padding: 2.2rem 2rem; }
+  .faqSection { gap: 2.5rem; padding-bottom: 4.8rem; }
+}
+
+@media (max-width: 640px) {
+  .heroInner { padding-top: 2.8rem; padding-bottom: 0.9rem; }
+  .heroVisual { min-height: 405px; margin-top: 0.2rem; }
+  .heroBottom { padding-block: 0.7rem 0.85rem; }
+  .introSection { padding-block: 3.2rem 3.5rem; }
+  .featureGrid { margin-top: 1.45rem; }
+  .peopleSection { padding-block: 3.1rem 3rem; }
+  .stepsSection { padding-block: 3.2rem 3.5rem; }
+  .stepsGrid { gap: 1.25rem; margin-top: 1.35rem; }
+  .guestSection { padding-bottom: 3.2rem; }
+  .guestCard { gap: 1rem; padding: 1.15rem 1rem 1.4rem; }
+  .guestIllustration { min-height: 245px; }
+  .inviteCard { min-height: 225px; }
+  .faqSection { gap: 1.3rem; padding-bottom: 3.6rem; }
+  .finalCta { padding-block: 3.4rem; }
+  .footer { padding-top: 1.5rem; }
+  .footerMain { padding-bottom: 1.1rem; }
+}
+
+@media (max-width: 360px) {
+  .heroVisual { min-height: 380px; }
+}
+
+/* Keep the public hero balanced at common laptop and desktop heights. */
+@media (min-width: 901px) {
+  .heroInner {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.1rem;
+    padding-block: 2.4rem 2rem;
+  }
+
+  .hero h1 {
+    max-width: 610px;
+    margin-block: 0.9rem 0.85rem;
+    font-size: clamp(3.5rem, 4.8vw, 4.7rem);
+    line-height: 0.96;
+  }
+
+  .heroActions { margin-top: 1.25rem; }
+  .heroNote { margin-top: 1.2rem; }
+
+  .heroVisual { min-height: 420px; }
+  .workspaceCard {
+    width: min(100%, 465px);
+    padding: 0.95rem 1.05rem 0.85rem;
+  }
+  .workspaceHeading { padding-block: 0.95rem 0.8rem; }
+  .workspaceHeading > strong { font-size: 1.8rem; }
+  .countdownPanel { padding-block: 0.65rem; }
+  .workspaceStats { padding-block: 0.65rem; }
+  .workspaceEvents { padding-top: 0.5rem; }
+  .eventRow { padding-block: 0.35rem; }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero h1 { font-size: clamp(3.15rem, 4.6vw, 3.8rem); }
+  .heroVisual { min-height: 390px; }
+  .workspaceCard { width: min(100%, 420px); }
+  .floatingPhoto { width: 100px; height: 120px; }
+}
+
+/* Refined public-page type scale and surfaces from the Wedora design system. */
+.site {
+  --ink: var(--wedora-ink);
+  --muted: var(--wedora-muted);
+  --paper: var(--wedora-paper);
+  --paper-deep: var(--wedora-surface-soft);
+  --rose: #9c5965;
+  --rose-dark: #75434c;
+  --rose-soft: var(--wedora-blush-soft);
+  --sage: #667663;
+  --sage-soft: #e9f0e6;
+  --line: var(--wedora-line);
+  line-height: 1.55;
+}
+
+.announcement { min-height: 32px; padding-block: 0.25rem; }
+.headerInner { height: 70px; }
+.heroInner { padding-block: 2rem 1.65rem; }
+.hero h1 {
+  max-width: 570px;
+  font-size: clamp(3.1rem, 4.35vw, 4.35rem);
+  line-height: 0.98;
+}
+.heroDescription { max-width: 440px; font-size: 1rem; line-height: 1.65; }
+.primaryButton,
+.finalButton { background: var(--wedora-sage); box-shadow: none; }
+.primaryButton:hover,
+.finalButton:hover { background: #252d27; box-shadow: 0 8px 18px #343b3520; }
+.headerCta { min-height: 40px; border-radius: 8px; }
+.featureCard,
+.guestCard,
+.inviteCard,
+.faqList details { border-color: var(--wedora-line); }
+.featureCard { min-height: 230px; padding: 1rem; border-radius: 10px; box-shadow: none; }
+.featureCard:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #343b350c; }
+.featureIcon { width: 40px; height: 40px; }
+.featureIcon svg { width: 21px; height: 21px; }
+.featureCard h3 { margin-top: 1rem; font-size: 1.2rem; }
+.featureCard p,
+.introText,
+.peopleCopy > p,
+.stepsHeader > p,
+.guestCopy > p,
+.faqIntro > p,
+.finalDescription { font-size: 0.95rem; line-height: 1.65; }
+.introSection { padding-block: 3.8rem 4rem; }
+.introGrid { gap: 2.5rem; margin-top: 1.15rem; }
+.introGrid h2,
+.peopleCopy h2,
+.stepsHeader h2,
+.guestCopy h2,
+.faqIntro h2 { font-size: clamp(2.35rem, 3.6vw, 3.45rem); line-height: 1.02; }
+.featureGrid { gap: 0.7rem; margin-top: 1.8rem; }
+.peopleSection { padding-block: 3.8rem; }
+.peopleCards { gap: 0.55rem; }
+.peopleCard { min-height: 70px; padding: 0.7rem 0.85rem; }
+.stepsSection { padding-block: 3.8rem 4rem; }
+.stepsGrid { gap: 0.8rem; margin-top: 1.8rem; }
+.stepCard { padding-right: 0.65rem; }
+.guestSection { padding-bottom: 4rem; }
+.guestCard { gap: 2rem; padding: 2rem 2.5rem; border-radius: 12px; }
+.guestIllustration { min-height: 235px; }
+.inviteCard { min-height: 210px; border-radius: 10px; }
+.faqSection { gap: 3rem; padding-block: 0.25rem 4.2rem; }
+.faqList summary { min-height: 58px; font-size: 1rem; }
+.finalCta { padding-block: 3.6rem 3.3rem; background: #343b35; }
+.finalCta h2 { font-size: clamp(2.8rem, 5vw, 4.2rem); }
+.footer { padding-top: 1.6rem; }
+.footerMain { padding-bottom: 1.2rem; }
+
+@media (max-width: 900px) {
+  .heroInner { padding-block: 2.8rem 0.8rem; }
+  .hero h1 { font-size: clamp(3.35rem, 8vw, 4.7rem); }
+  .heroVisual { min-height: 460px; }
+  .introGrid h2,
+  .peopleCopy h2,
+  .stepsHeader h2,
+  .guestCopy h2,
+  .faqIntro h2 { font-size: clamp(2.25rem, 6.2vw, 3.2rem); }
+}
+
+@media (max-width: 640px) {
+  .announcement { min-height: 30px; font-size: 13px; line-height: 1.3; }
+  .headerInner { height: 62px; }
+  .heroInner { padding-top: 2rem; }
+  .hero h1 { font-size: clamp(3rem, 12vw, 4rem); }
+  .heroActions { gap: 0.55rem 0.9rem; margin-top: 1.2rem; }
+  .heroNote { margin-top: 1rem; }
+  .heroVisual { min-height: 390px; }
+  .introSection { padding-block: 3rem 3.2rem; }
+  .featureCard { min-height: 205px; }
+  .peopleSection { padding-block: 3rem; }
+  .stepsSection { padding-block: 3rem 3.2rem; }
+  .guestCard { padding: 1.25rem 1rem; }
+  .faqSection { padding-bottom: 3.2rem; }
+}
+
+/* Section 02: show the collaboration that exists today, then the guest roadmap. */
+.peopleSection {
+  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  padding-block: 3.6rem;
+  background: #343b35;
+}
+.peopleDecor { font-size: 16rem; color: #ffffff06; }
+.peopleCopy h2 { margin-top: 0.9rem; font-size: clamp(2.5rem, 3.6vw, 3rem); line-height: 1.02; }
+.peopleCopy > p { max-width: 410px; margin-block: 0.85rem 1.1rem; color: #e0e4dd; }
+.lightTextLink { color: #f3d8d1 !important; }
+.peopleCards { gap: 0.55rem; }
+.peopleCard {
+  min-height: 70px;
+  gap: 0.8rem;
+  padding: 0.7rem 0.8rem;
+  border-color: #ffffff20;
+  border-radius: 8px;
+  background: #ffffff09;
+  backdrop-filter: none;
+}
+.peopleCard:hover { transform: translateX(3px); background: #ffffff12; }
+.peopleCardOffset { margin-left: 1rem; }
+.peopleIcon { width: 36px; height: 36px; flex-basis: 36px; border-radius: 8px; font-family: var(--sans); font-size: 0.82rem; font-weight: 700; }
+.peopleIconRose { color: #343b35; background: #ead5d2; }
+.peopleIconGold { color: #343b35; background: #e7dfca; }
+.peopleIconSage { color: #343b35; background: #dce7da; }
+.peopleCard > span:nth-child(2) { min-width: 0; flex: 1; gap: 0.1rem; }
+.peopleCard strong { font-family: var(--sans); font-size: 0.95rem; font-weight: 650; }
+.peopleCard small { color: #d8ddd5; font-size: 0.82rem; line-height: 1.4; }
+.peopleCardStatus { flex: 0 0 auto; padding: 0.28rem 0.45rem; border: 1px solid #ffffff28; border-radius: 5px; color: #f4f6f1; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+.peopleStatusReady { border-color: #b9cbb14d; background: #8ba18125; }
+.peopleStatusPlanned { color: #e6e2d8; background: #ffffff08; }
+
+@media (max-width: 760px) {
+  .peopleSection { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-block: 3rem; }
+  .peopleCopy { max-width: 540px; }
+  .peopleCards { width: min(100%, 540px); }
+  .peopleCardOffset { margin-left: 0.55rem; }
+}
+
+@media (max-width: 420px) {
+  .peopleSection { gap: 1.25rem; padding-block: 2.5rem; }
+  .peopleCopy h2 { font-size: 2.35rem; }
+  .peopleCard { gap: 0.55rem; padding-inline: 0.6rem; }
+  .peopleIcon { width: 32px; height: 32px; flex-basis: 32px; }
+  .peopleCardStatus { padding-inline: 0.35rem; font-size: 0.7rem; }
 }

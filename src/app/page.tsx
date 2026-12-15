@@ -30,7 +30,7 @@ const features = [
     icon: "photo",
     title: "More planning tools are coming",
     description:
-      "Guest lists, event planning, budgets, vendors, and RSVP tools are in progress.",
+      "Organize your private guest list today. Event planning, invitation delivery, and RSVP updates are coming next.",
   },
 ] as const;
 
@@ -263,7 +263,7 @@ export default function HomePage() {
                 Wedding planning brings together two people, families, and many important details. Wedora gives you a private workspace to get started together.
               </p>
               <p>
-                Today, you can create your wedding workspace and invite your partner as an Admin. Guest lists, events, budgets, and other planning tools are being built.
+                Today, you can create your wedding workspace, invite your partner, and manage a private guest list. Event planning, invitation delivery, budgets, and guest RSVP updates are being built.
               </p>
             </div>
           </div>
@@ -288,27 +288,26 @@ export default function HomePage() {
             <div className={styles.sectionEyebrow}><span>02</span> A PLACE FOR YOUR PEOPLE</div>
             <h2 id="people-heading">Make the first step<br /><em>together.</em></h2>
             <p>
-              Create one wedding workspace and invite your partner to join as an Admin. Broader family collaboration and guest tools are on the roadmap.
+              Start with you and your partner, then invite family as Managers. Keep your guest list in the private workspace; guest links and RSVP responses are coming next.
             </p>
-              <Link className={styles.lightTextLink} href="/sign-up">Start your wedding space <ArrowIcon /></Link>
+          <Link className={styles.lightTextLink} href="/sign-up">Start your wedding space <ArrowIcon /></Link>
           </div>
           <div className={styles.peopleCards}>
             <article className={styles.peopleCard}>
               <span className={`${styles.peopleIcon} ${styles.peopleIconRose}`}>01</span>
-              <span><strong>You two</strong><small>The decisions, dates, and big picture</small></span>
-              <span className={styles.peopleCardCheck}>✓</span>
+              <span><strong>You and your partner</strong><small>Two Admins, one shared workspace</small></span>
+              <span className={`${styles.peopleCardStatus} ${styles.peopleStatusReady}`}>Ready</span>
             </article>
             <article className={`${styles.peopleCard} ${styles.peopleCardOffset}`}>
               <span className={`${styles.peopleIcon} ${styles.peopleIconGold}`}>02</span>
-              <span><strong>Your family</strong><small>Family member roles are in progress</small></span>
-              <span className={styles.peopleCardCheck}>…</span>
+              <span><strong>Family Managers</strong><small>Invite relatives to help with planning</small></span>
+              <span className={`${styles.peopleCardStatus} ${styles.peopleStatusReady}`}>Available</span>
             </article>
             <article className={styles.peopleCard}>
               <span className={`${styles.peopleIcon} ${styles.peopleIconSage}`}>03</span>
-              <span><strong>Your guests</strong><small>Guest pages and RSVPs are in progress</small></span>
-              <span className={styles.peopleCardCheck}>…</span>
+              <span><strong>Wedding guests</strong><small>Private guest list is ready; guest access is next</small></span>
+              <span className={`${styles.peopleCardStatus} ${styles.peopleStatusReady}`}>Guest list ready</span>
             </article>
-            <div className={styles.peopleFootnote}><span>✳</span> Start with a workspace for the two of you.</div>
           </div>
         </section>
 
@@ -353,7 +352,7 @@ export default function HomePage() {
               <div className={styles.sectionEyebrow}><span>04</span> FOR THE PEOPLE YOU LOVE</div>
               <h2 id="guest-heading">Your guests have<br />a place <em>in the story.</em></h2>
               <p>
-                Public wedding pages, guest lists, RSVPs, and photo sharing are planned for future releases. The preview shows an illustrative direction, not live features.
+                Private guest lists are ready inside your wedding workspace. Public wedding pages, guest RSVP links, and photo sharing are planned for future releases. The preview shows an illustrative direction, not live features.
               </p>
               <Link className={styles.outlineButton} href="/demo">View the product preview <ArrowIcon /></Link>
             </div>
@@ -373,15 +372,15 @@ export default function HomePage() {
             </details>
             <details>
               <summary>Do guests need to create an account?<span>+</span></summary>
-              <p>Guest access and RSVPs are not available yet. We plan to let guests view wedding details and respond without creating an account.</p>
+              <p>You can manage your guest list in your private wedding workspace. Guest links and RSVP responses are not available yet; we plan to let guests respond without creating an account.</p>
             </details>
             <details>
               <summary>Can our family help with the planning?<span>+</span></summary>
-              <p>Right now, you can invite your partner as a second Admin. Additional family roles and collaboration tools are in progress.</p>
+              <p>Yes. Invite family members as Managers to help with guest list and wedding planning. Your partner can join as an Admin.</p>
             </details>
             <details>
               <summary>Can I start planning with Wedora today?<span>+</span></summary>
-              <p>Yes. Create an account, set up your wedding workspace, and invite your partner as an Admin. Guest management and broader planning tools are still being built.</p>
+              <p>Yes. Create an account, set up your wedding workspace, invite your partner, and start organizing your guest list. Events, invitation delivery, and RSVP updates are coming next.</p>
             </details>
           </div>
         </section>

@@ -8,6 +8,8 @@ type TransactionalEmail = {
   html: string;
 };
 
+export type EmailDeliveryResult = { providerMessageId?: string };
+
 export function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => {
     const entities: Record<string, string> = {
@@ -21,7 +23,7 @@ export function escapeHtml(value: string) {
     return entities[character];
   });
 }
-export async function sendTransactionalEmail(email: TransactionalEmail) {
+export async function sendTransactionalEmail(email: TransactionalEmail): Promise<EmailDeliveryResult> {
   const provider = process.env.EMAIL_PROVIDER ?? "gmail";
   if (provider === "gmail") {
     const user = process.env.GMAIL_USER?.trim();
@@ -39,18 +41,20 @@ export async function sendTransactionalEmail(email: TransactionalEmail) {
       greetingTimeout: 10_000,
       socketTimeout: 10_000,
     });
+    let providerMessageId: string | undefined;
     try {
-      await transporter.sendMail({
+      const info = await transporter.sendMail({
         from: `Wedora <${user}>`,
         to: email.to,
         subject: email.subject,
         text: email.text,
         html: email.html,
-      });
+      }) as unknown as { messageId?: string };
+      providerMessageId = info.messageId || undefined;
     } finally {
       transporter.close();
     }
-    return;
+    return { providerMessageId };
   }
 
   if (provider !== "resend") {
@@ -96,4 +100,6 @@ export async function sendTransactionalEmail(email: TransactionalEmail) {
     }
     throw new Error(`Resend rejected the email request (HTTP ${response.status})${providerMessage ? `: ${providerMessage}` : "."}`);
   }
+  const result: unknown = await response.json().catch(() => null);
+  return { providerMessageId: result && typeof result === "object" && "id" in result && typeof result.id === "string" ? result.id : undefined };
 }

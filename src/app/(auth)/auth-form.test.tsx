@@ -61,7 +61,7 @@ describe("sign-in form", () => {
     await user.type(screen.getByLabelText("Email address"), "person@example.com");
     await user.type(screen.getByLabelText("Password"), "correct-password");
     await user.click(screen.getByRole("button", { name: /sign in/i }));
-    expect(screen.getByRole("button", { name: /please wait/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /signing you in/i })).toBeDisabled();
     finishSignIn({ data: { user: { id: "user-1" } } });
     await waitFor(() => expect(mocks.router.replace).toHaveBeenCalledWith("/weddings"));
   });

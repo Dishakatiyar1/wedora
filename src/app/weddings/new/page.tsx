@@ -4,12 +4,13 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import RouteLoading from "@/components/shared/route-loading";
 import WeddingSetup from "./wedding-setup";
 
 export const metadata: Metadata = { title: "Set up your wedding | Wedora", robots: { index: false } };
 
 export default function NewWeddingPage() {
-  return <Suspense fallback={<main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#f8f7f3", color: "#793f4a", fontFamily: "Arial, sans-serif" }}>Loading wedding setup…</main>}><WeddingSetupContent /></Suspense>;
+  return <Suspense fallback={<RouteLoading title="Preparing wedding setup" description="Checking whether this account already belongs to a wedding." />}><WeddingSetupContent /></Suspense>;
 }
 
 async function WeddingSetupContent() {

@@ -12,6 +12,30 @@ enum MembershipRole {
   MANAGER
 }
 
+enum GuestSide {
+  BRIDE
+  GROOM
+  BOTH
+  UNASSIGNED
+}
+
+enum RSVPStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+enum InvitationDeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum InvitationType {
+  INITIAL_INVITATION
+  RSVP_REMINDER
+}
+
 model User {
   id            String                @id
   name          String
@@ -91,6 +115,9 @@ model WeddingWorkspace {
   updatedAt   DateTime              @updatedAt
   memberships Membership[]
   invitations WorkspaceInvitation[]
+  guestGroups GuestGroup[]
+  guests      Guest[]
+  events      Event[]
 }
 
 model Membership {
@@ -123,4 +150,115 @@ model WorkspaceInvitation {
 
   @@index([workspaceId, email])
   @@index([invitedById])
+}
+
+model GuestGroup {
+  id          String           @id @default(cuid())
+  workspaceId String
+  name        String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  workspace   WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  guests      Guest[]
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId])
+}
+
+model Guest {
+  id                   String                 @id @default(cuid())
+  workspaceId          String
+  groupId              String?
+  fullName             String
+  email                String?
+  phone                String?
+  side                 GuestSide              @default(UNASSIGNED)
+  partySize            Int                    @default(1)
+  notes                String?
+  archivedAt           DateTime?
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  workspace            WeddingWorkspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  group                GuestGroup?            @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  rsvp                 RSVP?
+  invitationTokens     GuestInvitationToken[]
+  invitationDeliveries InvitationDelivery[]
+  eventAssignments    GuestEvent[]
+
+  @@index([workspaceId, archivedAt, createdAt])
+  @@index([workspaceId, fullName])
+  @@index([groupId])
+}
+
+model Event {
+  id           String      @id @default(cuid())
+  workspaceId  String
+  name         String
+  description  String?
+  startsAt     DateTime
+  endsAt       DateTime?
+  venue        String?
+  location     String?
+  instructions String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  workspace    WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  guestAssignments GuestEvent[]
+
+  @@index([workspaceId, startsAt])
+}
+
+model GuestEvent {
+  eventId   String
+  guestId   String
+  includedAt DateTime @default(now())
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  guest     Guest     @relation(fields: [guestId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, guestId])
+  @@index([guestId])
+}
+
+model RSVP {
+  id                   String     @id @default(cuid())
+  guestId              String     @unique
+  status               RSVPStatus @default(PENDING)
+  additionalGuestCount Int        @default(0)
+  message              String?
+  respondedAt          DateTime?
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+  guest                Guest      @relation(fields: [guestId], references: [id], onDelete: Cascade)
+}
+
+model GuestInvitationToken {
+  id         String               @id @default(cuid())
+  guestId    String
+  tokenHash  String               @unique
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  lastUsedAt DateTime?
+  createdAt  DateTime             @default(now())
+  guest      Guest                @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  deliveries InvitationDelivery[]
+
+  @@index([guestId, expiresAt, revokedAt])
+}
+
+model InvitationDelivery {
+  id                String                   @id @default(cuid())
+  guestId           String
+  tokenId           String?
+  email             String
+  type              InvitationType           @default(INITIAL_INVITATION)
+  status            InvitationDeliveryStatus @default(PENDING)
+  providerMessageId String?
+  failureReason     String?
+  createdAt         DateTime                 @default(now())
+  sentAt            DateTime?
+  guest             Guest                    @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  token             GuestInvitationToken?    @relation(fields: [tokenId], references: [id], onDelete: SetNull)
+
+  @@index([guestId, createdAt])
+  @@index([status, createdAt])
 }

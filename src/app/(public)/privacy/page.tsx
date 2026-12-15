@@ -42,7 +42,7 @@ export default function PrivacyPage() {
         <p>We may update this notice as Wedora adds features. The current version and update date will be posted here.</p>
         <ContactMethod />
       </section>
-      <aside className={styles.note}>Guest lists, RSVP responses, photos, vendor records, and other wedding-planning data are not part of the current live feature set. This notice will be updated before those features launch.</aside>
+      <aside className={styles.note}>Guest names, optional contact details, group, wedding side, party size, notes, and RSVP status are stored in your private wedding workspace and available to its authorized members. Guest-facing RSVP links, public wedding pages, photo sharing, and vendor features are not available yet.</aside>
     </PublicPage>
   );
 }

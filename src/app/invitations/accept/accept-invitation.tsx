@@ -32,6 +32,6 @@ export default function AcceptInvitation({ token }: { token: string }) {
 
   return <div className={styles.accept}>
     {error && <p className={styles.error} role="alert" aria-live="polite">{error}</p>}
-    <button className={styles.button} type="button" onClick={accept} disabled={pending}>{pending ? "Accepting invitation…" : "Accept invitation"}</button>
+    <button className={styles.button} type="button" onClick={accept} disabled={pending}>{pending ? <><span className={styles.spinner} aria-hidden="true" />Joining wedding…</> : "Accept invitation"}</button>
   </div>;
 }

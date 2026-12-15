@@ -11,9 +11,9 @@ import styles from "./auth.module.css";
 type Mode = "sign-up" | "sign-in" | "forgot-password";
 
 const content = {
-  "sign-up": { eyebrow: "YOUR WEDDING, YOUR WAY", title: "Create your account", intro: "Start a private space for your wedding plans.", action: "Create account" },
-  "sign-in": { eyebrow: "WELCOME BACK", title: "Sign in to Wedora", intro: "Pick up where you left off with your plans.", action: "Sign in" },
-  "forgot-password": { eyebrow: "ACCOUNT HELP", title: "Reset your password", intro: "Enter the email address on your Wedora account.", action: "Send reset link" },
+  "sign-up": { eyebrow: "YOUR WEDDING, YOUR WAY", title: "Create your account", intro: "Start a private space for your wedding plans.", action: "Create account", pending: "Creating your account…" },
+  "sign-in": { eyebrow: "WELCOME BACK", title: "Sign in to Wedora", intro: "Pick up where you left off with your plans.", action: "Sign in", pending: "Signing you in…" },
+  "forgot-password": { eyebrow: "ACCOUNT HELP", title: "Reset your password", intro: "Enter the email address on your Wedora account.", action: "Send reset link", pending: "Sending your reset link…" },
 } as const;
 
 function safeReturnTo(value: string | null) {
@@ -137,7 +137,7 @@ function AuthFormContent({ mode }: { mode: Mode }) {
           />}
           {error && <p className={styles.message} role="alert" aria-live="polite">{error}</p>}
           <button suppressHydrationWarning className={styles.submit} type="submit" disabled={pending}>
-            {pending ? <><span className={styles.spinner} aria-hidden="true" />Please wait…</> : <>{copy.action}<span aria-hidden="true">→</span></>}
+            {pending ? <><span className={styles.spinner} aria-hidden="true" />{copy.pending}</> : <>{copy.action}<span aria-hidden="true">→</span></>}
           </button>
         </form>}
         {complete && <>
