@@ -1,0 +1,1 @@
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,5vw,70px);background:#354337;color:#fff;font-size:14px}.bar a{color:#fff;font-weight:600;text-underline-offset:3px}@media(max-width:480px){.bar{align-items:flex-start;flex-direction:column;gap:4px}}

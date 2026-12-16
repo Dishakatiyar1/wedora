@@ -3,7 +3,7 @@ Database Design Document v1.0
 
 PostgreSQL + Prisma | December 2026
 
-This document defines the logical V1 database design for Wedora. It records the entities, relationships, constraints and reasoning. The exact Prisma schema and SQL migrations will be produced during implementation.
+This document defines the logical V1 database design for Wedora. It records the entities, relationships, constraints and reasoning. Implemented Prisma models and migrations are reflected as they are built.
 
 # 1. Design principles
 
@@ -67,7 +67,7 @@ Keep V1 simple. Add infrastructure and complexity only when a real requirement j
 
 | --- | --- |
 
-| Expense | Workspace expense with category, estimated/actual amount, payment status, date and notes. |
+| Expense | Workspace expense with category, estimated/actual/paid amount, payment status, date, notes and archive state. |
 
 | Task | Workspace task with priority, status, due date, creator and optional assigned Membership. |
 
@@ -77,9 +77,9 @@ Keep V1 simple. Add infrastructure and complexity only when a real requirement j
 
 | --- | --- |
 
-| Vendor | Platform-level directory profile, not owned by one wedding. Category, business details, service locations, portfolio and contact details. |
+| Vendor | Platform-level directory profile, not owned by one wedding. Category, city, business details, portfolio, contact information, starting price, currency and publication state. |
 
-| WorkspaceVendor | Join/shortlist record. Stores wedding-specific shortlist/booking status, quoted/final price and notes. |
+| WorkspaceVendor | Private shortlist record. Stores a snapshot of a directory profile or a manually entered vendor, booking status, favourite flag, quoted/final price and notes. |
 
 ## Public website, media and content
 
@@ -115,6 +115,8 @@ User ↔ WeddingWorkspace: many-to-many through Membership. One person can have 
 
 WeddingWorkspace → Guests, Events, Expenses, Tasks: one-to-many. Each record belongs to one workspace.
 
+WeddingWorkspace has an optional decimal budget limit and currency. Expenses use decimal values in that workspace currency; they are archived rather than deleted. A task's optional assignee references a Membership in the same workspace and becomes unassigned if that membership is removed.
+
 GuestGroup → Guest: one-to-many; group is optional for each guest.
 
 Guest ↔ Event: many-to-many through GuestEvent. A guest can attend multiple functions; a function has multiple guests.
@@ -124,6 +126,8 @@ Guest → RSVP: one-to-zero-or-one. RSVP is overall, not per event, matching the
 Guest → GuestInvitationToken: one-to-many over time for rotation/revocation history; at most one active token per guest.
 
 WeddingWorkspace ↔ Vendor: many-to-many through WorkspaceVendor. Directory profiles are reusable; quotes and booking state are wedding-specific.
+
+WorkspaceVendor may also have no directory reference for a vendor entered privately. Expenses can reference a WorkspaceVendor; archiving a shortlist entry preserves its linked expenses. Directory records are curated and published manually through trusted database administration, never through workspace writes.
 
 GalleryAlbum → Photo: one-to-many. Photo can optionally link to an event.
 
@@ -156,6 +160,8 @@ Every private query/mutation must verify workspace ownership and role on the ser
 Guest contact fields are optional and must not be globally unique.
 
 Store money as PostgreSQL Decimal/Numeric, never floating point. Store workspace currency, initially INR.
+
+Expense payment state must match amounts: pending has zero paid; partial has a positive paid amount below actual; paid matches the actual amount. Archived expenses are omitted from active budget totals.
 
 Store timestamps in UTC and retain an IANA timezone such as Asia/Kolkata for display.
 

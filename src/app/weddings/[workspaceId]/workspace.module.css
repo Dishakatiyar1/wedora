@@ -108,40 +108,40 @@
 .brand{font-size:26px}
 .workspaceSwitch{margin:24px 0 19px;padding:10px;border-color:#ede6dd;background:#fcfbf8}
 .sideNav{gap:0;overflow:visible}
-.navCaption{margin:11px 10px 6px;color:#82766e;font-size:11px;letter-spacing:.13em}
+.navCaption{margin:11px 10px 6px;color:#82766e;font-size:13px;letter-spacing:.13em}
 .navItem{min-height:42px;gap:11px;padding-inline:11px;border-radius:8px;color:#55544e;font-size:14px}
 .navActive{background:#f3e9e6;color:#753e4a}
 .sidebarNext{display:grid;gap:5px;margin:10px 0 15px;padding:13px;border:1px solid #eee4dc;border-radius:10px;background:linear-gradient(140deg,#fbf4ee,#fffdfa)}
-.sidebarNext>span{color:#80574a;font-size:10px;font-weight:700;letter-spacing:.12em}
+.sidebarNext>span{color:#80574a;font-size:13px;font-weight:700;letter-spacing:.12em}
 .sidebarNext strong{color:#39342e;font:500 16px Georgia,serif}
-.sidebarNext small{color:#5d5952;font-size:13px}
+.sidebarNext small{color:#5d5952;font-size:14px}
 .sidebarFooter{padding-top:12px;border-color:#e9e4dc}
 .topbar{height:58px;border-color:#eae5dd}
 .content{width:min(100%,1480px);padding:28px clamp(24px,3.5vw,52px) 22px}
 .welcome{margin:0 0 17px}
-.welcome .eyebrow{margin-bottom:5px;color:#815849;font-size:11px;letter-spacing:.14em}
+.welcome .eyebrow{margin-bottom:5px;color:#815849;font-size:13px;letter-spacing:.14em}
 .welcome h1{font-size:30px;letter-spacing:-.035em}
 .welcomeCopy{margin-top:5px;color:#5c5a53;font-size:15px}
 .celebrationCard{position:relative;display:grid;min-height:198px;grid-template-columns:minmax(0,1fr) 225px;align-items:center;gap:20px;overflow:hidden;margin-bottom:15px;padding:24px 28px;border:1px solid #633640;border-radius:15px;background:radial-gradient(ellipse at 89% 15%,#a4676844 0,transparent 37%),linear-gradient(115deg,#633744 0%,#75414b 58%,#824c52 100%);color:#fffaf6;box-shadow:0 12px 26px #50313b17}
 .celebrationCard::after{position:absolute;right:167px;bottom:-99px;width:250px;height:250px;border:1px solid #fffaf619;border-radius:50%;box-shadow:0 0 0 22px #fffaf608,0 0 0 45px #fffaf606;content:"";pointer-events:none}
 .celebrationMonogram{position:absolute;top:22px;right:244px;display:grid;width:54px;height:54px;place-items:center;border:1px solid #fffaf64d;border-radius:50%;color:#fff5ea;font:500 15px Georgia,serif;letter-spacing:.04em}
 .celebrationDetails{position:relative;z-index:1;min-width:0}
-.celebrationEyebrow{margin:0 0 8px;color:#f1d7ca;font-size:11px;font-weight:700;letter-spacing:.15em}
+.celebrationEyebrow{margin:0 0 8px;color:#f1d7ca;font-size:13px;font-weight:700;letter-spacing:.15em}
 .celebrationDetails h2{margin:0;color:#fffaf6;font:500 clamp(29px,3vw,39px) Georgia,serif;letter-spacing:-.04em}
 .celebrationMeta{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:12px;color:#fff0e8;font-size:14px}
 .celebrationMeta span{display:inline-flex;align-items:center;gap:7px}
 .celebrationMeta .navIcon{width:16px;height:16px;color:#f3cdbf}
-.celebrationEdit{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 12px;border:1px solid #fffaf65c;border-radius:7px;color:#fffaf6;font-size:13px;font-weight:600;text-decoration:none;transition:background .15s ease,border-color .15s ease}
+.celebrationEdit{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 12px;border:1px solid #fffaf65c;border-radius:7px;color:#fffaf6;font-size:14px;font-weight:600;text-decoration:none;transition:background .15s ease,border-color .15s ease}
 .celebrationEdit:hover{border-color:#fffaf6;background:#fffaf61c}
 .countdownBlock{position:relative;z-index:1;display:flex;min-height:133px;align-items:center;justify-content:center;flex-direction:column;border:1px solid #fffaf62b;border-radius:12px;background:#fffaf60c;text-align:center;backdrop-filter:blur(5px)}
 .countdownOrnament{margin-bottom:1px;color:#f4c9b9;font-size:19px;line-height:1}
 .countdownBlock strong{color:#fffaf6;font:500 49px/1 Georgia,serif;letter-spacing:-.04em}
-.countdownBlock>span:last-child{margin-top:5px;color:#f7e4db;font-size:13px}
+.countdownBlock>span:last-child{margin-top:5px;color:#f7e4db;font-size:14px}
 .overviewGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.85fr);align-items:stretch;gap:14px}
 .panel{min-width:0;padding:19px 21px;border-color:#e9e4dc;border-radius:12px;box-shadow:0 6px 18px #3e302008}
-.panelEyebrow{margin-bottom:5px;color:#80574a;font-size:10px;letter-spacing:.13em}
+.panelEyebrow{margin-bottom:5px;color:#80574a;font-size:13px;letter-spacing:.13em}
 .panelHeading h2{font-size:21px}
-.planStatus{padding:6px 9px;border:1px solid #e9ddd3;border-radius:20px;background:#fbf6ef;color:#765844;font-size:12px;font-weight:600;white-space:nowrap}
+.planStatus{padding:6px 9px;border:1px solid #e9ddd3;border-radius:20px;background:#fbf6ef;color:#765844;font-size:13px;font-weight:600;white-space:nowrap}
 .planningIntro{margin:8px 0 13px;color:#5c5a53;font-size:14px;line-height:1.55}
 .planList{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .planList li{display:flex;min-height:58px;align-items:center;gap:12px;border-top:1px solid #f0ece6}
@@ -150,25 +150,27 @@
 .planNext .planIcon{background:#f5e9e6;color:#773e49}
 .planIcon .navIcon{width:18px;height:18px}
 .planCopy{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}
+.planCopy a{color:inherit;text-decoration:none}.planCopy a:hover{text-decoration:underline;text-decoration-color:#9a7864;text-underline-offset:3px}
+.planningSnapshot{margin-top:14px}.planningMetrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:10px;border-top:1px solid #f0ece6}.planningMetrics>span{display:flex;flex-direction:column;gap:4px;color:#66675f;font-size:13px}.planningMetrics strong{color:#3e453d;font-size:14px;font-weight:650}
 .planCopy strong{color:#38352f;font-size:14px;font-weight:650}
-.planCopy small{color:#5e5b54;font-size:13px;line-height:1.35}
-.planBadge,.planLater{padding:5px 7px;border-radius:5px;background:#f4e9e6;color:#783f4a;font-size:10px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+.planCopy small{color:#5e5b54;font-size:14px;line-height:1.35}
+.planBadge,.planLater{padding:5px 7px;border-radius:5px;background:#f4e9e6;color:#783f4a;font-size:13px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
 .planLater{background:#f5f2ed;color:#6c665e}
 .teamPanel{display:flex;flex-direction:column}
-.teamManage{display:inline-flex;align-items:center;gap:6px;color:#783f4a;font-size:13px;font-weight:600;text-decoration:none}
+.teamManage{display:inline-flex;align-items:center;gap:6px;color:#783f4a;font-size:14px;font-weight:600;text-decoration:none}
 .teamManage:hover{text-decoration:underline}
 .teamCount{display:flex;align-items:baseline;gap:9px;margin:12px 0 8px;padding-bottom:12px;border-bottom:1px solid #f0ece6}
 .teamCount strong{color:#43343a;font:500 31px Georgia,serif}
-.teamCount span{color:#5c5a53;font-size:13px}
+.teamCount span{color:#5c5a53;font-size:14px}
 .teamList{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .teamList li{display:flex;min-height:48px;align-items:center;gap:9px;border-top:1px solid #f4f1ec}
 .teamAvatar{display:grid;width:31px;height:31px;flex:none;place-items:center;border-radius:50%;background:#f0e7e1;color:#75434a;font:600 14px Georgia,serif}
 .teamIdentity{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}
-.teamIdentity strong{overflow:hidden;color:#393730;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
-.teamIdentity small{overflow:hidden;color:#5d5b55;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
-.teamList .adminRole,.teamList .managerRole{padding:5px 8px;border-radius:12px;background:#f5ece8;color:#75454a;font-size:11px;font-weight:650;white-space:nowrap}
+.teamIdentity strong{overflow:hidden;color:#393730;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+.teamIdentity small{overflow:hidden;color:#5d5b55;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.teamList .adminRole,.teamList .managerRole{padding:5px 8px;border-radius:12px;background:#f5ece8;color:#75454a;font-size:13px;font-weight:650;white-space:nowrap}
 .teamList .managerRole{background:#eef1e9;color:#526347}
-.teamFooter{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;color:#5c5a53;font-size:12px}
+.teamFooter{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;color:#5c5a53;font-size:13px}
 .settingsSection{margin-top:20px}
 
 @media(max-width:1050px){
@@ -183,13 +185,13 @@
   .welcome h1{font-size:27px}
   .celebrationCard{min-height:0;grid-template-columns:minmax(0,1fr) 116px;gap:12px;margin-bottom:11px;padding:17px 15px;border-radius:12px}
   .celebrationCard::after{right:50px;bottom:-140px}
-  .celebrationMonogram{top:auto;right:130px;bottom:15px;width:40px;height:40px;font-size:12px}
+  .celebrationMonogram{top:auto;right:130px;bottom:15px;width:40px;height:40px;font-size:13px}
   .celebrationDetails h2{font-size:25px}
-  .celebrationMeta{flex-direction:column;gap:6px;margin-top:9px;font-size:13px}
-  .celebrationEdit{margin-top:12px;padding:8px 10px;font-size:12px}
+  .celebrationMeta{flex-direction:column;gap:6px;margin-top:9px;font-size:14px}
+  .celebrationEdit{margin-top:12px;padding:8px 10px;font-size:13px}
   .countdownBlock{min-height:110px}
   .countdownBlock strong{font-size:36px}
-  .countdownBlock>span:last-child{max-width:100px;font-size:12px;line-height:1.3}
+  .countdownBlock>span:last-child{max-width:100px;font-size:13px;line-height:1.3}
   .overviewGrid{grid-template-columns:1fr;gap:10px}
   .panel{padding:16px}
 }
@@ -200,7 +202,7 @@
   .celebrationMonogram{right:102px}
   .countdownBlock strong{font-size:32px}
   .planList li{gap:9px}
-  .planCopy small{font-size:12px}
+  .planCopy small{font-size:13px}
 }
 
 /* Consistent compact workspace shell: sage actions, quiet borders, clear hierarchy. */
@@ -218,7 +220,7 @@
 .main { margin-left: 224px; }
 .brand { font-size: 24px; }
 .workspaceSwitch { margin: 17px 0 12px; padding: 8px; border-radius: 8px; }
-.navCaption { margin: 8px 9px 3px; font-size: 11px; }
+.navCaption { margin: 8px 9px 3px; font-size:13px; }
 .navItem { min-height: 35px; gap: 9px; padding-inline: 9px; border-radius: 6px; }
 .navActive { background: #e9eee8; color: #343b35; }
 .navItem:hover:not(.navDisabled) { background: #f0f2ed; color: #343b35; }
@@ -292,15 +294,15 @@
 .main{margin-left:240px}
 .workspaceSwitch{margin:18px 0 12px;padding:8px 9px}
 .sideNav{flex:1 1 auto;gap:0;overflow:visible}
-.navCaption{margin:8px 9px 3px;color:#75685f;font-size:11px;line-height:1.25}
+.navCaption{margin:8px 9px 3px;color:#75685f;font-size:13px;line-height:1.25}
 .navItem{min-height:35px;gap:9px;padding-inline:9px;font-size:14px}
 .navDisabled{color:#625e57;cursor:not-allowed}
-.navDisabled small{margin-left:auto;padding:3px 5px;border-radius:4px;background:#f4f1ec;color:#686158;font-size:10px;font-weight:700;letter-spacing:.05em}
+.navDisabled small{margin-left:auto;padding:3px 5px;border-radius:4px;background:#f4f1ec;color:#686158;font-size:13px;font-weight:700;letter-spacing:.05em}
 .sidebarFooter{padding-top:9px}
 .mobileFeatureList{display:grid;gap:1px;margin:4px 0;padding:5px 0;border-block:1px solid #eee9e1}
-.mobileMenuGroup{padding:7px 8px 2px;color:#75685f;font-size:11px;font-weight:700;letter-spacing:.12em}
+.mobileMenuGroup{padding:7px 8px 2px;color:#75685f;font-size:13px;font-weight:700;letter-spacing:.12em}
 .mobileFeatureList .navItem{min-height:34px;padding-inline:8px;font-size:14px}
-.mobileFeatureList .navDisabled small{font-size:10px}
+.mobileFeatureList .navDisabled small{font-size:13px}
 .mobileMenuPanel{max-height:calc(100dvh - 74px);overflow-y:auto}
 @media(max-height:720px) and (min-width:1051px){
   .sidebar{padding-block:10px 8px}
@@ -318,3 +320,35 @@
 .celebrationCard { background: radial-gradient(ellipse at 89% 15%, #8fa08b33 0, transparent 37%), linear-gradient(115deg, #343b35 0%, #414b42 65%, #4b5549 100%); }
 .navActive { background: #e9eee8; color: #343b35; }
 @media(max-width:1050px){.main{margin-left:0}}
+/* Use the same typeface as the rest of Wedora. */
+.appShell { font-family: inherit; }
+.bodyLoading { width: min(100%, 1450px); margin: 0 auto; padding: 34px clamp(24px, 4vw, 58px); display: grid; gap: 14px; }
+.loadingLine { display: block; height: 16px; border-radius: 6px; background: #eeeae2; animation: bodyPulse 1.4s ease-in-out infinite; }
+.loadingLine:first-child { width: 35%; height: 28px; }
+.loadingLine:nth-child(2) { width: 58%; }
+.loadingLine:nth-child(3) { width: 85%; height: 90px; }
+.loadingText { color: #66665e; font-size: 14px; }
+@keyframes bodyPulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .loadingLine { animation: none; } }
+
+.bodyLoading { display: grid; gap: 22px; padding-block: 34px; }
+.loadingHeading { display: grid; gap: 11px; }
+.loadingHeading span,.loadingToolbar span,.loadingAvatar,.loadingName,.loadingDetail { display: block; border-radius: 6px; background: linear-gradient(100deg,#eee9e1 25%,#f8f5ef 45%,#eee9e1 65%); background-size: 220% 100%; animation: workspaceShimmer 1.8s ease-in-out infinite; }
+.loadingEyebrow { width: 110px; height: 11px; }
+.loadingTitle { width: min(260px, 65%); height: 30px; }
+.loadingSubtitle { width: min(390px, 85%); height: 15px; }
+.loadingPanel { overflow: hidden; border: 1px solid #e7e2d9; border-radius: 12px; background: #fffdfa; box-shadow: 0 5px 20px #51452b08; }
+.loadingToolbar { display: flex; justify-content: space-between; gap: 16px; padding: 16px 18px; border-bottom: 1px solid #eee9e1; }
+.loadingToolbar span:first-child { width: min(290px, 55%); height: 36px; }
+.loadingToolbar span:last-child { width: 92px; height: 36px; }
+.loadingRow { display: flex; align-items: center; gap: 13px; padding: 15px 18px; }
+.loadingRow + .loadingRow { border-top: 1px solid #f0ece5; }
+.loadingAvatar { width: 38px; height: 38px; flex: none; border-radius: 50%; }
+.loadingRow > div { display: grid; gap: 8px; width: min(260px, 65%); }
+.loadingName { width: 70%; height: 15px; }
+.loadingDetail { width: 95%; height: 11px; }
+.loadingText { display: flex; align-items: center; gap: 8px; color: #68675e; font-size: 14px; }
+.loadingText::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a77b6c; }
+@keyframes workspaceShimmer { to { background-position: -220% 0; } }
+@media (prefers-reduced-motion: reduce) { .loadingHeading span,.loadingToolbar span,.loadingAvatar,.loadingName,.loadingDetail { animation: none; } }
+@media (max-width: 680px) { .bodyLoading { padding: 22px 16px; gap: 17px; } .loadingToolbar,.loadingRow { padding: 12px; } }

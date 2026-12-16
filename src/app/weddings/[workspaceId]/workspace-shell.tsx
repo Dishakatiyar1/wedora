@@ -1,9 +1,12 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import SignOutButton from "@/components/shared/sign-out-button";
 import styles from "./workspace.module.css";
 
-export type WorkspaceSection = "overview" | "guests" | "events" | "invitations";
+export type WorkspaceSection = "overview" | "guests" | "events" | "invitations" | "budget" | "vendors" | "website";
 
 type WorkspaceShellProps = {
   workspaceId: string;
@@ -11,13 +14,14 @@ type WorkspaceShellProps = {
   userName: string;
   userEmail: string;
   role: "ADMIN" | "MANAGER";
-  active: WorkspaceSection;
   children: ReactNode;
 };
 
-export function WorkspaceShell({ workspaceId, couple, userName, userEmail, role, active, children }: WorkspaceShellProps) {
+export function WorkspaceShell({ workspaceId, couple, userName, userEmail, role, children }: WorkspaceShellProps) {
   const workspaceUrl = `/weddings/${encodeURIComponent(workspaceId)}`;
-  const activeLabel = active === "overview" ? "Overview" : active === "guests" ? "Guests" : active === "events" ? "Events" : "Invitations";
+  const section = usePathname()?.split("/")[3];
+  const active: WorkspaceSection = section === "guests" || section === "events" || section === "invitations" || section === "budget" || section === "vendors" || section === "website" ? section : "overview";
+  const activeLabel = active === "overview" ? "Overview" : active === "guests" ? "Guests" : active === "events" ? "Events" : active === "invitations" ? "Invitations" : active === "budget" ? "Budget & tasks" : active === "website" ? "Wedding website" : "Vendors";
   const roleLabel = role === "ADMIN" ? "Admin" : "Manager";
 
   return <div className={styles.appShell}>
@@ -31,10 +35,10 @@ export function WorkspaceShell({ workspaceId, couple, userName, userEmail, role,
         <Link href={`${workspaceUrl}/guests`} className={`${styles.navItem} ${active === "guests" ? styles.navActive : ""}`} aria-current={active === "guests" ? "page" : undefined}><NavIcon name="guests" /><span>Guests</span></Link>
         <Link href={`${workspaceUrl}/events`} className={`${styles.navItem} ${active === "events" ? styles.navActive : ""}`} aria-current={active === "events" ? "page" : undefined}><NavIcon name="events" /><span>Events</span></Link>
         <Link href={`${workspaceUrl}/invitations`} className={`${styles.navItem} ${active === "invitations" ? styles.navActive : ""}`} aria-current={active === "invitations" ? "page" : undefined}><NavIcon name="invitations" /><span>Invitations</span></Link>
-        <ComingSoonNav icon="budget" label="Budget & tasks" />
+        <Link href={`${workspaceUrl}/budget`} className={`${styles.navItem} ${active === "budget" ? styles.navActive : ""}`} aria-current={active === "budget" ? "page" : undefined}><NavIcon name="budget" /><span>Budget & tasks</span></Link>
         <p className={styles.navCaption}>WEDDING</p>
-        <ComingSoonNav icon="website" label="Wedding website" />
-        <ComingSoonNav icon="vendors" label="Vendors" />
+        <Link href={`${workspaceUrl}/website`} className={`${styles.navItem} ${active === "website" ? styles.navActive : ""}`} aria-current={active === "website" ? "page" : undefined}><NavIcon name="website" /><span>Wedding website</span></Link>
+        <Link href={`${workspaceUrl}/vendors`} className={`${styles.navItem} ${active === "vendors" ? styles.navActive : ""}`} aria-current={active === "vendors" ? "page" : undefined}><NavIcon name="vendors" /><span>Vendors</span></Link>
         <ComingSoonNav icon="gallery" label="Gallery" />
         <ComingSoonNav icon="activity" label="Activity" />
         <p className={styles.navCaption}>MANAGE</p>
@@ -55,10 +59,10 @@ export function WorkspaceShell({ workspaceId, couple, userName, userEmail, role,
             <Link href={`${workspaceUrl}/guests`} className={`${styles.navItem} ${active === "guests" ? styles.navActive : ""}`} aria-current={active === "guests" ? "page" : undefined}><NavIcon name="guests" /><span>Guests</span></Link>
             <Link href={`${workspaceUrl}/events`} className={`${styles.navItem} ${active === "events" ? styles.navActive : ""}`} aria-current={active === "events" ? "page" : undefined}><NavIcon name="events" /><span>Events</span></Link>
             <Link href={`${workspaceUrl}/invitations`} className={`${styles.navItem} ${active === "invitations" ? styles.navActive : ""}`} aria-current={active === "invitations" ? "page" : undefined}><NavIcon name="invitations" /><span>Invitations</span></Link>
-            <ComingSoonNav icon="budget" label="Budget & tasks" />
+            <Link href={`${workspaceUrl}/budget`} className={`${styles.navItem} ${active === "budget" ? styles.navActive : ""}`} aria-current={active === "budget" ? "page" : undefined}><NavIcon name="budget" /><span>Budget & tasks</span></Link>
             <span className={styles.mobileMenuGroup}>WEDDING</span>
-            <ComingSoonNav icon="website" label="Wedding website" />
-            <ComingSoonNav icon="vendors" label="Vendors" />
+            <Link href={`${workspaceUrl}/website`} className={`${styles.navItem} ${active === "website" ? styles.navActive : ""}`} aria-current={active === "website" ? "page" : undefined}><NavIcon name="website" /><span>Wedding website</span></Link>
+            <Link href={`${workspaceUrl}/vendors`} className={`${styles.navItem} ${active === "vendors" ? styles.navActive : ""}`} aria-current={active === "vendors" ? "page" : undefined}><NavIcon name="vendors" /><span>Vendors</span></Link>
             <ComingSoonNav icon="gallery" label="Gallery" />
             <ComingSoonNav icon="activity" label="Activity" />
           </div>

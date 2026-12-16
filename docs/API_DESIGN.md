@@ -199,6 +199,8 @@ Sending is an action with an external side effect. Validate recipients, prevent 
 
 ## 4.8 Expenses and budget
 
+Implemented at `/weddings/{workspaceId}/budget` with Overview, Expenses, and Tasks tabs. Admins and Managers may update the budget, create/edit/archive expenses, and track payments. Expense money is decimal-backed and currency follows the workspace setting.
+
 | Method | Endpoint | Purpose / access |
 
 | --- | --- | --- |
@@ -215,7 +217,11 @@ Sending is an action with an external side effect. Validate recipients, prevent 
 
 | GET | /api/v1/workspaces/{workspaceId}/budget-summary | Budget, estimated/actual totals, remaining amount and category breakdown. |
 
+| GET/PATCH | /api/v1/workspaces/{workspaceId}/budget | Read or update the optional workspace budget limit. |
+
 ## 4.9 Tasks
+
+Tasks are implemented for workspace Admins and Managers. Assignees must be members of the same workspace; archiving a member clears task assignments.
 
 | Method | Endpoint | Purpose / access |
 
@@ -232,6 +238,8 @@ Sending is an action with an external side effect. Validate recipients, prevent 
 | DELETE | /api/v1/workspaces/{workspaceId}/tasks/{taskId} | Archive/delete task. |
 
 ## 4.10 Vendor directory and shortlist
+
+The Vendors workspace is implemented at `/weddings/{workspaceId}/vendors`. Directory profiles are platform records and only published profiles are visible. Couples can also add private vendors directly to their wedding. No directory entries are seeded with fictional businesses.
 
 | Method | Endpoint | Purpose / access |
 
@@ -250,6 +258,10 @@ Sending is an action with an external side effect. Validate recipients, prevent 
 | DELETE | /api/v1/workspaces/{workspaceId}/vendors/{workspaceVendorId} | Remove from shortlist. |
 
 Vendor profiles are platform-level. Wedding-specific shortlist and prices live in WorkspaceVendor. Vendor write/moderation endpoints are not public V1 endpoints.
+
+The directory supports `q`, `city`, `category`, `maxPrice`, `currency`, and `page`. Price filtering uses the starting price in the supplied currency. Shortlisting copies the published profile into the wedding’s private record; later edits do not change the directory. A removed directory vendor can be shortlisted again to restore its record.
+
+`POST /api/v1/workspaces/{workspaceId}/vendors/{workspaceVendorId}/expenses` creates a linked expense after checking the vendor belongs to the wedding. Removing a vendor from the shortlist preserves its expenses. The regular expense list includes the linked vendor name.
 
 ## 4.11 Public wedding website and announcements
 

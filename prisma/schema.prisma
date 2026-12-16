@@ -36,18 +36,69 @@ enum InvitationType {
   RSVP_REMINDER
 }
 
+enum ExpenseCategory {
+  VENUE
+  CATERING
+  DECORATION
+  PHOTOGRAPHY
+  CLOTHING
+  JEWELLERY
+  MAKEUP
+  ENTERTAINMENT
+  MISCELLANEOUS
+}
+
+enum ExpensePaymentStatus {
+  PENDING
+  PARTIALLY_PAID
+  PAID
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum VendorCategory {
+  PHOTOGRAPHER
+  CATERER
+  DECORATOR
+  MAKEUP_ARTIST
+  VENUE
+  DJ
+  MEHENDI_ARTIST
+  OTHER
+}
+
+enum VendorBookingStatus {
+  SHORTLISTED
+  CONTACTED
+  NEGOTIATING
+  BOOKED
+  REJECTED
+}
+
 model User {
-  id            String                @id
-  name          String
-  email         String                @unique
-  emailVerified Boolean               @default(false)
-  image         String?
-  createdAt     DateTime              @default(now())
-  updatedAt     DateTime              @updatedAt
-  sessions      Session[]
-  accounts      Account[]
-  memberships   Membership[]
-  invitations   WorkspaceInvitation[] @relation("InvitationInviter")
+  id              String                @id
+  name            String
+  email           String                @unique
+  emailVerified   Boolean               @default(false)
+  image           String?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+  sessions        Session[]
+  accounts        Account[]
+  memberships     Membership[]
+  invitations     WorkspaceInvitation[] @relation("InvitationInviter")
+  createdTasks    Task[]                @relation("TaskCreator")
+  createdExpenses Expense[]             @relation("ExpenseCreator")
 
   @@map("user")
 }
@@ -109,6 +160,7 @@ model WeddingWorkspace {
   venue       String?
   timezone    String                @default("Asia/Kolkata")
   currency    String                @default("INR")
+  budgetLimit Decimal?              @db.Decimal(14, 2)
   locale      String                @default("en")
   publicSlug  String?               @unique
   createdAt   DateTime              @default(now())
@@ -118,16 +170,21 @@ model WeddingWorkspace {
   guestGroups GuestGroup[]
   guests      Guest[]
   events      Event[]
+  expenses    Expense[]
+  tasks       Task[]
+  vendors     WorkspaceVendor[]
+  website     WeddingWebsite?
 }
 
 model Membership {
-  id          String           @id @default(cuid())
-  workspaceId String
-  userId      String
-  role        MembershipRole   @default(MANAGER)
-  createdAt   DateTime         @default(now())
-  workspace   WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id            String           @id @default(cuid())
+  workspaceId   String
+  userId        String
+  role          MembershipRole   @default(MANAGER)
+  createdAt     DateTime         @default(now())
+  workspace     WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignedTasks Task[]
 
   @@unique([workspaceId, userId])
   @@index([userId])
@@ -183,7 +240,7 @@ model Guest {
   rsvp                 RSVP?
   invitationTokens     GuestInvitationToken[]
   invitationDeliveries InvitationDelivery[]
-  eventAssignments    GuestEvent[]
+  eventAssignments     GuestEvent[]
 
   @@index([workspaceId, archivedAt, createdAt])
   @@index([workspaceId, fullName])
@@ -191,32 +248,171 @@ model Guest {
 }
 
 model Event {
-  id           String      @id @default(cuid())
-  workspaceId  String
-  name         String
-  description  String?
-  startsAt     DateTime
-  endsAt       DateTime?
-  venue        String?
-  location     String?
-  instructions String?
-  createdAt    DateTime    @default(now())
-  updatedAt    DateTime    @updatedAt
-  workspace    WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  guestAssignments GuestEvent[]
+  id                String           @id @default(cuid())
+  workspaceId       String
+  name              String
+  description       String?
+  startsAt          DateTime
+  endsAt            DateTime?
+  venue             String?
+  location          String?
+  instructions      String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  workspace         WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  guestAssignments  GuestEvent[]
+  websiteSelections WebsiteEvent[]
 
   @@index([workspaceId, startsAt])
 }
 
+model Expense {
+  id                String               @id @default(cuid())
+  workspaceId       String
+  title             String
+  category          ExpenseCategory      @default(MISCELLANEOUS)
+  description       String?
+  estimatedAmount   Decimal?             @db.Decimal(14, 2)
+  actualAmount      Decimal?             @db.Decimal(14, 2)
+  amountPaid        Decimal              @default(0) @db.Decimal(14, 2)
+  paymentStatus     ExpensePaymentStatus @default(PENDING)
+  paymentDate       DateTime?
+  notes             String?
+  archivedAt        DateTime?
+  createdById       String
+  workspaceVendorId String?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  workspace         WeddingWorkspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdBy         User                 @relation("ExpenseCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  workspaceVendor   WorkspaceVendor?     @relation(fields: [workspaceVendorId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, archivedAt, createdAt])
+  @@index([workspaceId, category, paymentStatus])
+  @@index([workspaceVendorId])
+}
+
+model Vendor {
+  id             String            @id @default(cuid())
+  name           String
+  category       VendorCategory
+  city           String
+  description    String?
+  contactEmail   String?
+  phone          String?
+  website        String?
+  portfolioUrl   String?
+  startingPrice  Decimal?          @db.Decimal(14, 2)
+  currency       String            @default("INR")
+  published      Boolean           @default(false)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  workspaceLinks WorkspaceVendor[]
+
+  @@index([published, category, city])
+}
+
+model WorkspaceVendor {
+  id           String              @id @default(cuid())
+  workspaceId  String
+  vendorId     String?
+  name         String
+  category     VendorCategory
+  city         String?
+  description  String?
+  contactEmail String?
+  phone        String?
+  website      String?
+  portfolioUrl String?
+  status       VendorBookingStatus @default(SHORTLISTED)
+  favorite     Boolean             @default(false)
+  quotedPrice  Decimal?            @db.Decimal(14, 2)
+  finalPrice   Decimal?            @db.Decimal(14, 2)
+  notes        String?
+  archivedAt   DateTime?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  workspace    WeddingWorkspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  vendor       Vendor?             @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+  expenses     Expense[]
+
+  @@unique([workspaceId, vendorId])
+  @@index([workspaceId, archivedAt, status])
+  @@index([workspaceId, category])
+}
+
+model Task {
+  id                   String           @id @default(cuid())
+  workspaceId          String
+  title                String
+  description          String?
+  status               TaskStatus       @default(PENDING)
+  priority             TaskPriority     @default(MEDIUM)
+  dueDate              DateTime?
+  assignedMembershipId String?
+  createdById          String
+  archivedAt           DateTime?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+  workspace            WeddingWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  assignedTo           Membership?      @relation(fields: [assignedMembershipId], references: [id], onDelete: SetNull)
+  createdBy            User             @relation("TaskCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([workspaceId, archivedAt, status, dueDate])
+  @@index([assignedMembershipId, status, dueDate])
+  @@index([workspaceId, priority, dueDate])
+}
+
 model GuestEvent {
-  eventId   String
-  guestId   String
+  eventId    String
+  guestId    String
   includedAt DateTime @default(now())
-  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  guest     Guest     @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  guest      Guest    @relation(fields: [guestId], references: [id], onDelete: Cascade)
 
   @@id([eventId, guestId])
   @@index([guestId])
+}
+
+model WeddingWebsite {
+  id                String                @id @default(cuid())
+  workspaceId       String                @unique
+  slug              String                @unique
+  introduction      String?
+  showVenue         Boolean               @default(false)
+  contactText       String?
+  livestreamUrl     String?
+  livestreamVisible Boolean               @default(false)
+  publishedContent  Json?
+  publishedAt       DateTime?
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  workspace         WeddingWorkspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  events            WebsiteEvent[]
+  announcements     WebsiteAnnouncement[]
+}
+
+model WebsiteEvent {
+  websiteId String
+  eventId   String
+  website   WeddingWebsite @relation(fields: [websiteId], references: [id], onDelete: Cascade)
+  event     Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([websiteId, eventId])
+  @@index([eventId])
+}
+
+model WebsiteAnnouncement {
+  id        String         @id @default(cuid())
+  websiteId String
+  title     String
+  body      String
+  visible   Boolean        @default(false)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  website   WeddingWebsite @relation(fields: [websiteId], references: [id], onDelete: Cascade)
+
+  @@index([websiteId, createdAt])
 }
 
 model RSVP {

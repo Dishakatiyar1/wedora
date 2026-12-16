@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   getSession: vi.fn(), membershipFind: vi.fn(), guestFindMany: vi.fn(), groupFindMany: vi.fn(),
   groupFind: vi.fn(), guestCreate: vi.fn(), guestFind: vi.fn(), guestUpdate: vi.fn(), rsvpCreate: vi.fn(), transaction: vi.fn(),
+  eventFind: vi.fn(), assignmentCreate: vi.fn(),
 }));
 
 vi.mock("next/headers", () => ({ headers: vi.fn(async () => new Headers()) }));
@@ -43,9 +44,13 @@ describe("workspace guest directory API", () => {
     mocks.guestFind.mockResolvedValue(savedGuest);
     mocks.guestUpdate.mockResolvedValue(savedGuest);
     mocks.rsvpCreate.mockResolvedValue({ id: "rsvp-1" });
+    mocks.eventFind.mockResolvedValue([{ id: "event-1" }]);
+    mocks.assignmentCreate.mockResolvedValue({ count: 1 });
     mocks.transaction.mockImplementation(async (action: (tx: unknown) => unknown) => action({
       guest: { create: mocks.guestCreate, findUniqueOrThrow: mocks.guestFind },
       rSVP: { create: mocks.rsvpCreate },
+      event: { findMany: mocks.eventFind },
+      guestEvent: { createMany: mocks.assignmentCreate },
     }));
   });
 
@@ -86,6 +91,7 @@ describe("workspace guest directory API", () => {
       workspaceId: "wedding-1", fullName: "Aanya Sharma", email: null, phone: null, side: "BRIDE", partySize: 2, groupId: "group-1",
     }) }));
     expect(mocks.rsvpCreate).toHaveBeenCalledWith({ data: { guestId: "guest-1", status: "PENDING" } });
+    expect(mocks.assignmentCreate).toHaveBeenCalledWith({ data: [{ eventId: "event-1", guestId: "guest-1" }], skipDuplicates: true });
   });
 
   it("rejects a guest group belonging to a different workspace", async () => {

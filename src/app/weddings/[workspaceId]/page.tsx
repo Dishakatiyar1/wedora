@@ -1,25 +1,18 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { headers } from "next/headers";
-import { notFound, redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getWorkspaceAccess } from "@/lib/workspace-access";
 import { prisma } from "@/lib/prisma";
-import RouteLoading from "@/components/shared/route-loading";
 import InvitationDelivery from "./invitation-delivery";
 import { InviteManager, WorkspaceDetailsEditor, WorkspaceMembers } from "./workspace-controls";
-import { NavIcon, WorkspaceShell } from "./workspace-shell";
+import { NavIcon } from "./workspace-shell";
 import styles from "./workspace.module.css";
 
 export const metadata: Metadata = { title: "Wedding overview | Wedora", robots: { index: false } };
 
-export default function WeddingWorkspacePage({ params }: { params: Promise<{ workspaceId: string }> }) {
-  return <Suspense fallback={<RouteLoading title="Opening your wedding space" description="Loading your wedding details and confirming your access." />}><WorkspaceContent params={params} /></Suspense>;
-}
-
-async function WorkspaceContent({ params }: { params: Promise<{ workspaceId: string }> }) {
+export default async function WeddingWorkspacePage({ params }: { params: Promise<{ workspaceId: string }> }) {
   const { workspaceId } = await params;
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) redirect(`/sign-in?returnTo=${encodeURIComponent(`/weddings/${workspaceId}`)}`);
+  const { session } = await getWorkspaceAccess(workspaceId);
 
   const workspace = await prisma.weddingWorkspace.findFirst({
     where: { id: workspaceId, memberships: { some: { userId: session.user.id } } },
@@ -41,6 +34,10 @@ async function WorkspaceContent({ params }: { params: Promise<{ workspaceId: str
   const activeInviteCount = await prisma.workspaceInvitation.count({
     where: { workspaceId: workspace.id, acceptedAt: null, revokedAt: null, expiresAt: { gt: now } },
   });
+  const [expenseTotals, activeTasks] = await Promise.all([
+    prisma.expense.aggregate({ where: { workspaceId: workspace.id, archivedAt: null }, _sum: { actualAmount: true, amountPaid: true } }),
+    prisma.task.findMany({ where: { workspaceId: workspace.id, archivedAt: null }, select: { status: true, dueDate: true } }),
+  ]);
   const dateLabel = workspace.weddingDate
     ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: workspace.timezone }).format(workspace.weddingDate)
     : "Date not set";
@@ -56,8 +53,15 @@ async function WorkspaceContent({ params }: { params: Promise<{ workspaceId: str
   const memberCount = workspace.memberships.length;
   const managerCount = workspace.memberships.filter((member) => member.role === "MANAGER").length;
   const adminCount = workspace.memberships.filter((member) => member.role === "ADMIN").length;
+  const actualSpend = Number(expenseTotals._sum.actualAmount?.toString() ?? 0);
+  const paidSpend = Number(expenseTotals._sum.amountPaid?.toString() ?? 0);
+  const openTasks = activeTasks.filter((task) => task.status !== "COMPLETED").length;
+  const completedTasks = activeTasks.filter((task) => task.status === "COMPLETED").length;
+  const todayKey = getWeddingDateKey(new Date(), workspace.timezone);
+  const overdueTasks = activeTasks.filter((task) => task.status !== "COMPLETED" && task.dueDate && task.dueDate.toISOString().slice(0, 10) < todayKey).length;
+  const formatMoney = (amount: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: workspace.currency, maximumFractionDigits: 0 }).format(amount);
 
-  return <WorkspaceShell workspaceId={workspace.id} couple={couple} userName={session.user.name || session.user.email} userEmail={session.user.email} role={isAdmin ? "ADMIN" : "MANAGER"} active="overview">
+  return <>
       <div className={styles.content}>
         <section className={styles.welcome} aria-labelledby="overview-title">
           <div className={styles.welcomeText}>
@@ -91,22 +95,22 @@ async function WorkspaceContent({ params }: { params: Promise<{ workspaceId: str
               <div><p className={styles.panelEyebrow}>YOUR CELEBRATION, STEP BY STEP</p><h2>Planning overview</h2></div>
               <span className={styles.planStatus}>Getting started</span>
             </div>
-            <p className={styles.planningIntro}>Your wedding details are in place. Guest planning is the next step.</p>
+            <p className={styles.planningIntro}>Your planning tools are ready. Open a section to keep moving at your own pace.</p>
             <ol className={styles.planList}>
               <li className={styles.planNext}>
                 <span className={styles.planIcon}><NavIcon name="guests" /></span>
-                <span className={styles.planCopy}><strong>Guest list & RSVPs</strong><small>Bring your guests and responses together.</small></span>
-                <span className={styles.planBadge}>NEXT</span>
+                <span className={styles.planCopy}><Link href={`/weddings/${encodeURIComponent(workspace.id)}/guests`}><strong>Guest list & RSVPs</strong></Link><small>Manage guests and their responses.</small></span>
+                <span className={styles.planBadge}>OPEN</span>
               </li>
               <li>
                 <span className={styles.planIcon}><NavIcon name="events" /></span>
-                <span className={styles.planCopy}><strong>Events & schedule</strong><small>Plan each ceremony, time, and venue.</small></span>
-                <span className={styles.planLater}>UP NEXT</span>
+                <span className={styles.planCopy}><Link href={`/weddings/${encodeURIComponent(workspace.id)}/events`}><strong>Events & schedule</strong></Link><small>Plan ceremonies, times, venues, and guest lists.</small></span>
+                <span className={styles.planLater}>OPEN</span>
               </li>
               <li>
                 <span className={styles.planIcon}><NavIcon name="budget" /></span>
-                <span className={styles.planCopy}><strong>Budget & tasks</strong><small>Keep costs and to-dos in one place.</small></span>
-                <span className={styles.planLater}>PLANNED</span>
+                <span className={styles.planCopy}><Link href={`/weddings/${encodeURIComponent(workspace.id)}/budget`}><strong>Budget & tasks</strong></Link><small>Track spending and share work with your team.</small></span>
+                <span className={styles.planLater}>OPEN</span>
               </li>
             </ol>
           </article>
@@ -131,6 +135,19 @@ async function WorkspaceContent({ params }: { params: Promise<{ workspaceId: str
           </article>
         </section>
 
+        <section className={`${styles.overviewGrid} ${styles.planningSnapshot}`} aria-label="Wedding budget and task snapshots">
+          <article className={styles.panel}>
+            <div className={styles.panelHeading}><div><p className={styles.panelEyebrow}>SPENDING SNAPSHOT</p><h2>Wedding budget</h2></div><Link className={styles.teamManage} href={`/weddings/${encodeURIComponent(workspace.id)}/budget`}>Open <span aria-hidden="true">↗</span></Link></div>
+            <div className={styles.teamCount}><strong>{formatMoney(actualSpend)}</strong><span>actual spending · {formatMoney(paidSpend)} paid</span></div>
+            <div className={styles.planningMetrics}><span>Budget target <strong>{workspace.budgetLimit ? formatMoney(Number(workspace.budgetLimit.toString())) : "Not set"}</strong></span><span>Unpaid <strong>{formatMoney(Math.max(actualSpend - paidSpend, 0))}</strong></span></div>
+          </article>
+          <article className={styles.panel}>
+            <div className={styles.panelHeading}><div><p className={styles.panelEyebrow}>TEAM CHECKLIST</p><h2>Tasks</h2></div><Link className={styles.teamManage} href={`/weddings/${encodeURIComponent(workspace.id)}/budget`}>Open <span aria-hidden="true">↗</span></Link></div>
+            <div className={styles.teamCount}><strong>{openTasks}</strong><span>open · {overdueTasks} overdue</span></div>
+            <div className={styles.planningMetrics}><span>Completed <strong>{completedTasks}</strong></span><span>Available to <strong>{workspace.memberships.length} teammates</strong></span></div>
+          </article>
+        </section>
+
         <section className={styles.settingsSection} id="wedding-settings" aria-labelledby="settings-title">
           <div className={styles.settingsHeading}><div><p className={styles.panelEyebrow}>WORKSPACE SETTINGS</p><h2 id="settings-title">Wedding details & team</h2><p>Keep the celebration information accurate and invite the people planning with you.</p></div></div>
           <div className={styles.settingsGrid}>
@@ -149,7 +166,7 @@ async function WorkspaceContent({ params }: { params: Promise<{ workspaceId: str
 
         <footer className={styles.footer}><span>Wedora</span><span>Your wedding details are private to the people you invite.</span><a href="#overview-title">Back to top ↑</a></footer>
       </div>
-  </WorkspaceShell>;
+  </>;
 }
 
 function getWeddingCountdown(weddingDate: Date, timeZone: string) {
@@ -164,5 +181,11 @@ function getWeddingCountdown(weddingDate: Date, timeZone: string) {
   if (delta < 0) return { value: String(Math.abs(delta)), label: Math.abs(delta) === 1 ? "day since the wedding" : "days since the wedding" };
   if (delta === 0) return { value: "Today", label: "your celebration day" };
   return { value: String(delta), label: delta === 1 ? "day to your wedding" : "days to your wedding" };
+}
+
+function getWeddingDateKey(date: Date, timeZone: string) {
+  const parts = new Intl.DateTimeFormat("en", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
 }
 

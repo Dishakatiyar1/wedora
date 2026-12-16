@@ -1,6 +1,6 @@
 # Wedora Project Progress and Handoff
 
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-16
 **Purpose:** Durable handoff for a new AI tool, chat, or developer session.
 
 Do not rely on the previous chat for project context. Start with this file and the linked source documents. No credentials or API keys belong in this file or in the repository.
@@ -17,16 +17,16 @@ Wedora has a product and architecture planning baseline, a Next.js application, 
 | Public product page | Implemented at `/`; directs visitors to demo and account screens. |
 | Demo dashboard | Implemented at `/demo` with synthetic sample wedding data; no sign-in or persistence. |
 | Sign-up, sign-in, password reset | Better Auth forms are implemented at `/sign-up`, `/sign-in`, `/forgot-password`, and `/reset-password`. |
-| Prisma schema and migrations | Prisma ORM 7 schema includes Better Auth, workspaces, memberships, invitations, guest groups, guests, and RSVP records. Neon is connected; migrations through `202612150001_guest_management` are applied. |
+| Prisma schema and migrations | Prisma ORM 7 schema includes Better Auth, workspaces, memberships, guests, events, invitations, expenses, tasks, and RSVP records. Migrations through `202612160001_budget_tasks` are applied to the connected Neon database. |
 | Authentication | Better Auth is configured with the Prisma adapter and mounted at `/api/auth/[...all]`. Password-reset email uses Resend; delivery requires its key and verified sender configuration. |
 | Wedding setup and membership | Sign-in resolves memberships: existing single-workspace users go directly to the wedding; users with multiple workspaces choose one; users with none enter setup. Admins can edit wedding names/date/location, invite Managers, and remove Managers. Admin memberships are protected from removal in the UI and API. |
-| Wedding overview dashboard | Implemented at `/weddings/[workspaceId]` with a compact responsive sidebar, editorial wedding hero/countdown, next-steps planning panel, live team list, and settings. Guests and Invitations are available; Event, Budget & Tasks, Website, Vendors, Gallery, and Activity options remain visible but disabled until their pages are implemented. |
+| Wedding overview dashboard | Implemented at `/weddings/[workspaceId]` with a compact responsive sidebar, editorial wedding hero/countdown, live team list, and settings. Guests, Events, Invitations, Budget & Tasks, and Vendors are available; Wedding Website, Gallery, and Activity remain future work. |
 | Invitation loading and errors | Invitation, wedding selection, setup, and workspace route fallbacks use branded contextual loading UI. Invitation and wedding routes have retryable error boundaries; invalid or expired invitations retain their direct guidance. |
 | Screen typography and contrast | App-wide pass sets ordinary 14px/rem copy to 15px, raises smaller visible labels to at least 14px, and darkens low-contrast muted text while preserving the warm palette. Responsive styles remain in place. |
 | Visual system refresh | A compact pass now applies the existing Stitch dashboard palette (sage and warm neutral surfaces with blush accents) to the public homepage, demo, auth/setup/invitation flows, workspace dashboard and controls, workspace chooser, shared loading/error states, and legal/contact pages. Public section headings, card spacing, and dashboard surfaces are reduced and normalized. Public copy now distinguishes the available private guest list from future guest links and RSVP responses. Public mobile hero, demo mobile header, and section 02 desktop layout were reviewed in-browser; narrow demo header overflow was fixed. Full route-by-route desktop/mobile review remains. |
 | Public page follow-up | Contact email configured; homepage wedding photo and a scroll-triggered, accessible top button added. Route-by-route UI review is complete at desktop and phone widths; the demo header was tightened for mobile. |
 | Google Stitch | Private project and 18 screens are available through the configured Stitch MCP API key. Designs are not wired into the application. |
-| Tests | Vitest includes guest, invitation delivery, RSVP, auth and workspace route coverage. Latest validation: production build, lint, and typecheck pass; all 120 tests pass. No real emails were sent during tests. |
+| Tests | Vitest includes guest, invitation delivery, RSVP, auth and workspace route coverage. Latest prior validation: production build, lint, and typecheck pass; all 120 tests pass. Budget & Tasks implementation was checked with typecheck/build; no real emails were sent. |
 
 ## Product summary
 
@@ -44,10 +44,10 @@ The intended architecture is a modular monolith using Next.js route handlers for
 - Invitation acceptance tests were updated to match the route’s current membership create/promotion behavior; added coverage for promoting an existing Manager to Admin.
 - The private workspace route now provides the Admin Dashboard desktop/mobile shell pattern: responsive navigation, wedding overview, date countdown, honest not-started states, team information, and workspace settings. Existing details editing, manager invites/resend, member removal protections, and sign-out are retained.
 - The overview was refined to remove empty metric cards and repeated “coming soon” items; it now prioritizes couple/date/location, the next planning milestones, and the real wedding team.
-- The current Prisma schema includes Guest, GuestGroup, RSVP, guest invitation tokens, and invitation delivery history. Event, Expense, Task, and Activity models are not implemented yet; their dashboard sections show honest empty states. Do not seed or display demo counts in a private workspace.
+- The current Prisma schema includes Guest, GuestGroup, RSVP, guest invitation tokens, invitation delivery history, Event/GuestEvent assignments, Expense, and Task. Activity remains unimplemented. Do not seed or display demo counts in a private workspace.
 - `src/lib/auth.ts` and `src/lib/prisma.ts` configure Better Auth persistence and the server-only Prisma client.
-- `prisma/schema.prisma` contains auth, workspace, guest, RSVP, and guest invitation models; migrations through `202612150002_guest_invitations` have been applied to Neon.
-- `src/app/api/` includes Better Auth routes, workspace/member invitations, guest/group CRUD, guest invitation sending/history, and token-scoped public RSVP APIs; Events and other product APIs remain planned.
+- `prisma/schema.prisma` contains auth, workspace, guest, event, RSVP, invitation, expense, and task models. Migrations through `202612160001_budget_tasks` are applied to the connected database.
+- `src/app/api/` includes Better Auth routes, workspace/member invitations, guest/group CRUD, event and guest-assignment CRUD, guest invitation sending/history, token-scoped public RSVP APIs, budget summary/configuration, expense CRUD, and task CRUD.
 - English and Hindi message catalog paths exist, but locale routing and runtime translation behavior are undecided.
 - `.env.example` documents PostgreSQL, auth-secret, Resend email, and storage variables. Secrets stay in the ignored `.env` file and must not be recorded here.
 - After the workspace bug fix, `npm run typecheck`, `npm run lint`, and `npm run build` passed. Prisma confirmed the database schema is up to date. The build needed to run outside the sandbox because Windows denied Turbopack's temporary Prisma junction creation.
@@ -111,10 +111,10 @@ Resolve these in `docs/ARCHITECTURE_DECISIONS.md` before the relevant implementa
 
 ## Suggested next work
 
-1. Add event persistence and create/edit/delete flows, then connect actual upcoming events and guest event assignments to the overview and guest directory.
-2. Add event assignments to the guest directory and event attendance workflows.
-3. Add tasks and budget/expense persistence and connect their actual summaries to the dashboard.
-4. Continue with vendors and the public wedding website; reconcile the public page and demo with Stitch where appropriate.
+1. Build the public wedding website editor and published guest-facing page.
+2. Add activity history for important workspace actions.
+3. Build gallery moderation and guest photo uploads.
+4. Continue route-by-route mobile/desktop review and refine the dashboard against current Stitch screens.
 
 ## Guest directory implementation (2026-12-15)
 
@@ -135,6 +135,25 @@ Resolve these in `docs/ARCHITECTURE_DECISIONS.md` before the relevant implementa
 - Added migration `prisma/migrations/202612150002_guest_invitations/migration.sql`; the configured database migration was applied successfully. The migration enforces at most one unrevoked token per guest with a partial unique index.
 - Production requires `APP_URL` to be set to the secure public Wedora origin so sent links cannot inherit an untrusted request host. Development may use the local request origin. Existing Gmail/Resend provider configuration is consumed by `src/lib/email.ts`.
 - New route/helper tests cover token hashing, workspace authorization, recipient validation, per-recipient provider failures, private response data, RSVP limits, and updates. Full current validation: 120 tests, typecheck, lint, and production build all pass.
+
+## Budget & Tasks (2026-12-16)
+
+- Added `/weddings/[workspaceId]/budget` with Overview, Expenses, and Tasks tabs, matching the compact sage/warm-neutral workspace styling and responsive shell.
+- Budget overview shows the workspace currency, optional budget limit, estimated and actual totals, paid and unpaid amounts, budget remaining, category spending, and task completion/overdue summaries. The existing overview planning links now open Guests, Events, or Budget & Tasks directly.
+- The wedding overview now includes live actual/paid budget totals, the budget target, unpaid amount, open/overdue/completed task counts, and links to the full planning section.
+- Expenses support create, edit, archive, search, category/payment filters, estimates, actual cost, paid amount, payment date, notes, and pending/partial/paid status. Partial payments are checked against the actual amount; archived expenses no longer count toward totals.
+- Tasks support create, edit, complete/reopen, archive, Admin/Manager assignment, due dates, priority, status, search, status and assignee filters, and wedding-timezone overdue indicators. Removing a member leaves assigned tasks unassigned.
+- Added decimal-backed `budgetLimit`, `Expense`, and `Task` schema and migration `202612160001_budget_tasks`. API handlers verify membership and ensure task assignees belong to the same wedding. Expense and task removal is archival.
+- Applied migration `202612160001_budget_tasks` to the connected database. It only adds a nullable budget target, enums, new expense/task tables, indexes, checks, and foreign keys; no existing wedding records were deleted or rewritten.
+- Validation: Prisma schema validation, typecheck, lint, and production build passed. Automated test cases have not been added or run for this feature.
+
+## Vendors (2026-12-16)
+
+- Added the responsive `/weddings/[workspaceId]/vendors` workspace with a private shortlist and a searchable, paginated directory. Shortlists support manual entries, favourites, booking status, quotes, final prices, notes, contact and portfolio links.
+- Published directory profiles can be copied to a wedding’s shortlist. Directory records are maintained by trusted operators in the database; no fictional profiles are seeded. An empty directory is expected until legitimate profiles are published. Use Prisma Studio or a reviewed administrative import to create `Vendor` records and set `published` when ready.
+- Admins and Managers can record an expense from a shortlisted vendor. Linked expenses appear in Budget & Tasks and remain intact when a vendor is removed from the shortlist. Private quotes and notes stay scoped to the wedding.
+- Added `Vendor`, `WorkspaceVendor`, and the optional expense link in migration `202612160002_vendors`. Workspace access and vendor ownership are checked by the APIs.
+- Prisma migration status and deploy both report the connected database is up to date. Prisma validation, typecheck, lint, and production build passed. Automated tests were not added or run for this feature.
 
 ## Instructions for the next coding session
 

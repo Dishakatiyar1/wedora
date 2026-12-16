@@ -3,7 +3,7 @@
 .inviteSection{margin-top:18px;padding-top:17px;border-top:1px solid #f0eee8}.inviteSection h3{margin:0;font:600 15px Georgia,serif;color:#393a33}.inviteSection>p{margin:5px 0 11px;color:#59584f;font-size: 15px;line-height:1.5}.inviteForm{display:flex;gap:8px}.inviteForm input{min-width:0;flex:1;height:38px;padding:0 10px;border:1px solid #dcdcd4;border-radius:6px;background:#fff;color:#282a24;font: 15px Arial,Helvetica,sans-serif}.inviteForm input:focus{border-color:#9d6465;outline:0;box-shadow:0 0 0 3px #9d64651c}.inviteForm button{min-height:38px;padding:0 12px;border:1px solid #793f4a;border-radius:6px;background:#793f4a;color:#fff;font-size: 15px;font-weight:700;white-space:nowrap;cursor:pointer}.inviteForm button:hover{background:#66333f}.inviteForm button:disabled{opacity:.65;cursor:wait}.visuallyHidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 .detailsSection { margin-top: 16px; padding: 15px 16px; border-color: var(--wedora-line); border-radius: 8px; background: #fff; }
-.label { color: #75434c; font-size: 13px; letter-spacing: .1em; }
+.label { color: #75434c; font-size:14px; letter-spacing: .1em; }
 .detailsHeading p { margin-top: 4px; }
 .detailValues { gap: 22px; margin-top: 13px; }
 .form { margin-top: 14px; }
