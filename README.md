@@ -2,6 +2,8 @@
 
 Wedora is a wedding planning workspace for couples and their teams. It brings guest management, event schedules, invitations, budgets, tasks and a shareable wedding website together in one responsive application.
 
+Preview the [production deployment](https://wedora-ebon.vercel.app). The custom domain [thewedora.in](https://thewedora.in) is configured in Vercel and awaits DNS activation.
+
 ## Features
 
 - **Wedding workspace** — private dashboards, wedding settings and Admin/Manager membership.
