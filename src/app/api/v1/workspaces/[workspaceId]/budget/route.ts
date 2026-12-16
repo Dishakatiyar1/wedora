@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { fail, getPlanningAccess } from "@/lib/planning-access";
@@ -19,7 +20,7 @@ export async function GET(_request: Request, context: Context) {
   }
 }
 
-export async function PATCH(request: Request, context: Context) {
+async function originalPATCH(request: Request, context: Context) {
   const { workspaceId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -37,3 +38,5 @@ export async function PATCH(request: Request, context: Context) {
     return fail("BUDGET_UPDATE_FAILED", "We couldn't save your wedding budget. Please try again.", 503);
   }
 }
+
+export const PATCH = withActivity('Budget updated', originalPATCH);

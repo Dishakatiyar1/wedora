@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { fail, getPlanningAccess } from "@/lib/planning-access";
@@ -5,7 +6,7 @@ import { parseAnnouncement } from "@/lib/website-announcement";
 
 type Context = { params: Promise<{ workspaceId: string; id: string }> };
 
-export async function PATCH(request: Request, context: Context) {
+async function originalPATCH(request: Request, context: Context) {
   const { workspaceId, id } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -23,7 +24,7 @@ export async function PATCH(request: Request, context: Context) {
   }
 }
 
-export async function DELETE(_request: Request, context: Context) {
+async function originalDELETE(_request: Request, context: Context) {
   const { workspaceId, id } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -36,3 +37,6 @@ export async function DELETE(_request: Request, context: Context) {
     return fail("ANNOUNCEMENT_FAILED", "We couldn't remove this announcement.", 503);
   }
 }
+
+export const PATCH = withActivity('Announcement updated', originalPATCH);
+export const DELETE = withActivity('Announcement deleted', originalDELETE);

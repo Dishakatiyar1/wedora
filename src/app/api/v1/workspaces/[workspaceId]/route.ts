@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
@@ -7,7 +8,7 @@ function error(message: string, status: number, code: string) {
   return NextResponse.json({ error: { code, message } }, { status });
 }
 
-export async function PATCH(request: Request, context: RouteContext<"/api/v1/workspaces/[workspaceId]">) {
+async function originalPATCH(request: Request, context: RouteContext<"/api/v1/workspaces/[workspaceId]">) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return error("Sign in to edit this wedding.", 401, "UNAUTHENTICATED");
   const { workspaceId } = await context.params;
@@ -45,3 +46,5 @@ export async function PATCH(request: Request, context: RouteContext<"/api/v1/wor
   });
   return NextResponse.json({ data: workspace });
 }
+
+export const PATCH = withActivity('Wedding details updated', originalPATCH);

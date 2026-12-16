@@ -1,60 +1,62 @@
 # Wedora
 
-Wedora is a wedding planning platform for couples, families, and guests. The public site and sample dashboard are UI prototypes; product workflows are still being implemented. PostgreSQL, Prisma, and Better Auth now have an initial persistence foundation.
+Wedora is a wedding planning workspace for couples and their teams. It brings guest management, event schedules, invitations, budgets, tasks and a shareable wedding website together in one responsive application.
 
-## Technology
+## Features
 
-- Next.js App Router and TypeScript
-- Tailwind CSS
-- PostgreSQL and Prisma 7
-- Better Auth with Prisma persistence
-- Zod and React Hook Form (planned)
-- shadcn/ui (planned)
+- **Wedding workspace** — private dashboards, wedding settings and Admin/Manager membership.
+- **Guests and RSVPs** — guest groups, CSV import/export, event assignments and personal RSVP links.
+- **Events** — ceremony schedules, locations and guest lists.
+- **Invitations** — transactional email delivery, status history and resending.
+- **Budget and tasks** — expenses, payment tracking, task assignments and due dates.
+- **Vendors** — private shortlists, booking status and linked expenses.
+- **Wedding website** — draft preview, publishing, selected events, announcements and optional livestream.
+- **Gallery** — albums, photo uploads, square thumbnails and a full-screen viewer.
+- **Activity history** — searchable workspace changes with sensitive values excluded.
 
-The dependency versions are listed in `package.json`.
+## Stack
 
-## Architecture
+Next.js App Router, React, TypeScript, PostgreSQL, Prisma, Better Auth and Resend. Image processing uses Sharp.
 
-Wedora is organized as a modular monolith. App Router pages and route handlers live in `src/app/`. Thin REST route handlers will validate input, authenticate and authorize requests, then call the relevant domain module in `src/modules/`. Modules own their business rules and data access. Shared infrastructure and configuration live in `src/lib/` and `src/server/`. Client components must not access Prisma directly.
+## Local development
 
-Private REST resources are workspace-scoped under `/api/v1/workspaces/[workspaceId]/`. Public wedding routes, guest-token routes, vendor-directory routes, and Better Auth routes have separate namespaces. See `docs/API_DESIGN.md` and `docs/ARCHITECTURE_DECISIONS.md`.
+Use Node.js 22 or newer and a PostgreSQL database.
 
-## Project structure
-
-- `docs/` — product, architecture, database, API, and decision documents.
-- `prisma/` — PostgreSQL schema and initial auth/workspace migration.
-- `public/` — static, non-sensitive assets only. Private guest uploads will use object storage.
-- `src/app/` — Next.js route and layout entry points. Current route files are placeholders.
-- `src/components/` — shared UI, layout, and form components when UI work begins.
-- `src/modules/` — business-domain boundaries; feature behavior is not implemented.
-- `src/lib/` — shared configuration, validation, auth, and database integration points.
-- `src/server/` — server-only authorization and shared infrastructure boundaries.
-- `src/i18n/` — future English and Hindi message catalogs; locale routing is undecided.
-- `tests/` — future unit, integration, and end-to-end tests.
-
-## Environment setup
-
-Follow [Database setup](docs/DATABASE_SETUP.md) to create a PostgreSQL database and configure `.env.local`, including Resend for password reset email. Keep database credentials, email keys, and auth secrets out of Git and chat.
-
-`src/lib/prisma.ts` creates the server-only Prisma client. Better Auth is configured in `src/lib/auth.ts` and mounted at `/api/auth/[...all]`. Sign-up, sign-in, and password reset use Better Auth; reset email delivery uses Resend when its environment values are configured.
-
-## Development commands
-
-Use Node.js compatible with the installed Next.js version and npm:
-
-```bash
+~~~bash
 npm install
+cp .env.example .env
 npm run db:generate
-npm run db:migrate -- --name init
+npm run db:deploy
 npm run dev
-```
+~~~
 
-Available checks:
+Open [http://localhost:3000](http://localhost:3000). Configure the variables in `.env` before starting. A strong `BETTER_AUTH_SECRET` and a valid `DATABASE_URL` are required. See [database setup](docs/DATABASE_SETUP.md).
 
-```bash
-npm run lint
+For email, configure `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM_ADDRESS` with a verified sending domain. Set `APP_URL` and `BETTER_AUTH_URL` to the application origin. Gmail SMTP is also supported for local development with a Google App Password.
+
+## Checks
+
+~~~bash
+npm test
 npm run typecheck
+npm run lint
 npm run build
-```
+~~~
 
-The initial database migration stores authentication accounts, sessions, verification records, wedding workspaces, memberships, and workspace invitations. Other product-domain tables and workflows will be added in later implementation phases.
+## Deployment
+
+Wedora is configured for Vercel with PostgreSQL and Resend. Follow the [production domain guide](docs/PRODUCTION_DOMAIN.md) for DNS, sender verification and environment variables. Apply committed migrations with `npm run db:deploy` before deploying against a new database.
+
+## Project layout
+
+- `src/app/` — pages and API route handlers
+- `src/components/` — shared interface components
+- `src/lib/` — server integrations and domain logic
+- `prisma/` — database schema and migrations
+- `docs/` — architecture, API design and project progress
+
+## Privacy
+
+Workspace data requires membership. Public wedding pages expose only published content. Personal RSVP links are scoped to their invitation. Gallery images are currently stored as processed JPEG bytes in PostgreSQL; consider object storage for larger deployments.
+
+Keep `.env` files, API keys and database credentials out of Git.

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ findActive: vi.fn(), transaction: vi.fn(), rsvpUpsert: vi.fn(), tokenUpdate: vi.fn() }));
+const mocks = vi.hoisted(() => ({ findActive: vi.fn(), transaction: vi.fn(), rsvpUpsert: vi.fn(), tokenUpdate: vi.fn(), activityCreate: vi.fn() }));
 vi.mock("@/lib/guest-invitations", () => ({ findActiveGuestInvitation: mocks.findActive }));
 vi.mock("@/lib/prisma", () => ({ prisma: { $transaction: mocks.transaction } }));
 
@@ -8,7 +8,7 @@ import { GET } from "./route";
 import { PUT } from "./rsvp/route";
 
 const params = Promise.resolve({ token: "A".repeat(43) });
-const active = { id: "token-1", guest: { id: "guest-1", fullName: "Aanya Sharma", partySize: 3, rsvp: null, workspace: { name: "Aanya & Rohan", partnerOne: "Aanya", partnerTwo: "Rohan", weddingDate: new Date("2027-11-14T00:00:00Z"), timezone: "Asia/Kolkata", venue: "Samode Palace", city: "Jaipur" } } };
+const active = { id: "token-1", guest: { id: "guest-1", workspaceId: "workspace-1", fullName: "Aanya Sharma", partySize: 3, rsvp: null, workspace: { name: "Aanya & Rohan", partnerOne: "Aanya", partnerTwo: "Rohan", weddingDate: new Date("2027-11-14T00:00:00Z"), timezone: "Asia/Kolkata", venue: "Samode Palace", city: "Jaipur" } } };
 function request(method: string, body?: unknown) { return new Request("http://localhost:3000/api/v1/guest-access/token/rsvp", { method, headers: { "content-type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }); }
 
 describe("personal guest invitation and RSVP", () => {
@@ -17,7 +17,7 @@ describe("personal guest invitation and RSVP", () => {
     mocks.findActive.mockResolvedValue(active);
     mocks.rsvpUpsert.mockResolvedValue({ status: "ACCEPTED", additionalGuestCount: 1, message: null, respondedAt: new Date("2026-12-15T00:00:00Z") });
     mocks.tokenUpdate.mockResolvedValue({ id: "token-1" });
-    mocks.transaction.mockImplementation(async (operation: (tx: unknown) => unknown) => operation({ rSVP: { upsert: mocks.rsvpUpsert }, guestInvitationToken: { update: mocks.tokenUpdate } }));
+    mocks.transaction.mockImplementation(async (operation: (tx: unknown) => unknown) => operation({ rSVP: { upsert: mocks.rsvpUpsert }, guestInvitationToken: { update: mocks.tokenUpdate }, activityLog: { create: mocks.activityCreate } }));
   });
 
   it("returns only the personal invitation details and disables caching", async () => {

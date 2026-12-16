@@ -26,6 +26,7 @@ export async function findActiveGuestInvitation(rawToken: string) {
       guest: {
         select: {
           id: true,
+          workspaceId: true,
           fullName: true,
           partySize: true,
           rsvp: { select: { status: true, additionalGuestCount: true, message: true, respondedAt: true } },

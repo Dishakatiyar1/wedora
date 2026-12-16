@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { Prisma } from "@/generated/prisma/client";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -6,7 +7,7 @@ import { parseExpenseWrite } from "@/lib/planning-validation";
 
 type Context = { params: Promise<{ workspaceId: string; expenseId: string }> };
 
-export async function PATCH(request: Request, context: Context) {
+async function originalPATCH(request: Request, context: Context) {
   const { workspaceId, expenseId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -25,7 +26,7 @@ export async function PATCH(request: Request, context: Context) {
   }
 }
 
-export async function DELETE(_request: Request, context: Context) {
+async function originalDELETE(_request: Request, context: Context) {
   const { workspaceId, expenseId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -38,3 +39,6 @@ export async function DELETE(_request: Request, context: Context) {
     return fail("EXPENSE_ARCHIVE_FAILED", "We couldn't archive this expense. Please try again.", 503);
   }
 }
+
+export const PATCH = withActivity('Expense updated', originalPATCH);
+export const DELETE = withActivity('Expense archived', originalDELETE);

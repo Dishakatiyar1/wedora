@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
@@ -45,7 +46,7 @@ export async function GET(_request: Request, context: Context) {
   }
 }
 
-export async function POST(request: Request, context: Context) {
+async function originalPOST(request: Request, context: Context) {
   const { workspaceId } = await context.params;
   const access = await membership(workspaceId);
   if (access.error) return access.error;
@@ -71,3 +72,5 @@ export async function POST(request: Request, context: Context) {
     return fail("EVENT_CREATE_FAILED", "We couldn't create this event. Please try again.", 503);
   }
 }
+
+export const POST = withActivity('Event created', originalPOST);

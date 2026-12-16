@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { GuestSide, RSVPStatus } from "@/generated/prisma/client";
@@ -34,7 +35,7 @@ export async function GET(_request: Request, context: Context) {
   }
 }
 
-export async function POST(request: Request, context: Context) {
+async function originalPOST(request: Request, context: Context) {
   const { workspaceId } = await context.params;
   const access = await getMembership(workspaceId);
   if (access.error) return access.error;
@@ -69,3 +70,5 @@ export async function POST(request: Request, context: Context) {
     return fail("GUEST_CREATE_FAILED", "We couldn't save this guest. Please try again.", 503);
   }
 }
+
+export const POST = withActivity('Guest added', originalPOST);

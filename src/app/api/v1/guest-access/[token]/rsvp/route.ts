@@ -34,6 +34,7 @@ export async function PUT(request: Request, context: Context) {
         select: { status: true, additionalGuestCount: true, message: true, respondedAt: true },
       });
       await tx.guestInvitationToken.update({ where: { id: invitation.id }, data: { lastUsedAt: respondedAt } });
+      await tx.activityLog.create({ data: { workspaceId: invitation.guest.workspaceId, actorName: "Guest", action: "Guest RSVP updated", referenceId: invitation.guest.id } });
       return saved;
     });
     return NextResponse.json({ data: { rsvp } }, { headers: { "Cache-Control": "no-store, private" } });

@@ -322,6 +322,11 @@
 @media(max-width:1050px){.main{margin-left:0}}
 /* Use the same typeface as the rest of Wedora. */
 .appShell { font-family: inherit; }
+.navItem:has(.navPending) { background: #f7eeeb; color: var(--wine); font-weight: 700; }
+.sideNav:has(.navPending) .navActive:not(:has(.navPending)),.mobileFeatureList:has(.navPending) .navActive:not(:has(.navPending)) { background: transparent; color: #64635b; font-weight: 400; }
+.navPending { width: 15px; height: 15px; flex: none; margin-left: auto; border: 2px solid #e6d6d2; border-top-color: var(--wine); border-radius: 50%; animation: navSpin .75s linear infinite; }
+@keyframes navSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .navPending { animation: none; border-color: var(--wine); } }
 .bodyLoading { width: min(100%, 1450px); margin: 0 auto; padding: 34px clamp(24px, 4vw, 58px); display: grid; gap: 14px; }
 .loadingLine { display: block; height: 16px; border-radius: 6px; background: #eeeae2; animation: bodyPulse 1.4s ease-in-out infinite; }
 .loadingLine:first-child { width: 35%; height: 28px; }

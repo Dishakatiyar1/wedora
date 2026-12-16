@@ -279,13 +279,15 @@ The directory supports `q`, `city`, `category`, `maxPrice`, `currency`, and `pag
 
 | PATCH | /api/v1/workspaces/{workspaceId}/website | Update website; role policy. |
 
-| POST | /api/v1/workspaces/{workspaceId}/announcements | Create announcement. |
+| POST | /api/v1/workspaces/{workspaceId}/website/publication | Publish or unpublish the saved draft; Admin only. |
 
-| PATCH | /api/v1/workspaces/{workspaceId}/announcements/{id} | Edit announcement. |
+| POST | /api/v1/workspaces/{workspaceId}/announcements | Create announcement in the draft. |
 
-| DELETE | /api/v1/workspaces/{workspaceId}/announcements/{id} | Delete announcement. |
+| PATCH | /api/v1/workspaces/{workspaceId}/announcements/{id} | Edit draft announcement. |
 
-Unlisted does not mean secure. Public endpoints use an allowlist and never return guest contact details, expenses, members or unpublished content.
+| DELETE | /api/v1/workspaces/{workspaceId}/announcements/{id} | Delete draft announcement. |
+
+These routes are implemented. Members may edit the draft. Publishing requires an Admin and stores a snapshot. Unlisted does not mean secure. Public endpoints use an allowlist and never return guest contact details, expenses, members or unpublished content.
 
 ## 4.12 Livestream
 
@@ -295,9 +297,8 @@ Unlisted does not mean secure. Public endpoints use an allowlist and never retur
 
 | GET | /api/v1/public/weddings/{slug}/livestream | Visible livestream details only. |
 
-| PUT | /api/v1/workspaces/{workspaceId}/livestream | Set/update YouTube URL and visibility. |
+| PATCH | /api/v1/workspaces/{workspaceId}/website | Set or clear the YouTube URL and visibility in the draft. |
 
-| DELETE | /api/v1/workspaces/{workspaceId}/livestream | Remove livestream. |
 
 ## 4.13 Gallery and photo uploads/moderation
 
@@ -354,6 +355,8 @@ Generate the QR image from a validated destination. RSVP QR resolves to that gue
 | PATCH | /api/v1/workspaces/{workspaceId}/settings | Update settings; Admin. |
 
 | GET | /api/v1/workspaces/{workspaceId}/activity | Paginated activity history; members. |
+
+Activity is implemented with optional `q` and `cursor` query parameters. Responses contain up to 50 entries and a `nextCursor`. Records exclude request bodies and secrets.
 
 # 5. Important reliability and security rules
 

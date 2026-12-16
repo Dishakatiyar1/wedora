@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { InvitationDeliveryStatus, InvitationType } from "@/generated/prisma/client";
@@ -9,7 +10,7 @@ import { prisma } from "@/lib/prisma";
 const fail = (code: string, message: string, status: number) => NextResponse.json({ error: { code, message } }, { status });
 type Context = { params: Promise<{ workspaceId: string }> };
 
-export async function POST(request: Request, context: Context) {
+async function originalPOST(request: Request, context: Context) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return fail("UNAUTHENTICATED", "Sign in to send wedding invitations.", 401);
   const { workspaceId } = await context.params;
@@ -100,3 +101,5 @@ export async function POST(request: Request, context: Context) {
   }
   return NextResponse.json({ data: { results } });
 }
+
+export const POST = withActivity('Guest invitation delivery requested', originalPOST);

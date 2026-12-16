@@ -1,0 +1,17 @@
+.page{max-width:1400px;margin:auto;padding:26px clamp(16px,3vw,44px) 36px;color:#29332c;font-size:16px;line-height:1.5}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.heading h1{font:500 32px/1.15 Georgia,serif;letter-spacing:-.035em;margin:0}
+.heading p,.muted,.empty{color:#526054;font-size:15px;margin:4px 0}
+.heading .eyebrow{font-size:12px;letter-spacing:.1em;font-weight:700;color:#52664d;margin:0 0 5px}
+.panel{background:#fff;border:1px solid #dfe4d9;border-radius:10px;padding:18px;display:grid;gap:14px}
+.search{display:grid;gap:5px;font-size:15px;font-weight:600}.search div{display:flex;gap:8px}
+.search input{min-width:0;flex:1;font:400 16px/1.4 inherit;font-family:inherit;font-size:16px;padding:9px;border:1px solid #cdd6c8;border-radius:6px;color:#29332c}
+.button{font-family:inherit;font-size:15px;font-weight:600;padding:8px 13px;border:1px solid #d3ddcf;border-radius:7px;background:#fff;color:#405440;cursor:pointer;min-height:38px;justify-self:start}
+.button:hover{background:#eff3e9}.button:disabled{opacity:.55;cursor:default}
+.group h2{font:600 16px/1.4 inherit;font-family:inherit;font-size:16px;color:#526054;margin:4px 0}
+.entry{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #e7ebe2}
+.dot{width:10px;height:10px;border-radius:50%;background:#6b8366;flex:none;margin-top:7px}
+.entry div{flex:1}.entry strong{font-size:16px;font-weight:600}.entry p,.entry time{font-size:14px;color:#526054;margin:2px 0}
+.error{background:#fff0eb;color:#893d32;border-radius:7px;padding:10px;font-size:15px}
+.empty{padding:20px;text-align:center}.page :focus-visible{outline:3px solid #879c80;outline-offset:2px}
+@media(max-width:600px){.page{padding:16px}.heading h1{font-size:27px}.panel{padding:13px}.entry{gap:8px}}

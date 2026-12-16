@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { fail, getPlanningAccess } from "@/lib/planning-access";
@@ -14,14 +15,14 @@ export async function GET(_request: Request, context: Context) {
       readWebsiteDraft(workspaceId),
       prisma.event.findMany({ where: { workspaceId }, select: { id: true, name: true, startsAt: true }, orderBy: { startsAt: "asc" } }),
     ]);
-    return NextResponse.json({ data: { slug: draft.slug, introduction: draft.introduction, showVenue: draft.showVenue, contactText: draft.contactText, livestreamUrl: draft.livestreamUrl, livestreamVisible: draft.livestreamVisible, publishedAt: draft.publishedAt, eventIds: draft.events.map((item) => item.eventId), announcements: draft.announcements, events, canPublish: access.membership.role === "ADMIN" } }, { headers: { "Cache-Control": "private, no-store" } });
+    return NextResponse.json({ data: { slug: draft.slug, timeZone: draft.workspace.timezone, introduction: draft.introduction, showVenue: draft.showVenue, contactText: draft.contactText, livestreamUrl: draft.livestreamUrl, livestreamVisible: draft.livestreamVisible, publishedAt: draft.publishedAt, eventIds: draft.events.map((item) => item.eventId), announcements: draft.announcements, events, canPublish: access.membership.role === "ADMIN" } }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("Website draft could not be loaded:", error);
     return fail("WEBSITE_UNAVAILABLE", "We couldn't load the wedding website editor. Please try again.", 503);
   }
 }
 
-export async function PATCH(request: Request, context: Context) {
+async function originalPATCH(request: Request, context: Context) {
   const { workspaceId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -52,3 +53,5 @@ export async function PATCH(request: Request, context: Context) {
     return fail("WEBSITE_SAVE_FAILED", "We couldn't save the website draft. Please try again.", 503);
   }
 }
+
+export const PATCH = withActivity('Website draft updated', originalPATCH);

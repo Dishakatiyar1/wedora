@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { GuestSide } from "@/generated/prisma/client";
@@ -6,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 
 const fail = (code: string, message: string, status: number) => NextResponse.json({ error: { code, message } }, { status });
 type Context = { params: Promise<{ workspaceId: string; guestId: string }> };
-export async function PATCH(request: Request, context: Context) {
+async function originalPATCH(request: Request, context: Context) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return fail("UNAUTHENTICATED", "Sign in to edit this guest.", 401);
   const { workspaceId, guestId } = await context.params;
@@ -45,3 +46,5 @@ export async function PATCH(request: Request, context: Context) {
     return NextResponse.json({ data: updated });
   } catch (error) { console.error("Guest update failed:", error); return fail("GUEST_UPDATE_FAILED", "We couldn't save this guest. Please try again.", 503); }
 }
+
+export const PATCH = withActivity('Guest updated', originalPATCH);

@@ -87,15 +87,19 @@ Keep V1 simple. Add infrastructure and complexity only when a real requirement j
 
 | --- | --- |
 
-| WeddingWebsite | Public site configuration: unique unlisted slug, publication state and presentation settings. |
+| WeddingWebsite | Implemented website draft, unique unlisted slug, publication timestamp and published content snapshot. Selected events use WebsiteEvent. |
 
-| Announcement | Public wedding announcement with content and publication state. |
+| WebsiteAnnouncement | Implemented draft announcement with content and visibility. |
 
-| Livestream | YouTube livestream URL, visibility and display metadata. |
+| Livestream | YouTube URL and visibility are stored on WeddingWebsite. |
 
-| GalleryAlbum | Workspace album, optional event association, description and publication state. |
+| GalleryAlbum | Implemented workspace album, optional event association, description and publication state. |
 
-| Photo | Photo metadata, storage key, optional album/event, uploader reference and moderation status. |
+| GalleryPhoto | Implemented processed image bytes, optional album, caption, guest-upload flag and moderation status. |
+
+| GallerySettings | Implemented workspace guest-upload opt-in. |
+
+| ActivityLog | Implemented workspace action, actor snapshot, optional record reference and timestamp. |
 
 | QRCode | Logical destination for website, RSVP or photo upload. QR image can be generated on demand. |
 

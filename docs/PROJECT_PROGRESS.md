@@ -111,10 +111,8 @@ Resolve these in `docs/ARCHITECTURE_DECISIONS.md` before the relevant implementa
 
 ## Suggested next work
 
-1. Build the public wedding website editor and published guest-facing page.
-2. Add activity history for important workspace actions.
-3. Build gallery moderation and guest photo uploads.
-4. Continue route-by-route mobile/desktop review and refine the dashboard against current Stitch screens.
+1. Build dedicated QR code management.
+2. Continue route-by-route mobile/desktop review and refine the dashboard against current Stitch screens.
 
 ## Guest directory implementation (2026-12-15)
 
@@ -154,6 +152,37 @@ Resolve these in `docs/ARCHITECTURE_DECISIONS.md` before the relevant implementa
 - Admins and Managers can record an expense from a shortlisted vendor. Linked expenses appear in Budget & Tasks and remain intact when a vendor is removed from the shortlist. Private quotes and notes stay scoped to the wedding.
 - Added `Vendor`, `WorkspaceVendor`, and the optional expense link in migration `202612160002_vendors`. Workspace access and vendor ownership are checked by the APIs.
 - Prisma migration status and deploy both report the connected database is up to date. Prisma validation, typecheck, lint, and production build passed. Automated tests were not added or run for this feature.
+
+## Wedding Website (2026-12-16)
+
+- Added the responsive website editor at `/weddings/[workspaceId]/website`, linked from the sidebar. Members can edit the welcome message, choose events, opt into venue details, add public contact information, manage announcements, and configure an optional YouTube livestream.
+- Members can preview the saved draft privately. Admins can publish or unpublish. Publishing creates a snapshot, so later draft changes require another publish before guests see them.
+- The guest page uses an unlisted random link at `/wedding/[slug]`. Anyone with the link can view published content. Search indexing is discouraged, and private guest, member and financial data are excluded.
+- The public page includes wedding-timezone schedule dates, map links, countdown, announcements and an opt-in YouTube player. Gallery links appear when albums are published.
+- Added and applied migration `202612160003_wedding_website`. The migration adds website, selected-event and announcement records without deleting existing data.
+- Validation passed with 123 automated tests, typecheck, lint and production build. New unit tests cover public field selection, YouTube URL validation and malformed slugs. Signed-in browser publishing was not verified in this session.
+
+## Gallery and moderation (2026-12-16)
+
+- Added the responsive Gallery section in the desktop and mobile sidebar at `/weddings/[workspaceId]/gallery`. Members can create, edit, publish and delete empty albums, associate events, upload photos, move photos between albums, approve, reject and delete photos.
+- Guest uploads are opt-in. The public gallery at `/gallery/[slug]` requires a published wedding website and displays only approved photos in published albums. Guest submissions stay private until reviewed. The public gallery link appears on the wedding website when an album is published.
+- JPEG, PNG and WebP uploads are limited to 5 MB and 25 megapixels. Images are resized and re-encoded as JPEG, removing original metadata. Each wedding is limited to 300 stored photos and 20 guest submissions per hour.
+- This first version stores processed image bytes in PostgreSQL. Monitor database storage and transfer costs before using it for large galleries. Dedicated QR codes and external object storage remain future work.
+- Applied additive migration `202612160004_gallery`. Prisma generation, 125 automated tests, typecheck, lint and production build passed. Signed-in browser moderation and real guest uploads were not verified.
+
+### Gallery browsing update
+
+- New team and guest uploads go directly into the selected album. Guest uploads remain opt-in and are visible only when their album and website are published.
+- Existing pending guest photos with an assigned album were changed to published by migration `202612160005_direct_gallery_uploads`. Previously rejected photos remain hidden.
+- Gallery browsing is grouped by album with responsive square thumbnails and a full-screen viewer supporting previous/next, arrow keys and Escape. Thumbnail requests return smaller images.
+- Images are stored as processed JPEG bytes in the PostgreSQL `GalleryPhoto.image` column on the configured Neon database. Original files and metadata are not retained. External object storage has not been configured.
+
+## Activity History (2026-12-16)
+
+- Added the member-only Activity page and sidebar links. Search actions or team members, browse changes grouped by wedding-local date, and load older records.
+- Successful workspace mutations record a fixed action, actor, timestamp and optional record ID. Guest RSVP changes and guest photo uploads are recorded within their write transactions. Request bodies, tokens and private field values are excluded.
+- Workspace mutation logging is best effort after the operation succeeds. A logging failure is reported server-side and does not undo the operation. History begins with this release and does not reconstruct earlier changes.
+- Applied migration `202612160006_activity` to the configured database after retrying a dropped connection.
 
 ## Instructions for the next coding session
 

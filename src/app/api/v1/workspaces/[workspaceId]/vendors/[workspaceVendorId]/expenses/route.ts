@@ -1,10 +1,11 @@
+import { withActivity } from "@/lib/activity";
 import { NextResponse } from "next/server";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { fail, getPlanningAccess } from "@/lib/planning-access";
 import { parseExpenseWrite } from "@/lib/planning-validation";
 
-export async function POST(request: Request, context: { params: Promise<{ workspaceId: string; workspaceVendorId: string }> }) {
+async function originalPOST(request: Request, context: { params: Promise<{ workspaceId: string; workspaceVendorId: string }> }) {
   const { workspaceId, workspaceVendorId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -22,3 +23,5 @@ export async function POST(request: Request, context: { params: Promise<{ worksp
     return fail("EXPENSE_CREATE_FAILED", "We couldn't record this vendor expense. Please try again.", 503);
   }
 }
+
+export const POST = withActivity('Vendor expense created', originalPOST);

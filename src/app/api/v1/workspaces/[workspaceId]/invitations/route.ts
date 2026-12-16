@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { createHash, randomBytes } from "node:crypto";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
@@ -11,7 +12,7 @@ function responseError(code: string, message: string, status: number) {
   return NextResponse.json({ error: { code, message } }, { status });
 }
 
-export async function POST(request: Request, context: RouteContext<"/api/v1/workspaces/[workspaceId]/invitations">) {
+async function originalPOST(request: Request, context: RouteContext<"/api/v1/workspaces/[workspaceId]/invitations">) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return responseError("UNAUTHENTICATED", "Sign in to invite someone to this wedding.", 401);
   const { workspaceId } = await context.params;
@@ -64,3 +65,5 @@ export async function POST(request: Request, context: RouteContext<"/api/v1/work
     return NextResponse.json({ data: { id: invitation.id, email: invitation.email, role: invitation.role, status: "failed" }, warning: { code: "INVITATION_EMAIL_FAILED", message: "The invitation was created, but its email could not be sent. Use Resend on the wedding team to try again." } }, { status: 201 });
   }
 }
+
+export const POST = withActivity('Team invitation created', originalPOST);

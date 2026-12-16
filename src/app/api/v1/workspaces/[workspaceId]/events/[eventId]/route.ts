@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
@@ -25,7 +26,7 @@ function withGuestCount<T extends { guestAssignments: unknown[] }>(event: T) {
   return { ...data, guestCount: guestAssignments.length };
 }
 
-export async function PATCH(request: Request, context: Context) {
+async function originalPATCH(request: Request, context: Context) {
   const { workspaceId, eventId } = await context.params;
   const access = await membership(workspaceId);
   if (access.error) return access.error;
@@ -52,7 +53,7 @@ export async function PATCH(request: Request, context: Context) {
   }
 }
 
-export async function DELETE(_request: Request, context: Context) {
+async function originalDELETE(_request: Request, context: Context) {
   const { workspaceId, eventId } = await context.params;
   const access = await membership(workspaceId);
   if (access.error) return access.error;
@@ -65,3 +66,6 @@ export async function DELETE(_request: Request, context: Context) {
     return fail("EVENT_DELETE_FAILED", "We couldn't delete this event. Please try again.", 503);
   }
 }
+
+export const PATCH = withActivity('Event updated', originalPATCH);
+export const DELETE = withActivity('Event deleted', originalDELETE);

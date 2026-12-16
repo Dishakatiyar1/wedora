@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { Prisma } from "@/generated/prisma/client";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -6,7 +7,7 @@ import { parseTaskWrite } from "@/lib/planning-validation";
 
 type Context = { params: Promise<{ workspaceId: string; taskId: string }> };
 
-export async function PATCH(request: Request, context: Context) {
+async function originalPATCH(request: Request, context: Context) {
   const { workspaceId, taskId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -27,7 +28,7 @@ export async function PATCH(request: Request, context: Context) {
   }
 }
 
-export async function DELETE(_request: Request, context: Context) {
+async function originalDELETE(_request: Request, context: Context) {
   const { workspaceId, taskId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -40,3 +41,6 @@ export async function DELETE(_request: Request, context: Context) {
     return fail("TASK_ARCHIVE_FAILED", "We couldn't archive this task. Please try again.", 503);
   }
 }
+
+export const PATCH = withActivity('Task updated', originalPATCH);
+export const DELETE = withActivity('Task archived', originalDELETE);

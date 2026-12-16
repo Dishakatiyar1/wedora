@@ -1,10 +1,11 @@
+import { withActivity } from "@/lib/activity";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 type Context = { params: Promise<{ workspaceId: string }> };
-export async function POST(request: Request, context: Context) {
+async function originalPOST(request: Request, context: Context) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return NextResponse.json({ error: { code: "UNAUTHENTICATED", message: "Sign in to create guest groups." } }, { status: 401 });
   const { workspaceId } = await context.params;
@@ -26,3 +27,5 @@ export async function POST(request: Request, context: Context) {
     return NextResponse.json({ error: { code: "GROUP_CREATE_FAILED", message: "We couldn't save the group. Please try again." } }, { status: 503 });
   }
 }
+
+export const POST = withActivity('Guest group created', originalPOST);

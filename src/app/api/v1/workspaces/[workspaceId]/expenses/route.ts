@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { ExpenseCategory, ExpensePaymentStatus, Prisma } from "@/generated/prisma/client";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -32,7 +33,7 @@ export async function GET(request: Request, context: Context) {
   }
 }
 
-export async function POST(request: Request, context: Context) {
+async function originalPOST(request: Request, context: Context) {
   const { workspaceId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -48,3 +49,5 @@ export async function POST(request: Request, context: Context) {
     return fail("EXPENSE_CREATE_FAILED", "We couldn't save this expense. Please try again.", 503);
   }
 }
+
+export const POST = withActivity('Expense created', originalPOST);

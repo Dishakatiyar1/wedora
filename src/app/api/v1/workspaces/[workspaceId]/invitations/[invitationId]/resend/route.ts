@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { createHash, randomBytes } from "node:crypto";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
@@ -9,7 +10,7 @@ function errorResponse(code: string, message: string, status: number) {
   return NextResponse.json({ error: { code, message } }, { status });
 }
 
-export async function POST(_request: Request, { params }: { params: Promise<{ workspaceId: string; invitationId: string }> }) {
+async function originalPOST(_request: Request, { params }: { params: Promise<{ workspaceId: string; invitationId: string }> }) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return errorResponse("UNAUTHENTICATED", "Sign in to resend this invitation.", 401);
   const { workspaceId, invitationId } = await params;
@@ -57,3 +58,5 @@ export async function POST(_request: Request, { params }: { params: Promise<{ wo
     return errorResponse("INVITATION_EMAIL_FAILED", "The invitation could not be sent. Check your email configuration and try again.", 502);
   }
 }
+
+export const POST = withActivity('Invitation resend requested', originalPOST);

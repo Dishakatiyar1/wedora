@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
@@ -7,7 +8,7 @@ function error(message: string, status: number, code: string) {
   return NextResponse.json({ error: { code, message } }, { status });
 }
 
-export async function DELETE(_request: Request, context: RouteContext<"/api/v1/workspaces/[workspaceId]/members/[membershipId]">) {
+async function originalDELETE(_request: Request, context: RouteContext<"/api/v1/workspaces/[workspaceId]/members/[membershipId]">) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return error("Sign in to manage wedding members.", 401, "UNAUTHENTICATED");
   const { workspaceId, membershipId } = await context.params;
@@ -42,3 +43,5 @@ export async function DELETE(_request: Request, context: RouteContext<"/api/v1/w
 class MembershipAccessError extends Error {}
 class MembershipMissingError extends Error {}
 class AdminRemovalDisabledError extends Error {}
+
+export const DELETE = withActivity('Team member removed', originalDELETE);

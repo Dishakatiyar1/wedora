@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { NextResponse } from "next/server";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -6,7 +7,7 @@ import { parseVendorWrite } from "@/lib/vendor-validation";
 
 type Context = { params: Promise<{ workspaceId: string; workspaceVendorId: string }> };
 
-export async function PATCH(request: Request, context: Context) {
+async function originalPATCH(request: Request, context: Context) {
   const { workspaceId, workspaceVendorId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -25,7 +26,7 @@ export async function PATCH(request: Request, context: Context) {
   }
 }
 
-export async function DELETE(_request: Request, context: Context) {
+async function originalDELETE(_request: Request, context: Context) {
   const { workspaceId, workspaceVendorId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -38,3 +39,6 @@ export async function DELETE(_request: Request, context: Context) {
     return fail("VENDOR_ARCHIVE_FAILED", "We couldn't remove this vendor from the shortlist.", 503);
   }
 }
+
+export const PATCH = withActivity('Vendor updated', originalPATCH);
+export const DELETE = withActivity('Vendor removed', originalDELETE);

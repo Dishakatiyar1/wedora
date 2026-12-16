@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
@@ -18,7 +19,7 @@ async function authorize(workspaceId: string) {
   }
 }
 
-export async function PUT(_request: Request, context: Context) {
+async function originalPUT(_request: Request, context: Context) {
   const { workspaceId, eventId, guestId } = await context.params;
   const authorizationError = await authorize(workspaceId);
   if (authorizationError) return authorizationError;
@@ -37,7 +38,7 @@ export async function PUT(_request: Request, context: Context) {
   }
 }
 
-export async function DELETE(_request: Request, context: Context) {
+async function originalDELETE(_request: Request, context: Context) {
   const { workspaceId, eventId, guestId } = await context.params;
   const authorizationError = await authorize(workspaceId);
   if (authorizationError) return authorizationError;
@@ -51,3 +52,6 @@ export async function DELETE(_request: Request, context: Context) {
     return fail("EVENT_GUEST_UPDATE_FAILED", "We couldn't remove this guest from the event. Please try again.", 503);
   }
 }
+
+export const PUT = withActivity('Guest added to event', originalPUT);
+export const DELETE = withActivity('Guest removed from event', originalDELETE);

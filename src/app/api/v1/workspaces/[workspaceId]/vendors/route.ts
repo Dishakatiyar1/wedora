@@ -1,3 +1,4 @@
+import { withActivity } from "@/lib/activity";
 import { NextResponse } from "next/server";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -23,7 +24,7 @@ export async function GET(_request: Request, context: Context) {
   }
 }
 
-export async function POST(request: Request, context: Context) {
+async function originalPOST(request: Request, context: Context) {
   const { workspaceId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -56,3 +57,5 @@ export async function POST(request: Request, context: Context) {
     return fail("VENDOR_CREATE_FAILED", "We couldn't add this vendor. Please try again.", 503);
   }
 }
+
+export const POST = withActivity('Vendor shortlisted', originalPOST);

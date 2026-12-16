@@ -1,10 +1,11 @@
+import { withActivity } from "@/lib/activity";
 import { NextResponse } from "next/server";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { fail, getPlanningAccess } from "@/lib/planning-access";
 import { readWebsiteDraft, websitePublicContent } from "@/lib/wedding-website";
 
-export async function POST(request: Request, context: { params: Promise<{ workspaceId: string }> }) {
+async function originalPOST(request: Request, context: { params: Promise<{ workspaceId: string }> }) {
   const { workspaceId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -23,3 +24,5 @@ export async function POST(request: Request, context: { params: Promise<{ worksp
     return fail("PUBLICATION_FAILED", "We couldn't update website publication. Please try again.", 503);
   }
 }
+
+export const POST = withActivity('Website publication updated', originalPOST);
