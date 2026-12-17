@@ -4,6 +4,8 @@ Wedora is a wedding planning workspace for couples and their teams. It brings gu
 
 Preview the [production deployment](https://wedora-ebon.vercel.app). The custom domain [thewedora.in](https://thewedora.in) is configured in Vercel and awaits DNS activation.
 
+Watch the [90-second Wedora walkthrough](./Wedora-Voice-Matched-Walkthrough.mp4) for a tour of the public site and wedding workspace.
+
 ## Features
 
 - **Wedding workspace** — private dashboards, wedding settings and Admin/Manager membership.
