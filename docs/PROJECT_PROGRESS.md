@@ -1,6 +1,6 @@
 # Wedora Project Progress and Handoff
 
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-17
 **Purpose:** Durable handoff for a new AI tool, chat, or developer session.
 
 Do not rely on the previous chat for project context. Start with this file and the linked source documents. No credentials or API keys belong in this file or in the repository.
@@ -183,6 +183,13 @@ Resolve these in `docs/ARCHITECTURE_DECISIONS.md` before the relevant implementa
 - Successful workspace mutations record a fixed action, actor, timestamp and optional record ID. Guest RSVP changes and guest photo uploads are recorded within their write transactions. Request bodies, tokens and private field values are excluded.
 - Workspace mutation logging is best effort after the operation succeeds. A logging failure is reported server-side and does not undo the operation. History begins with this release and does not reconstruct earlier changes.
 - Applied migration `202612160006_activity` to the configured database after retrying a dropped connection.
+
+## Mobile navigation and gallery fixes (2026-12-17)
+
+- Public and workspace mobile menus close after selecting a link, clicking outside, or pressing Escape.
+- Gallery album filters wrap without a horizontal scrollbar. The full-screen viewer limits caption size, clears the old image while loading, and offers retry on failure.
+- Guest and invitation tables become labeled cards on narrow screens. Workspace overview content reflows on small phones.
+- Regression tests cover menu dismissal and gallery navigation, loading and retry. The public mobile sign-in link was checked in the browser. Signed-in mobile visual checks still require a workspace session.
 
 ## Instructions for the next coding session
 

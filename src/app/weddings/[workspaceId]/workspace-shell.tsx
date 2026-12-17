@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
+import DismissibleDetails from "@/components/shared/dismissible-details";
 import SignOutButton from "@/components/shared/sign-out-button";
 import styles from "./workspace.module.css";
 
@@ -58,8 +59,7 @@ export function WorkspaceShell({ workspaceId, couple, userName, userEmail, role,
 
     <div className={styles.mobileTopbar}>
       <Brand />
-      <details className={styles.mobileMenu}>
-        <summary aria-label="Open workspace menu"><span></span><span></span><span></span></summary>
+      <DismissibleDetails className={styles.mobileMenu} label="Open workspace menu" trigger={<><span></span><span></span><span></span></>}>
         <div className={styles.mobileMenuPanel}>
           <div className={styles.mobileMenuUser}><strong>{couple}</strong><span>{roleLabel} workspace</span></div>
           <Link href={workspaceUrl} aria-current={active === "overview" ? "page" : undefined}>Overview</Link>
@@ -78,7 +78,7 @@ export function WorkspaceShell({ workspaceId, couple, userName, userEmail, role,
           <Link href={`${workspaceUrl}#wedding-settings`}>Wedding settings</Link>
           <SignOutButton />
         </div>
-      </details>
+      </DismissibleDetails>
     </div>
 
     <main className={styles.main}>

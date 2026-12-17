@@ -2522,3 +2522,8 @@
   .peopleIcon { width: 32px; height: 32px; flex-basis: 32px; }
   .peopleCardStatus { padding-inline: 0.35rem; font-size: 0.7rem; }
 }
+
+@media(max-width:900px){
+  .mobileMenu{z-index:2}
+  .mobileMenu nav{z-index:3;max-width:calc(100vw - 2rem);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}
+}

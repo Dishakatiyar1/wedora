@@ -357,3 +357,24 @@
 @keyframes workspaceShimmer { to { background-position: -220% 0; } }
 @media (prefers-reduced-motion: reduce) { .loadingHeading span,.loadingToolbar span,.loadingAvatar,.loadingName,.loadingDetail { animation: none; } }
 @media (max-width: 680px) { .bodyLoading { padding: 22px 16px; gap: 17px; } .loadingToolbar,.loadingRow { padding: 12px; } }
+
+/* Allow long workspace names and narrow screens to reflow. */
+.main,.content,.dashboardGrid,.summaryGrid,.bannerDetails,.celebrationDetails{min-width:0}
+.mobileMenuPanel{overscroll-behavior:contain}
+.mobileMenuUser strong,.bannerDetails,.celebrationDetails{overflow-wrap:anywhere}
+@media(max-width:1050px){
+  .topbar{top:54px}
+}
+@media(max-width:560px){
+  .topbar{display:none}
+  .mobileMenuPanel{right:0}
+  .celebrationCard{grid-template-columns:minmax(0,1fr);gap:12px}
+  .countdownBlock{min-height:0;padding:10px 12px;display:flex;align-items:center;gap:8px}
+  .countdownBlock strong{font-size:26px}
+  .weddingBanner{flex-wrap:wrap}
+  .bannerDetails{flex:1 1 140px}
+  .bannerAction{font-size:14px;align-self:auto}
+  .bannerAction span{font-size:inherit}
+  .memberList li,.settingsHeading,.footer{flex-wrap:wrap}
+  .identity small{max-width:100%;overflow-wrap:anywhere}
+}

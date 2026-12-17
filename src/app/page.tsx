@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import DismissibleDetails from "@/components/shared/dismissible-details";
 import ScrollToTop from "./scroll-to-top";
 import styles from "./page.module.css";
 
@@ -137,11 +138,7 @@ export default function HomePage() {
             Create your wedding space <ArrowIcon diagonal />
           </Link>
 
-          <details className={styles.mobileMenu}>
-            <summary aria-label="Open navigation menu">
-              <span />
-              <span />
-            </summary>
+          <DismissibleDetails className={styles.mobileMenu} label="Open navigation menu" trigger={<><span /><span /></>}>
             <nav aria-label="Mobile navigation">
               <Link href="#why-wedora">What you can do</Link>
               <Link href="#how-it-works">How it works</Link>
@@ -150,7 +147,7 @@ export default function HomePage() {
               <Link href="/sign-in">Sign in</Link>
               <Link href="/sign-up">Create account</Link>
             </nav>
-          </details>
+          </DismissibleDetails>
         </div>
       </header>
 
