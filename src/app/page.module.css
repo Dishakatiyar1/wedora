@@ -2527,3 +2527,39 @@
   .mobileMenu{z-index:2}
   .mobileMenu nav{z-index:3;max-width:calc(100vw - 2rem);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}
 }
+
+/* Navigation should reveal the page immediately, including on slower devices. */
+.heroCopy { animation: rise-in 180ms ease-out both; }
+.heroVisual { animation: rise-in 180ms ease-out both; }
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .heroInner {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+  .hero h1 { font-size: clamp(2.6rem, 5.5vw, 3.2rem); }
+  .hero h1 em { white-space: normal; }
+  .heroVisual { min-height: 340px; }
+  .workspaceCard { width: min(100%, 365px); padding: 0.8rem; }
+  .floatingPhoto { width: 75px; height: 90px; left: -0.5rem; border-width: 4px; border-bottom-width: 14px; }
+  .featureGrid, .stepsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .featureCard { min-height: 0; }
+}
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: clamp(2.3rem, 10vw, 3.5rem); }
+  .hero h1 em { white-space: normal; }
+  .heroVisual { min-height: 0; padding-block: 1.4rem; }
+  .workspaceCard { width: min(100%, 390px); }
+  .featureCard { min-height: 0; }
+}
+
+@media (min-width: 1600px) {
+  .headerInner, .heroInner { width: min(100% - 4rem, 1360px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroCopy, .heroVisual { animation: none; }
+}

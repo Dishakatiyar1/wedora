@@ -24,3 +24,12 @@
   .filterLabel select { min-height: 40px; }
   .taskTitle h3 { white-space: normal; }
 }
+
+@media (min-width: 721px) and (max-width: 1250px) {
+  .page { padding-inline: clamp(18px, 2.5vw, 30px); }
+  .summaryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overviewGrid { grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr); }
+}
+@media (min-width: 721px) and (max-width: 850px) {
+  .overviewGrid { grid-template-columns: minmax(0, 1fr); }
+}

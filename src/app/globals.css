@@ -45,3 +45,14 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Keep content readable at every viewport width and zoom level. */
+:where(h1,h2,h3,h4,p,li,dd,td) {
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) {
+    font-size: 16px !important;
+  }
+}

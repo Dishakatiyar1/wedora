@@ -12,32 +12,30 @@ export const metadata: Metadata = { title: "Wedding overview | Wedora", robots: 
 
 export default async function WeddingWorkspacePage({ params }: { params: Promise<{ workspaceId: string }> }) {
   const { workspaceId } = await params;
-  const { session } = await getWorkspaceAccess(workspaceId);
-
-  const workspace = await prisma.weddingWorkspace.findFirst({
-    where: { id: workspaceId, memberships: { some: { userId: session.user.id } } },
-    include: {
-      memberships: { include: { user: { select: { name: true, email: true } } }, orderBy: { createdAt: "asc" } },
-      invitations: { where: { role: "ADMIN", revokedAt: null }, orderBy: { createdAt: "desc" }, take: 1 },
-    },
-  });
+  const { session, workspace: access } = await getWorkspaceAccess(workspaceId);
+  const now = new Date();
+  const isAdmin = access.memberships[0]?.role === "ADMIN";
+  const [workspace, managerInvitations, activeInviteCount, expenseTotals, activeTasks] = await Promise.all([
+    prisma.weddingWorkspace.findFirst({
+      where: { id: workspaceId, memberships: { some: { userId: session.user.id } } },
+      include: {
+        memberships: { include: { user: { select: { name: true, email: true } } }, orderBy: { createdAt: "asc" } },
+        invitations: { where: { role: "ADMIN", revokedAt: null }, orderBy: { createdAt: "desc" }, take: 1 },
+      },
+    }),
+    isAdmin ? prisma.workspaceInvitation.findMany({
+      where: { workspaceId, role: "MANAGER", acceptedAt: null, revokedAt: null },
+      orderBy: { createdAt: "desc" },
+      take: 20,
+    }) : Promise.resolve([]),
+    prisma.workspaceInvitation.count({
+      where: { workspaceId, acceptedAt: null, revokedAt: null, expiresAt: { gt: now } },
+    }),
+    prisma.expense.aggregate({ where: { workspaceId, archivedAt: null }, _sum: { actualAmount: true, amountPaid: true } }),
+    prisma.task.findMany({ where: { workspaceId, archivedAt: null }, select: { status: true, dueDate: true } }),
+  ]);
   if (!workspace) notFound();
 
-  const currentMembership = workspace.memberships.find((member) => member.userId === session.user.id);
-  const isAdmin = currentMembership?.role === "ADMIN";
-  const now = new Date();
-  const managerInvitations = isAdmin ? await prisma.workspaceInvitation.findMany({
-    where: { workspaceId: workspace.id, role: "MANAGER", acceptedAt: null, revokedAt: null },
-    orderBy: { createdAt: "desc" },
-    take: 20,
-  }) : [];
-  const activeInviteCount = await prisma.workspaceInvitation.count({
-    where: { workspaceId: workspace.id, acceptedAt: null, revokedAt: null, expiresAt: { gt: now } },
-  });
-  const [expenseTotals, activeTasks] = await Promise.all([
-    prisma.expense.aggregate({ where: { workspaceId: workspace.id, archivedAt: null }, _sum: { actualAmount: true, amountPaid: true } }),
-    prisma.task.findMany({ where: { workspaceId: workspace.id, archivedAt: null }, select: { status: true, dueDate: true } }),
-  ]);
   const dateLabel = workspace.weddingDate
     ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: workspace.timezone }).format(workspace.weddingDate)
     : "Date not set";

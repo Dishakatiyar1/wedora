@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import Link, { useLinkStatus } from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import DismissibleDetails from "@/components/shared/dismissible-details";
 import SignOutButton from "@/components/shared/sign-out-button";
 import styles from "./workspace.module.css";
@@ -10,7 +10,17 @@ import styles from "./workspace.module.css";
 export type WorkspaceSection = "overview" | "guests" | "events" | "invitations" | "budget" | "vendors" | "website" | "gallery" | "activity";
 
 function WorkspaceNavLink({ children, ...props }: { href: string; className?: string; "aria-current"?: "page"; children: ReactNode }) {
-  return <Link {...props}>{children}<NavigationIndicator /></Link>;
+  const router = useRouter();
+  const prefetched = useRef<{ href: string; at: number } | null>(null);
+  function prepare() {
+    const href = props.href.split("#")[0];
+    if (prefetched.current?.href === href && Date.now() - prefetched.current.at < 15_000) return;
+    prefetched.current = { href, at: Date.now() };
+    router.prefetch(href, { kind: "full" });
+  }
+  return <Link {...props} onMouseEnter={prepare} onFocus={prepare} onTouchStart={prepare}>
+    {children}<NavigationIndicator />
+  </Link>;
 }
 
 function NavigationIndicator() {

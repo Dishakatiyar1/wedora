@@ -36,3 +36,15 @@
 
 .mobileSelectAll{display:none}
 @media(max-width:600px){.mobileSelectAll{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e8e7df;color:#465047;font-size:14px}.mobileSelectAll input{width:18px;height:18px;accent-color:#405440}}
+
+@media (min-width: 601px) and (max-width: 1200px) {
+  .tableWrap table { min-width: 0; }
+  .tableWrap th, .tableWrap td { padding-inline: 8px; white-space: normal; }
+  .guestCell { min-width: 0; }
+  .guestCell > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .rowActions { flex-wrap: wrap; }
+}
+@media (min-width: 601px) and (max-width: 1050px) {
+  .page { padding-inline: clamp(18px, 3vw, 30px); }
+  .toolbar { gap: 9px; }
+}

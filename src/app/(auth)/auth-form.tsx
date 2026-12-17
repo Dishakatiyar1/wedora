@@ -107,7 +107,6 @@ function AuthFormContent({ mode }: { mode: Mode }) {
           return;
         }
         router.replace("/weddings");
-        router.refresh();
         return;
       }
     } catch (caught) {

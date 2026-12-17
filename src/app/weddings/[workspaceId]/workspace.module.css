@@ -378,3 +378,26 @@
   .memberList li,.settingsHeading,.footer{flex-wrap:wrap}
   .identity small{max-width:100%;overflow-wrap:anywhere}
 }
+
+/* Use the space beside the navigation on laptops and center wide workspaces. */
+.main { min-width: 0; }
+.content { margin-inline: auto; }
+.overviewGrid, .planningMetrics, .settingsGrid { min-width: 0; }
+@media (min-width: 1051px) and (max-width: 1350px) {
+  .sidebar { width: 210px; }
+  .main { margin-left: 210px; }
+  .content { padding-inline: 20px; }
+  .overviewGrid { grid-template-columns: minmax(0, 1.1fr) minmax(270px, .9fr); }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .content { padding: 20px clamp(18px, 3vw, 30px); }
+  .overviewGrid { grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr); }
+  .settingsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .celebrationCard { grid-template-columns: minmax(0, 1fr) 160px; }
+}
+@media (min-width: 1600px) {
+  .content { padding-inline: 48px; }
+}
+@media (min-width: 2400px) {
+  .content { max-width: 1600px; }
+}

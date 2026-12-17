@@ -12,3 +12,9 @@
   .tableWrap td:first-child,.tableWrap td:last-child{grid-column:1/-1}
   .tableWrap td[data-label]::before{display:block;content:attr(data-label);margin-bottom:3px;color:#62665f;font-size:13px;font-weight:600}
 }
+
+@media (min-width: 651px) and (max-width: 1200px) {
+  .tableWrap table { min-width: 0; }
+  .tableWrap th, .tableWrap td { padding-inline: 8px; white-space: normal; }
+  .page { padding-inline: clamp(18px, 2.5vw, 30px); }
+}
