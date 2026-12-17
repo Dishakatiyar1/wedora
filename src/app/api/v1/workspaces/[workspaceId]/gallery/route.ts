@@ -2,9 +2,11 @@ import { withActivity } from "@/lib/activity";
 import { prisma } from "@/lib/prisma";
 import { fail, getPlanningAccess } from "@/lib/planning-access";
 import { photoSelect } from "@/lib/gallery";
+import { getPublicAppOrigin } from "@/lib/app-origin";
+import QRCode from "qrcode";
 
 type Context = { params: Promise<{ workspaceId: string }> };
-export async function GET(_request: Request, context: Context) {
+export async function GET(request: Request, context: Context) {
   const { workspaceId } = await context.params;
   const access = await getPlanningAccess(workspaceId);
   if (access.error) return access.error;
@@ -16,7 +18,13 @@ export async function GET(_request: Request, context: Context) {
       prisma.event.findMany({ where: { workspaceId }, select: { id: true, name: true } }),
       prisma.weddingWebsite.findUnique({ where: { workspaceId }, select: { slug: true, publishedAt: true } }),
     ]);
-    return Response.json({ data: { albums, photos, uploadsEnabled: settings?.uploadsEnabled || false, events, publicSlug: website?.publishedAt ? website.slug : null } }, { headers: { "Cache-Control": "private, no-store" } });
+    const publicSlug = website?.publishedAt ? website.slug : null;
+    const origin = getPublicAppOrigin(request.url);
+    const guestGalleryUrl = publicSlug && origin ? new URL(`/gallery/${publicSlug}#share-photo`, origin).toString() : null;
+    const qrCode = guestGalleryUrl && settings?.uploadsEnabled && albums.some(album => album.published)
+      ? await QRCode.toDataURL(guestGalleryUrl, { width: 360, margin: 4, errorCorrectionLevel: "M" })
+      : null;
+    return Response.json({ data: { albums, photos, uploadsEnabled: settings?.uploadsEnabled || false, events, publicSlug, guestGalleryUrl, qrCode } }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("Gallery load failed", error);
     return fail("GALLERY_UNAVAILABLE", "Couldn't load the gallery. Try again.", 503);

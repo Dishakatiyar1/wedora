@@ -3,11 +3,12 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import GalleryUpload, { galleryRequest } from "@/components/wedding/gallery-upload";
 import PhotoViewer from "@/components/wedding/photo-viewer";
+import GuestGalleryShare from "@/components/wedding/guest-gallery-share";
 import styles from "@/components/wedding/gallery.module.css";
 
 type Album = { id: string; title: string; description: string | null; eventId: string | null; published: boolean };
 type Photo = { id: string; albumId: string | null; caption: string | null; status: string };
-type Data = { albums: Album[]; photos: Photo[]; events: { id: string; name: string }[]; uploadsEnabled: boolean; publicSlug: string | null };
+type Data = { albums: Album[]; photos: Photo[]; events: { id: string; name: string }[]; uploadsEnabled: boolean; publicSlug: string | null; guestGalleryUrl: string | null; qrCode: string | null };
 const blank = { id: "", title: "", description: "", eventId: "", published: false };
 
 export default function GalleryWorkspace({ workspaceId }: { workspaceId: string }) {
@@ -51,6 +52,10 @@ export default function GalleryWorkspace({ workspaceId }: { workspaceId: string 
         <div className={styles.actions}><button className={styles.secondary} disabled={busy} onClick={() => void action(root, "POST", { action: "uploads", enabled: !data.uploadsEnabled })}>{data.uploadsEnabled ? "Disable guest uploads" : "Enable guest uploads"}</button>
           {data.publicSlug && <a className={styles.link} href={`/gallery/${data.publicSlug}`} target="_blank" rel="noreferrer">Open guest gallery ↗</a>}</div>
         {!data.publicSlug && <p className={styles.muted}>Publish the wedding website to share the gallery.</p>}
+        {data.qrCode && data.guestGalleryUrl && <GuestGalleryShare url={data.guestGalleryUrl} qrCode={data.qrCode} />}
+        {data.publicSlug && !data.albums.some(item => item.published) && <p className={styles.muted}>Publish at least one album to generate the guest QR code.</p>}
+        {data.publicSlug && data.albums.some(item => item.published) && !data.uploadsEnabled && <p className={styles.muted}>Enable guest uploads to generate the QR code.</p>}
+        {data.publicSlug && data.uploadsEnabled && data.albums.some(item => item.published) && !data.qrCode && <p className={styles.muted}>The guest QR code is unavailable. Check the public app URL in your deployment settings.</p>}
       </section>}
       {form && <form className={`${styles.panel} ${styles.form}`} onSubmit={save}><h2>{form.id ? "Edit album" : "Create album"}</h2>
         <label>Album name<input required maxLength={120} value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} /></label>
@@ -59,10 +64,17 @@ export default function GalleryWorkspace({ workspaceId }: { workspaceId: string 
         <label><span><input type="checkbox" checked={form.published} onChange={e => setForm({ ...form, published: e.target.checked })} /> Publish album on wedding website</span></label>
         <div className={styles.actions}><button className={styles.primary} disabled={busy}>Save album</button><button type="button" className={styles.secondary} onClick={() => setForm(null)}>Cancel</button></div>
       </form>}
-      <nav className={styles.albumTabs} aria-label="Filter by album"><button className={!selected ? styles.chipActive : styles.chip} onClick={() => { setSelected(""); setManage(false); }}>All albums</button>
-        {data.albums.map(item => <button key={item.id} className={selected === item.id ? styles.chipActive : styles.chip} onClick={() => { setSelected(item.id); setManage(false); }}>{item.title}</button>)}</nav>
-      <div className={styles.actions}><button className={styles.primary} disabled={!data.albums.length} onClick={() => setUpload(!upload)}>{upload ? "Close upload" : "Upload photo"}</button>
-        <button className={styles.secondary} onClick={() => setManage(!manage)}>{manage ? "Done managing" : "Manage photos"}</button></div>
+      <div className={styles.galleryToolbar}>
+        <div className={styles.albumFilter}>
+          <label htmlFor="gallery-album-filter">Album</label>
+          <select id="gallery-album-filter" value={selected} onChange={event => { setSelected(event.target.value); setManage(false); }}>
+            <option value="">All albums</option>
+            {data.albums.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+          </select>
+        </div>
+        <div className={styles.toolbarActions}><button className={styles.primary} disabled={!data.albums.length} onClick={() => setUpload(!upload)}>{upload ? "Close upload" : "Upload photo"}</button>
+          <button className={styles.secondary} onClick={() => setManage(!manage)}>{manage ? "Done managing" : "Manage photos"}</button></div>
+      </div>
       {upload && <div className={styles.panel}><GalleryUpload url={`${root}/photos`} albums={album ? [album] : data.albums} onSaved={() => { setUpload(false); void load(); }} /></div>}
       {!groups.length && <p className={`${styles.panel} ${styles.empty}`}>Create an album to start adding photographs.</p>}
       {groups.map(item => {

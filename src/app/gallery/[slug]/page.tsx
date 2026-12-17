@@ -30,7 +30,7 @@ async function GalleryContent({ params }: { params: Promise<{ slug: string }> })
       <PhotoViewer photos={album.photos.map(photo => ({ ...photo, src: `/api/v1/public/weddings/${slug}/gallery/${photo.id}` }))} />
       {!album.photos.length && <p className={styles.muted}>No photographs yet.</p>}
     </section>)}
-    {website.workspace.gallery?.uploadsEnabled && albums.length > 0 && <section className={styles.panel}><h2>Share a photo</h2><p className={styles.muted}>Your photo will appear in the album after upload.</p>
+    {website.workspace.gallery?.uploadsEnabled && albums.length > 0 && <section id="share-photo" className={styles.panel}><h2>Share a photo</h2><p className={styles.muted}>Your photo will appear in the album after upload.</p>
       <GalleryUpload url={`/api/v1/public/weddings/${slug}/gallery`} albums={albums} guest /></section>}
   </div></main>;
 }

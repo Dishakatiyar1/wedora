@@ -29,9 +29,11 @@
 .page :focus-visible{outline:3px solid #879c80;outline-offset:2px}
 @media(max-width:600px){.heading,.row{align-items:flex-start;flex-wrap:wrap}.workspace{padding:16px}.heading h1{font-size:27px}.grid,.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel,.stat{padding:12px}.card{padding:7px}.tab{padding:7px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto}}
-.albumTabs{display:flex;min-width:0;max-width:100%;flex-wrap:wrap;gap:6px;padding:2px 0 6px}
-.chip,.chipActive{flex:none;border:1px solid #d8dfd3;background:#fff;color:#465447;padding:7px 13px;border-radius:20px;font:600 14px/1.4 inherit;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.chipActive{background:#405440;color:#fff;border-color:#405440}
+.galleryToolbar{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.albumFilter{display:grid;gap:5px;min-width:0;width:min(100%,320px)}
+.albumFilter label{font-size:14px;font-weight:600;color:var(--muted)}
+.albumFilter select{width:100%;min-width:0;min-height:40px;padding:8px 12px;border:1px solid #cdd6c8;border-radius:7px;background:#fff;color:var(--ink);font:500 15px/1.4 inherit;font-family:inherit;font-size:15px;cursor:pointer;text-overflow:ellipsis}
+.toolbarActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .albumGroup{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
 .albumGroup h2{font:500 23px/1.2 Georgia,serif;margin:0;letter-spacing:-.025em}
 .thumbnails{display:grid;min-width:0;max-width:100%;grid-template-columns:repeat(auto-fill,minmax(min(92px,100%),1fr));gap:8px}
@@ -57,7 +59,6 @@
 @media(prefers-reduced-motion:reduce){.thumbnail img{transition:none}}
 
 /* Keep album navigation visible and captions restrained on small screens. */
-.chip,.chipActive{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
 .viewerImage{position:relative;display:grid;place-items:center;color:#d6dfd4}
 .viewerImage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .imageLoading{visibility:hidden}
@@ -71,3 +72,13 @@
 /* The viewer fits the viewport without a horizontal scrolling surface. */
 :global(html):has(.viewer[open]){overflow:hidden}
 @media(max-width:600px){.viewerBar div{max-width:60vw}.viewerBar button{width:40px;height:40px}}
+@media(max-width:600px){.galleryToolbar{align-items:stretch;padding:12px}.albumFilter{width:100%}.toolbarActions{width:100%}}
+
+.guestShare{display:flex;align-items:center;gap:20px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#f7f8f3}
+.guestQr{display:block;flex:none;width:180px;height:180px;max-width:100%;background:#fff;border-radius:6px}
+.shareDetails{display:grid;gap:8px;min-width:0;flex:1}
+.shareDetails h3{font:500 21px/1.2 Georgia,serif;margin:0}
+.shareLabel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.shareLabel input{width:100%;min-width:0;padding:8px 10px;border:1px solid #cdd6c8;border-radius:6px;background:white;color:var(--ink);font:inherit;font-weight:400}
+.shareDetails .secondary{text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:600px){.guestShare{flex-direction:column;align-items:stretch;gap:12px;padding:12px}.guestQr{align-self:center}}
