@@ -10,7 +10,7 @@ function error(message: string, status: number, code: string) {
 
 async function originalPATCH(request: Request, context: RouteContext<"/api/v1/workspaces/[workspaceId]">) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return error("Sign in to edit this wedding.", 401, "UNAUTHENTICATED");
+  if (!session?.user?.emailVerified) return error("Sign in to edit this wedding.", 401, "UNAUTHENTICATED");
   const { workspaceId } = await context.params;
   const actor = await prisma.membership.findFirst({ where: { workspaceId, userId: session.user.id } });
   if (!actor) return error("Wedding workspace not found.", 404, "WORKSPACE_NOT_FOUND");

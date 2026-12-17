@@ -14,7 +14,7 @@ type ValueResult<T> = { value: T; error?: never } | { error: string; value?: nev
 const limits = { name: 100, description: 2000, venue: 160, location: 300, instructions: 2000 } as const;
 
 function optionalText(value: unknown, field: keyof typeof limits, label: string): ValueResult<string | null> {
-  if (value === null || value === "") return { value: null };
+  if (value === undefined || value === null || value === "") return { value: null };
   if (typeof value !== "string") return { error: `${label} must be text.` };
   const normalized = value.trim().replace(/\s+/g, " ");
   if (normalized.length > limits[field]) return { error: `${label} must be ${limits[field]} characters or fewer.` };
@@ -25,6 +25,9 @@ function timestamp(value: unknown, label: string): ValueResult<Date> {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) {
     return { error: `Choose a valid ${label} including its time zone.` };
   }
+  const calendarDate = value.slice(0, 10);
+  const day = new Date(`${calendarDate}T00:00:00.000Z`);
+  if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== calendarDate) return { error: `Choose a valid ${label}.` };
   const result = new Date(value);
   if (!Number.isFinite(result.getTime())) return { error: `Choose a valid ${label}.` };
   return { value: result };
@@ -59,7 +62,7 @@ export function parseEventWriteData(value: unknown, partial = false): EventValid
   }
 
   if (input.endsAt !== undefined || !partial) {
-    if (input.endsAt === null || input.endsAt === "") data.endsAt = null;
+    if (input.endsAt === undefined || input.endsAt === null || input.endsAt === "") data.endsAt = null;
     else {
       const result = timestamp(input.endsAt, "end date and time");
       if (result.error) return { error: result.error };

@@ -21,7 +21,7 @@ describe("POST workspace guest invitation delivery", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     process.env.APP_URL = "http://localhost:3000";
-    mocks.getSession.mockResolvedValue({ user: { id: "member-1" } });
+    mocks.getSession.mockResolvedValue({ user: { id: "member-1", emailVerified: true } });
     mocks.workspaceFind.mockResolvedValue(workspace);
     mocks.guestFindMany.mockResolvedValue([guest]);
     mocks.tokenRevoke.mockResolvedValue({ count: 0 });

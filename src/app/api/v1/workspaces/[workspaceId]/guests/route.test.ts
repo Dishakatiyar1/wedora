@@ -19,7 +19,7 @@ vi.mock("@/lib/prisma", () => ({ prisma: {
 import { GET, POST } from "./route";
 import { PATCH } from "./[guestId]/route";
 
-const user = { id: "user-1", email: "planner@example.com" };
+const user = { emailVerified: true, id: "user-1", email: "planner@example.com" };
 const params = Promise.resolve({ workspaceId: "wedding-1" });
 const guestParams = Promise.resolve({ workspaceId: "wedding-1", guestId: "guest-1" });
 const savedGuest = { id: "guest-1", fullName: "Aanya Sharma", email: null, phone: null, side: "UNASSIGNED", partySize: 1, notes: null, group: null, rsvp: { status: "PENDING", additionalGuestCount: 0 } };

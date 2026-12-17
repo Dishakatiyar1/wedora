@@ -20,7 +20,7 @@ vi.mock("@/lib/email", () => ({ escapeHtml: (value: string) => value, sendTransa
 
 import { POST } from "./route";
 
-const user = { id: "admin-1", email: "admin@example.com" };
+const user = { emailVerified: true, id: "admin-1", email: "admin@example.com" };
 const invitation = {
   id: "invite-1",
   workspaceId: "workspace-1",

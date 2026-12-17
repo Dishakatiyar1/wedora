@@ -10,7 +10,7 @@ function error(message: string, status: number, code: string) {
 
 async function originalDELETE(_request: Request, context: RouteContext<"/api/v1/workspaces/[workspaceId]/members/[membershipId]">) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return error("Sign in to manage wedding members.", 401, "UNAUTHENTICATED");
+  if (!session?.user?.emailVerified) return error("Sign in to manage wedding members.", 401, "UNAUTHENTICATED");
   const { workspaceId, membershipId } = await context.params;
 
   const actor = await prisma.membership.findFirst({ where: { workspaceId, userId: session.user.id } });

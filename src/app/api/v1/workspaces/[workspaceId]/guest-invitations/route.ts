@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 type Context = { params: Promise<{ workspaceId: string }> };
 export async function GET(_request: Request, context: Context) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return NextResponse.json({ error: { code: "UNAUTHENTICATED", message: "Sign in to view wedding invitations." } }, { status: 401 });
+  if (!session?.user?.emailVerified) return NextResponse.json({ error: { code: "UNAUTHENTICATED", message: "Sign in to view wedding invitations." } }, { status: 401 });
   const { workspaceId } = await context.params;
   try {
     const membership = await prisma.membership.findUnique({ where: { workspaceId_userId: { workspaceId, userId: session.user.id } }, select: { id: true } });

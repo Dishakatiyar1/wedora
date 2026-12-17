@@ -8,7 +8,7 @@ import { withActivity } from "./activity";
 
 describe("workspace activity", () => {
   it("stores only the fixed action, actor and record reference", async () => {
-    mocks.session.mockResolvedValue({ user: { id: "user", name: "Mira" } });
+    mocks.session.mockResolvedValue({ user: { id: "user", name: "Mira", emailVerified: true } });
     const handler = withActivity("Guest added", async () => Response.json({ data: { id: "guest", secret: "private" } }));
     await handler(new Request("http://localhost", { method: "POST", body: "secret" }), { params: Promise.resolve({ workspaceId: "w" }) });
     expect(mocks.create).toHaveBeenCalledWith({ data: { workspaceId: "w", actorId: "user", actorName: "Mira", action: "Guest added", referenceId: "guest" } });

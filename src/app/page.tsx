@@ -29,9 +29,9 @@ const features = [
   {
     number: "04",
     icon: "photo",
-    title: "More planning tools are coming",
+    title: "Plan the celebration",
     description:
-      "Organize your private guest list today. Event planning, invitation delivery, and RSVP updates are coming next.",
+      "Organize guests, events, invitations, budgets, and tasks in your workspace.",
   },
 ] as const;
 
@@ -260,7 +260,7 @@ export default function HomePage() {
                 Wedding planning brings together two people, families, and many important details. Wedora gives you a private workspace to get started together.
               </p>
               <p>
-                Today, you can create your wedding workspace, invite your partner, and manage a private guest list. Event planning, invitation delivery, budgets, and guest RSVP updates are being built.
+                Create your wedding workspace, invite your partner, and manage guests, events, invitations, budgets, and tasks together.
               </p>
             </div>
           </div>
@@ -285,7 +285,7 @@ export default function HomePage() {
             <div className={styles.sectionEyebrow}><span>02</span> A PLACE FOR YOUR PEOPLE</div>
             <h2 id="people-heading">Make the first step<br /><em>together.</em></h2>
             <p>
-              Start with you and your partner, then invite family as Managers. Keep your guest list in the private workspace; guest links and RSVP responses are coming next.
+              Start with you and your partner, then invite family as Managers. Send guests personalized links to respond without an account.
             </p>
           <Link className={styles.lightTextLink} href="/sign-up">Start your wedding space <ArrowIcon /></Link>
           </div>
@@ -302,7 +302,7 @@ export default function HomePage() {
             </article>
             <article className={styles.peopleCard}>
               <span className={`${styles.peopleIcon} ${styles.peopleIconSage}`}>03</span>
-              <span><strong>Wedding guests</strong><small>Private guest list is ready; guest access is next</small></span>
+              <span><strong>Wedding guests</strong><small>Receive invitations and respond by link</small></span>
               <span className={`${styles.peopleCardStatus} ${styles.peopleStatusReady}`}>Guest list ready</span>
             </article>
           </div>
@@ -349,7 +349,7 @@ export default function HomePage() {
               <div className={styles.sectionEyebrow}><span>04</span> FOR THE PEOPLE YOU LOVE</div>
               <h2 id="guest-heading">Your guests have<br />a place <em>in the story.</em></h2>
               <p>
-                Private guest lists are ready inside your wedding workspace. Public wedding pages, guest RSVP links, and photo sharing are planned for future releases. The preview shows an illustrative direction, not live features.
+                Manage your guest list privately, send RSVP links, and share a published wedding website and photo gallery with your guests. The product preview uses fictional data.
               </p>
               <Link className={styles.outlineButton} href="/demo">View the product preview <ArrowIcon /></Link>
             </div>
@@ -365,11 +365,11 @@ export default function HomePage() {
           <div className={styles.faqList}>
             <details>
               <summary>Is Wedora designed for Indian weddings?<span>+</span></summary>
-              <p>Wedora is being designed for Indian weddings, including multi-day celebrations and different traditions. The current version focuses on creating a wedding workspace and inviting your partner.</p>
+              <p>Wedora supports Indian weddings with multiple events, shared planning, guest invitations, and a wedding website.</p>
             </details>
             <details>
               <summary>Do guests need to create an account?<span>+</span></summary>
-              <p>You can manage your guest list in your private wedding workspace. Guest links and RSVP responses are not available yet; we plan to let guests respond without creating an account.</p>
+              <p>No. Guests can respond using their personalized invitation link without creating an account.</p>
             </details>
             <details>
               <summary>Can our family help with the planning?<span>+</span></summary>
@@ -377,7 +377,7 @@ export default function HomePage() {
             </details>
             <details>
               <summary>Can I start planning with Wedora today?<span>+</span></summary>
-              <p>Yes. Create an account, set up your wedding workspace, invite your partner, and start organizing your guest list. Events, invitation delivery, and RSVP updates are coming next.</p>
+              <p>Yes. Create an account, set up your wedding workspace, and invite your partner to plan guests, events, budgets, and tasks together.</p>
             </details>
           </div>
         </section>

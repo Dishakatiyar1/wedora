@@ -41,6 +41,13 @@ function AuthFormContent({ mode }: { mode: Mode }) {
   const [complete, setComplete] = useState(false);
   const copy = content[mode];
 
+  function preserveReturnTo(event: React.MouseEvent<HTMLAnchorElement>, destination: string) {
+    const returnTo = safeReturnTo(new URLSearchParams(window.location.search).get("returnTo"));
+    if (!returnTo || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    router.replace(`${destination}?returnTo=${encodeURIComponent(returnTo)}`);
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
@@ -85,23 +92,20 @@ function AuthFormContent({ mode }: { mode: Mode }) {
       }
 
       if (mode === "sign-up") {
+        const returnTo = safeReturnTo(new URLSearchParams(window.location.search).get("returnTo"));
         const result = await authClient.signUp.email({
           name,
           email,
           password,
+          callbackURL: returnTo || "/weddings",
         });
         if (result.error) throw result.error;
-        const returnTo = safeReturnTo(new URLSearchParams(window.location.search).get("returnTo"));
-        if (returnTo) {
-          window.location.assign(returnTo);
-          return;
-        }
-        setMessage("Your account is ready. Wedding workspace setup is the next step.");
+        setMessage("Check your inbox for a verification link to finish creating your account. You can also sign in to request another link.");
         setComplete(true);
       } else {
-        const result = await authClient.signIn.email({ email, password });
-        if (result.error) throw result.error;
         const returnTo = safeReturnTo(new URLSearchParams(window.location.search).get("returnTo"));
+        const result = await authClient.signIn.email({ email, password, callbackURL: returnTo || "/weddings" });
+        if (result.error) throw result.error;
         if (returnTo) {
           router.replace(returnTo);
           return;
@@ -141,12 +145,12 @@ function AuthFormContent({ mode }: { mode: Mode }) {
         </form>}
         {complete && <>
           <p className={styles.success} role="status" aria-live="polite">{message}</p>
-          {mode === "sign-up" && <Link className={styles.continueLink} href="/weddings/new"><span>Set up your wedding</span><span className={styles.continueArrow} aria-hidden="true">→</span></Link>}
+          {mode === "sign-up" && <Link className={styles.continueLink} href="/sign-in" onClick={(event) => preserveReturnTo(event, "/sign-in")}><span>Back to sign in</span><span className={styles.continueArrow} aria-hidden="true">→</span></Link>}
         </>}
         {mode === "sign-in" && !complete && <Link className={styles.forgot} href="/forgot-password">Forgot password?</Link>}
         <div className={styles.switcher}>
-          {mode === "sign-up" && <>Already have an account? <Link href="/sign-in">Sign in</Link></>}
-          {mode === "sign-in" && <>New to Wedora? <Link href="/sign-up">Create an account</Link></>}
+          {mode === "sign-up" && <>Already have an account? <Link href="/sign-in" onClick={(event) => preserveReturnTo(event, "/sign-in")}>Sign in</Link></>}
+          {mode === "sign-in" && <>New to Wedora? <Link href="/sign-up" onClick={(event) => preserveReturnTo(event, "/sign-up")}>Create an account</Link></>}
           {mode === "forgot-password" && <>Remembered your password? <Link href="/sign-in">Back to sign in</Link></>}
         </div>
       </div>

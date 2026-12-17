@@ -99,7 +99,7 @@ export function parseTaskWrite(value: unknown, partial = false) {
     data.dueDate = result.value ?? null;
   }
   if (body.assignedMembershipId !== undefined || !partial) {
-    if (body.assignedMembershipId !== null && body.assignedMembershipId !== "" && typeof body.assignedMembershipId !== "string") return { error: "Choose a wedding team member or leave the task unassigned." } as const;
+    if (body.assignedMembershipId !== undefined && body.assignedMembershipId !== null && body.assignedMembershipId !== "" && typeof body.assignedMembershipId !== "string") return { error: "Choose a wedding team member or leave the task unassigned." } as const;
     data.assignedMembershipId = typeof body.assignedMembershipId === "string" && body.assignedMembershipId ? body.assignedMembershipId : null;
   }
   return { data } as const;

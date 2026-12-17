@@ -12,7 +12,7 @@ type Context = { params: Promise<{ workspaceId: string }> };
 
 async function originalPOST(request: Request, context: Context) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return fail("UNAUTHENTICATED", "Sign in to send wedding invitations.", 401);
+  if (!session?.user?.emailVerified) return fail("UNAUTHENTICATED", "Sign in to send wedding invitations.", 401);
   const { workspaceId } = await context.params;
   let workspace;
   try {

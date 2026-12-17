@@ -8,7 +8,7 @@ import { parseMoney } from "@/lib/planning-validation";
 
 export async function GET(request: Request) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return fail("UNAUTHENTICATED", "Sign in to browse the vendor directory.", 401);
+  if (!session?.user?.emailVerified) return fail("UNAUTHENTICATED", "Sign in to browse the vendor directory.", 401);
   const search = new URL(request.url).searchParams;
   const category = search.get("category");
   if (category && category !== "all" && !Object.values(VendorCategory).includes(category as VendorCategory)) return fail("INVALID_CATEGORY", "Choose a valid vendor category.", 422);

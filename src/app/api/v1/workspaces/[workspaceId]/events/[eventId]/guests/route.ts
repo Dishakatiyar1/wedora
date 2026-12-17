@@ -8,7 +8,7 @@ type Context = { params: Promise<{ workspaceId: string; eventId: string }> };
 
 async function membership(workspaceId: string) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return { error: fail("UNAUTHENTICATED", "Sign in to manage the event guest list.", 401) };
+  if (!session?.user?.emailVerified) return { error: fail("UNAUTHENTICATED", "Sign in to manage the event guest list.", 401) };
   try {
     const record = await prisma.membership.findUnique({ where: { workspaceId_userId: { workspaceId, userId: session.user.id } }, select: { id: true } });
     if (!record) return { error: fail("WORKSPACE_NOT_FOUND", "Wedding workspace not found.", 404) };

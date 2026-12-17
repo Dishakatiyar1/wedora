@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   verificationCreate: vi.fn(),
   verificationDelete: vi.fn(),
   sendEmail: vi.fn(),
+  rateLimit: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -18,6 +19,7 @@ vi.mock("@/lib/email", () => ({
   escapeHtml: (value: string) => value.replace(/[&<>"']/g, "_"),
   sendTransactionalEmail: mocks.sendEmail,
 }));
+vi.mock("@/lib/rate-limit", () => ({ takeRateLimit: mocks.rateLimit }));
 
 import { POST } from "./route";
 
@@ -47,6 +49,7 @@ describe("POST /api/auth/password-reset/request", () => {
     mocks.verificationCreate.mockResolvedValue({ id: "verification-1" });
     mocks.verificationDelete.mockResolvedValue({ id: "verification-1" });
     mocks.sendEmail.mockResolvedValue(undefined);
+    mocks.rateLimit.mockResolvedValue(true);
   });
 
   it("rejects non-JSON requests", async () => {
@@ -84,11 +87,11 @@ describe("POST /api/auth/password-reset/request", () => {
     },
   );
 
-  it("returns an explicit not-found error for an unregistered email", async () => {
+  it("returns the same response for an unregistered email without sending mail", async () => {
     mocks.userFindFirst.mockResolvedValue(null);
     const response = await POST(makeRequest({ email: "missing@example.com" }));
-    expect(response.status).toBe(404);
-    expect(await response.json()).toMatchObject({ error: { code: "EMAIL_NOT_FOUND" } });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ message: expect.stringMatching(/if an account exists/i) });
     expect(mocks.verificationCreate).not.toHaveBeenCalled();
     expect(mocks.sendEmail).not.toHaveBeenCalled();
   });
@@ -107,7 +110,7 @@ describe("POST /api/auth/password-reset/request", () => {
     const resetLink = sentEmail.text.match(/https?:\/\/\S+/)?.[0];
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ message: expect.stringMatching(/accepted by Gmail/i) });
+    expect(await response.json()).toMatchObject({ message: expect.stringMatching(/if an account exists/i) });
     expect(tokenRecord).toMatchObject({ value: user.id });
     expect(tokenRecord.identifier).toMatch(/^reset-password:[A-Za-z0-9_-]+$/);
     expect(tokenRecord.expiresAt.getTime()).toBeGreaterThan(Date.now() + 59 * 60 * 1000);
@@ -124,47 +127,57 @@ describe("POST /api/auth/password-reset/request", () => {
     expect(mocks.verificationCreate).not.toHaveBeenCalled();
   });
 
-  it("returns an error if reset-token persistence fails", async () => {
+  it("keeps the response private if reset-token persistence fails", async () => {
     mocks.verificationCreate.mockRejectedValueOnce(new Error("database write failed"));
     const response = await POST(makeRequest({ email: "person@example.com" }));
-    expect(response.status).toBe(503);
-    expect(await response.json()).toMatchObject({ error: { code: "TOKEN_CREATION_FAILED" } });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ message: expect.stringMatching(/if an account exists/i) });
     expect(mocks.sendEmail).not.toHaveBeenCalled();
   });
 
-  it("returns a clear configuration error and removes the unused token when Gmail is not configured", async () => {
+  it("removes the unused token when Gmail is not configured", async () => {
     mocks.sendEmail.mockRejectedValue(new Error("Add GMAIL_USER and a Google App Password in .env."));
     const response = await POST(makeRequest({ email: "person@example.com" }));
-    expect(response.status).toBe(503);
-    expect(await response.json()).toMatchObject({ error: { code: "EMAIL_NOT_CONFIGURED" } });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ message: expect.stringMatching(/if an account exists/i) });
     expect(mocks.verificationDelete).toHaveBeenCalledWith({ where: { id: expect.any(String) } });
   });
 
   it("reports SMTP failures and deletes the unusable reset token", async () => {
     mocks.sendEmail.mockRejectedValue(new Error("Invalid login"));
     const response = await POST(makeRequest({ email: "person@example.com" }));
-    expect(response.status).toBe(502);
-    expect(await response.json()).toMatchObject({ error: { code: "EMAIL_DELIVERY_FAILED" } });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ message: expect.stringMatching(/if an account exists/i) });
     expect(mocks.verificationDelete).toHaveBeenCalledOnce();
   });
 
-  it("preserves a useful Resend provider error when Resend is selected", async () => {
+  it("keeps provider details private when Resend rejects a reset email", async () => {
     process.env.EMAIL_PROVIDER = "resend";
     mocks.sendEmail.mockRejectedValue(new Error("Resend rejected the email request (HTTP 403): domain is not verified"));
     const response = await POST(makeRequest({ email: "person@example.com" }));
-    expect(response.status).toBe(502);
-    expect(await response.json()).toMatchObject({
-      error: { code: "EMAIL_DELIVERY_FAILED", message: expect.stringMatching(/HTTP 403.*domain is not verified/i) },
-    });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ message: expect.stringMatching(/if an account exists/i) });
+    expect(mocks.verificationDelete).toHaveBeenCalledOnce();
   });
 
   it("rate limits repeated reset requests from one client", async () => {
-    mocks.userFindFirst.mockResolvedValue(null);
-    for (let index = 0; index < 6; index += 1) {
-      const response = await POST(makeRequest({ email: "missing@example.com" }, { ip: "rate-limit-reset-test" }));
-      expect(response.status).toBe(404);
-    }
+    mocks.rateLimit.mockResolvedValueOnce(false);
     const limited = await POST(makeRequest({ email: "missing@example.com" }, { ip: "rate-limit-reset-test" }));
     expect(limited.status).toBe(429);
+    expect(mocks.rateLimit).toHaveBeenCalledWith("reset-ip", "rate-limit-reset-test", 6, 600);
+  });
+
+  it("silently limits repeated requests for the same email", async () => {
+    mocks.rateLimit.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
+    const response = await POST(makeRequest({ email: "Person@Example.com" }));
+    expect(response.status).toBe(200);
+    expect(mocks.rateLimit).toHaveBeenCalledWith("reset-email", "person@example.com", 3, 900);
+    expect(mocks.sendEmail).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when shared rate limiting is unavailable", async () => {
+    mocks.rateLimit.mockRejectedValueOnce(new Error("database unavailable"));
+    expect((await POST(makeRequest({ email: "person@example.com" }))).status).toBe(503);
+    expect(mocks.userFindFirst).not.toHaveBeenCalled();
   });
 });

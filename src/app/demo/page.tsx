@@ -4,7 +4,7 @@ import styles from "./demo.module.css";
 
 export const metadata: Metadata = {
   title: "Product preview | Wedora",
-  description: "An illustrative preview of Wedora using fictional sample wedding data. These preview features are not live yet.",
+  description: "An illustrative preview of Wedora using fictional sample wedding data.",
   robots: { index: false },
 };
 
@@ -21,7 +21,7 @@ export default function DemoPage() {
         <Link className={styles.brand} href="/">✳ <span>wedora</span></Link>
         <div className={styles.topActions}><span className={styles.demoPill}>PREVIEW</span><Link className={styles.signIn} href="/sign-in">Sign in</Link><Link className={styles.create} href="/sign-up">Create account</Link></div>
       </header>
-      <div className={styles.notice}><span aria-hidden="true">ⓘ</span> This is a static product preview using fictional sample data. Its guest, event, and planning features are illustrative and are not available in Wedora yet.</div>
+      <div className={styles.notice}><span aria-hidden="true">ⓘ</span> This is a static preview using fictional data. Create an account to manage your own wedding workspace.</div>
       <div className={styles.layout}>
         <aside className={styles.sidebar} aria-label="Demo sections">
           <Link className={styles.active} href="#overview">Overview</Link><Link href="#events">Events</Link><Link href="#guests">Guests</Link><Link href="#planning">Planning</Link>

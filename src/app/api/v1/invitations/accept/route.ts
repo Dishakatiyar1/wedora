@@ -28,6 +28,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return errorResponse("UNAUTHENTICATED", "Sign in or create an account with the invited email to continue.", 401);
+  if (!session.user.emailVerified) return errorResponse("EMAIL_NOT_VERIFIED", "Verify your email before accepting this invitation.", 403);
   let body: unknown;
   try {
     body = await request.json();

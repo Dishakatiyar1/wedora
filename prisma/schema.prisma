@@ -7,6 +7,16 @@ datasource db {
   provider = "postgresql"
 }
 
+model RateLimit {
+  id          String @id @default(cuid())
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@index([lastRequest])
+  @@map("rateLimit")
+}
+
 enum MembershipRole {
   ADMIN
   MANAGER

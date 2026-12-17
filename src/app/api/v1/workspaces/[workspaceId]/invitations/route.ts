@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { escapeHtml, sendTransactionalEmail } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
+import { getPublicAppOrigin, teamInvitationUrl } from "@/lib/app-origin";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -14,7 +15,7 @@ function responseError(code: string, message: string, status: number) {
 
 async function originalPOST(request: Request, context: RouteContext<"/api/v1/workspaces/[workspaceId]/invitations">) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return responseError("UNAUTHENTICATED", "Sign in to invite someone to this wedding.", 401);
+  if (!session?.user?.emailVerified) return responseError("UNAUTHENTICATED", "Sign in to invite someone to this wedding.", 401);
   const { workspaceId } = await context.params;
   const membership = await prisma.membership.findUnique({ where: { workspaceId_userId: { workspaceId, userId: session.user.id } } });
   if (!membership) return responseError("WORKSPACE_NOT_FOUND", "Wedding workspace not found.", 404);
@@ -40,6 +41,8 @@ async function originalPOST(request: Request, context: RouteContext<"/api/v1/wor
   });
   if (existingInvitation) return responseError("INVITATION_ALREADY_PENDING", "An invitation is already pending for this email. Resend it from the wedding team list.", 409);
 
+  const appOrigin = getPublicAppOrigin(request.url);
+  if (!appOrigin) return responseError("APP_URL_INVALID", "Invitation links are not configured. Set a secure APP_URL and try again.", 503);
   const rawToken = randomBytes(32).toString("base64url");
   const tokenHash = createHash("sha256").update(rawToken).digest("hex");
   const invitation = await prisma.workspaceInvitation.create({
@@ -47,7 +50,7 @@ async function originalPOST(request: Request, context: RouteContext<"/api/v1/wor
     include: { workspace: { select: { name: true } } },
   });
 
-  const url = `${new URL(request.url).origin}/invitations/accept?token=${encodeURIComponent(rawToken)}`;
+  const url = teamInvitationUrl(appOrigin, rawToken);
   try {
     const weddingName = escapeHtml(invitation.workspace.name);
     const safeUrl = escapeHtml(url);

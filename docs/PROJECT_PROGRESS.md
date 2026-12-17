@@ -3,6 +3,10 @@
 **Last updated:** 2026-12-17
 **Purpose:** Durable handoff for a new AI tool, chat, or developer session.
 
+## Production review — 2026-12-17
+
+Reviewed account, workspace, invitation, planning and gallery flows. Added email verification and verified-session checks, canonical invitation links, private password reset responses, shared database rate limits, validation tests, browser tests and CI. Applied all migrations to a disposable PostgreSQL 17 instance and verified authenticated planning and membership isolation. Apply migration `202612170001_auth_rate_limits` before deploying. See [Production readiness](PRODUCTION_READINESS.md) for staging checks and release requirements. Real email delivery and deployed configuration still require staging verification.
+
 Do not rely on the previous chat for project context. Start with this file and the linked source documents. No credentials or API keys belong in this file or in the repository.
 
 ## Current status

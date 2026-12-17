@@ -1,26 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import styles from "./sign-out-button.module.css";
 
 export default function SignOutButton({ redirectTo = "/" }: { redirectTo?: string }) {
-  const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
   async function signOut() {
     if (pending) return;
+    if (!window.confirm("Sign out of Wedora?")) return;
     setPending(true);
     setError("");
     try {
-      const result = await authClient.signOut();
+      const result = await authClient.signOut({ fetchOptions: { timeout: 15000 } });
       if (result.error) throw result.error;
-      router.replace(redirectTo.startsWith("/") && !redirectTo.startsWith("//") ? redirectTo : "/");
-      router.refresh();
+      const destination = redirectTo.startsWith("/") && !redirectTo.startsWith("//") ? redirectTo : "/";
+      window.location.replace(destination);
     } catch {
-      setError("We couldn’t sign you out. Check your connection and try again.");
+      setError("We couldn’t confirm sign-out. Refresh the page to check your session, then try again if needed.");
+    } finally {
       setPending(false);
     }
   }

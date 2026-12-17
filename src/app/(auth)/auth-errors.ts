@@ -1,6 +1,9 @@
 type AuthContext = "sign-up" | "sign-in" | "forgot-password" | "reset-password";
 
 export function authErrorMessage(error: unknown, context: AuthContext) {
+  if (error && typeof error === "object" && "code" in error && error.code === "EMAIL_NOT_VERIFIED") {
+    return "Verify your email to sign in. We’ve requested a new verification link; check your inbox and spam folder.";
+  }
   const rawMessage =
     error instanceof Error
       ? error.message

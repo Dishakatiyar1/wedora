@@ -1,0 +1,48 @@
+name: Quality checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: wedora
+          POSTGRES_PASSWORD: local-test-only
+          POSTGRES_DB: wedora_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U wedora -d wedora_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://e2e:e2e@127.0.0.1:1/wedora_test
+      BETTER_AUTH_SECRET: local-ci-only-secret-not-for-production
+      BETTER_AUTH_URL: http://127.0.0.1:3101
+      APP_URL: http://127.0.0.1:3101
+      EMAIL_PROVIDER: disabled
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Apply migrations to test database
+        run: npm run db:deploy
+        env:
+          DATABASE_URL: postgresql://wedora:local-test-only@127.0.0.1:5432/wedora_test
+          DIRECT_URL: postgresql://wedora:local-test-only@127.0.0.1:5432/wedora_test
+      - run: npm run test:integration
+        env:
+          WEDORA_TEST_DATABASE_URL: postgresql://wedora:local-test-only@127.0.0.1:5432/wedora_test

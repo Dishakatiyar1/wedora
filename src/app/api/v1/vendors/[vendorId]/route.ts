@@ -6,7 +6,7 @@ import { fail } from "@/lib/planning-access";
 
 export async function GET(_request: Request, context: { params: Promise<{ vendorId: string }> }) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return fail("UNAUTHENTICATED", "Sign in to view vendor profiles.", 401);
+  if (!session?.user?.emailVerified) return fail("UNAUTHENTICATED", "Sign in to view vendor profiles.", 401);
   const { vendorId } = await context.params;
   try {
     const vendor = await prisma.vendor.findFirst({ where: { id: vendorId, published: true } });

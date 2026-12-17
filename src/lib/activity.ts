@@ -13,7 +13,7 @@ export function withActivity<C extends WorkspaceContext>(action: string, handler
     try {
       const params = await context.params;
       const session = await auth.api.getSession({ headers: await headers() });
-      if (!session?.user) return response;
+      if (!session?.user?.emailVerified) return response;
       const keys = Object.entries(params).filter(([key, value]) => key !== "workspaceId" && typeof value === "string");
       let referenceId = keys.length ? String(keys[0][1]) : null;
       if (!referenceId && response.headers.get("content-type")?.includes("application/json")) {

@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { escapeHtml, sendTransactionalEmail } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
+import { getPublicAppOrigin, teamInvitationUrl } from "@/lib/app-origin";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -30,7 +31,7 @@ function workspacePersistenceError(error: unknown) {
 
 export async function GET() {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return message("Sign in to view your wedding workspaces.", 401, "UNAUTHENTICATED");
+  if (!session?.user?.emailVerified) return message("Sign in to view your wedding workspaces.", 401, "UNAUTHENTICATED");
   const memberships = await prisma.membership.findMany({
     where: { userId: session.user.id },
     include: { workspace: { select: { id: true, name: true, weddingDate: true, city: true, venue: true, timezone: true } } },
@@ -41,7 +42,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return message("Sign in to create a wedding workspace.", 401, "UNAUTHENTICATED");
+  if (!session?.user?.emailVerified) return message("Sign in to create a wedding workspace.", 401, "UNAUTHENTICATED");
 
   let body: unknown;
   try {
@@ -75,6 +76,9 @@ export async function POST(request: Request) {
   if (city.length > 120 || venue.length > 160) {
     return message("City must be 120 characters or fewer and venue 160 characters or fewer.", 422, "LOCATION_TOO_LONG");
   }
+
+  const appOrigin = getPublicAppOrigin(request.url);
+  if (!appOrigin) return message("Invitation links are not configured. Set a secure APP_URL and try again.", 503, "APP_URL_INVALID");
 
   const slugBase = `${partnerOne}-${partnerTwo}`.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "wedding";
   const slug = `${slugBase}-${randomBytes(3).toString("hex")}`;
@@ -117,8 +121,7 @@ export async function POST(request: Request) {
     return workspacePersistenceError(error);
   }
 
-  const origin = new URL(request.url).origin;
-  const inviteUrl = `${origin}/invitations/accept?token=${encodeURIComponent(rawToken)}`;
+  const inviteUrl = teamInvitationUrl(appOrigin, rawToken);
   try {
     const safeName = escapeHtml(workspace.name);
     const safeUrl = escapeHtml(inviteUrl);

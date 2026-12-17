@@ -7,7 +7,7 @@ const fail = (code: string, message: string, status: number) => NextResponse.jso
 
 export async function getPlanningAccess(workspaceId: string) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return { error: fail("UNAUTHENTICATED", "Sign in to manage wedding planning.", 401) } as const;
+  if (!session?.user?.emailVerified) return { error: fail("UNAUTHENTICATED", "Sign in to manage wedding planning.", 401) } as const;
   try {
     const membership = await prisma.membership.findUnique({
       where: { workspaceId_userId: { workspaceId, userId: session.user.id } },

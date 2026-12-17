@@ -16,6 +16,9 @@
 
 # next.js
 /.next/
+/.next-e2e/
+/playwright-report/
+/test-results/
 /out/
 
 # production
@@ -45,3 +48,9 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Local video drafts
+/*.mp4
+!/Wedora-Voice-Matched-Walkthrough.mp4
+/Wedora-Voiceover-Script.txt
+/.video-work/

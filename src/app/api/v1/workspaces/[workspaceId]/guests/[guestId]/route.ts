@@ -9,7 +9,7 @@ const fail = (code: string, message: string, status: number) => NextResponse.jso
 type Context = { params: Promise<{ workspaceId: string; guestId: string }> };
 async function originalPATCH(request: Request, context: Context) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return fail("UNAUTHENTICATED", "Sign in to edit this guest.", 401);
+  if (!session?.user?.emailVerified) return fail("UNAUTHENTICATED", "Sign in to edit this guest.", 401);
   const { workspaceId, guestId } = await context.params;
   let membership;
   try { membership = await prisma.membership.findUnique({ where: { workspaceId_userId: { workspaceId, userId: session.user.id } }, select: { id: true } }); }

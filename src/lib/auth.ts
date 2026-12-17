@@ -13,8 +13,34 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),
   baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
   secret,
+  rateLimit: {
+    enabled: true,
+    storage: "database",
+    window: 900,
+    max: 100,
+    customRules: {
+      "/sign-in/email": { window: 600, max: 10 },
+      "/sign-up/email": { window: 900, max: 5 },
+      "/send-verification-email": { window: 900, max: 5 },
+      "/request-password-reset": { window: 900, max: 5 },
+    },
+  },
+  emailVerification: {
+    sendOnSignUp: true,
+    sendOnSignIn: true,
+    autoSignInAfterVerification: true,
+    sendVerificationEmail: async ({ user, url }) => {
+      await sendTransactionalEmail({
+        to: user.email,
+        subject: "Verify your Wedora email",
+        text: `Verify your email to continue to Wedora: ${url}\n\nIf you did not create this account, ignore this email.`,
+        html: `<p>Verify your email to continue to Wedora.</p><p><a href="${escapeHtml(url)}">Verify email</a></p><p>If you did not create this account, ignore this email.</p>`,
+      });
+    },
+  },
   emailAndPassword: {
     enabled: true,
+    requireEmailVerification: true,
     minPasswordLength: 8,
     maxPasswordLength: 128,
     revokeSessionsOnPasswordReset: true,

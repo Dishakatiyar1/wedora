@@ -22,7 +22,7 @@ vi.mock("@/lib/prisma", () => ({
 import { GET, POST } from "./route";
 
 const token = "0123456789abcdef0123456789abcdef";
-const session = { user: { id: "partner-1", email: "partner@example.com" } };
+const session = { user: { id: "partner-1", email: "partner@example.com", emailVerified: true } };
 const invitation = {
   id: "invite-1",
   workspaceId: "workspace-1",
@@ -72,8 +72,16 @@ describe("POST /api/v1/invitations/accept", () => {
     expect(await response.json()).toMatchObject({ error: { code: "INVALID_INVITATION" } });
   });
 
+  it("does not grant access to an unverified email", async () => {
+    mocks.getSession.mockResolvedValueOnce({ user: { ...session.user, emailVerified: false } });
+    const response = await POST(makeRequest());
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: { code: "EMAIL_NOT_VERIFIED" } });
+    expect(mocks.invitationFind).not.toHaveBeenCalled();
+  });
+
   it("only lets the invited email accept", async () => {
-    mocks.getSession.mockResolvedValueOnce({ user: { id: "wrong-user", email: "other@example.com" } });
+    mocks.getSession.mockResolvedValueOnce({ user: { id: "wrong-user", email: "other@example.com", emailVerified: true } });
     const response = await POST(makeRequest());
     expect(response.status).toBe(403);
     expect(await response.json()).toMatchObject({ error: { code: "INVITATION_EMAIL_MISMATCH" } });

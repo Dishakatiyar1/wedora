@@ -25,7 +25,7 @@ async function WeddingsContent() {
     console.error("Wedding spaces session lookup failed:", error);
     return <WeddingSpacesRecovery />;
   }
-  if (!session?.user) redirect("/sign-in?returnTo=%2Fweddings");
+  if (!session?.user?.emailVerified) redirect("/sign-in?returnTo=%2Fweddings");
 
   let memberships;
   try {

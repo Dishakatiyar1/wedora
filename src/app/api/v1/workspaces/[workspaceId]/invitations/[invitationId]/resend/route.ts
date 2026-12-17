@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { escapeHtml, sendTransactionalEmail } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
+import { getPublicAppOrigin, teamInvitationUrl } from "@/lib/app-origin";
 
 function errorResponse(code: string, message: string, status: number) {
   return NextResponse.json({ error: { code, message } }, { status });
@@ -12,7 +13,7 @@ function errorResponse(code: string, message: string, status: number) {
 
 async function originalPOST(_request: Request, { params }: { params: Promise<{ workspaceId: string; invitationId: string }> }) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return errorResponse("UNAUTHENTICATED", "Sign in to resend this invitation.", 401);
+  if (!session?.user?.emailVerified) return errorResponse("UNAUTHENTICATED", "Sign in to resend this invitation.", 401);
   const { workspaceId, invitationId } = await params;
   let membership;
   try {
@@ -31,6 +32,8 @@ async function originalPOST(_request: Request, { params }: { params: Promise<{ w
     return errorResponse("INVITATION_LOOKUP_FAILED", "We couldn’t load this invitation. Please try again.", 503);
   }
   if (!invitation || invitation.acceptedAt || invitation.revokedAt) return errorResponse("INVITATION_UNAVAILABLE", "This invitation is no longer active.", 404);
+  const appOrigin = getPublicAppOrigin(_request.url);
+  if (!appOrigin) return errorResponse("APP_URL_INVALID", "Invitation links are not configured. Set a secure APP_URL and try again.", 503);
   const roleLabel = invitation.role === "ADMIN" ? "Admin" : "Manager";
   const token = randomBytes(32).toString("base64url");
   const tokenHash = createHash("sha256").update(token).digest("hex");
@@ -41,7 +44,7 @@ async function originalPOST(_request: Request, { params }: { params: Promise<{ w
     return errorResponse("INVITATION_UPDATE_FAILED", "We couldn’t prepare a new invitation link. Please try again.", 503);
   }
 
-  const url = `${new URL(_request.url).origin}/invitations/accept?token=${encodeURIComponent(token)}`;
+  const url = teamInvitationUrl(appOrigin, token);
   try {
     const weddingName = escapeHtml(invitation.workspace.name);
     const safeUrl = escapeHtml(url);

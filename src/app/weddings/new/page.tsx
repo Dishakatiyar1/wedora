@@ -15,7 +15,7 @@ export default function NewWeddingPage() {
 
 async function WeddingSetupContent() {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) redirect("/sign-in?returnTo=%2Fweddings%2Fnew");
+  if (!session?.user?.emailVerified) redirect("/sign-in?returnTo=%2Fweddings%2Fnew");
   const existingMembership = await prisma.membership.findFirst({ where: { userId: session.user.id }, select: { id: true } });
   if (existingMembership) redirect("/weddings");
   return <WeddingSetup userEmail={session.user.email} />;

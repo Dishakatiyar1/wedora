@@ -43,7 +43,7 @@ async function InvitationContent({ searchParams }: { searchParams: Promise<{ tok
             <Link className={styles.button} href={`/sign-in?returnTo=${encodeURIComponent(`/invitations/accept?token=${safeToken}`)}`}>Sign in</Link>
             <Link className={styles.secondary} href={`/sign-up?returnTo=${encodeURIComponent(`/invitations/accept?token=${safeToken}`)}`}>Create account</Link>
           </div>
-        </> : session.user.email.toLowerCase() !== invitation.email.toLowerCase() ? <><p className={styles.error} role="alert">You’re signed in as {session.user.email}. Sign out, then sign in with {invitation.email} to accept this invitation.</p><div className={styles.signOutAction}><SignOutButton redirectTo={`/invitations/accept?token=${encodeURIComponent(safeToken)}`} /></div></> : <AcceptInvitation token={safeToken} />}
+        </> : !session.user.emailVerified || session.user.email.toLowerCase() !== invitation.email.toLowerCase() ? <><p className={styles.error} role="alert">Sign out, then sign in with the verified address {invitation.email} to accept this invitation.</p><div className={styles.signOutAction}><SignOutButton redirectTo={`/invitations/accept?token=${encodeURIComponent(safeToken)}`} /></div></> : <AcceptInvitation token={safeToken} />}
       </>}
     </section>
     <p className={styles.privacy}>Only the invited account can accept this invitation.</p>

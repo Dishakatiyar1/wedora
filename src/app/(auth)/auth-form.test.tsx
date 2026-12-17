@@ -50,7 +50,7 @@ describe("sign-in form", () => {
     await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => expect(mocks.router.replace).toHaveBeenCalledWith("/weddings"));
-    expect(mocks.signIn).toHaveBeenCalledWith({ email: "person@example.com", password: "correct-password" });
+    expect(mocks.signIn).toHaveBeenCalledWith({ email: "person@example.com", password: "correct-password", callbackURL: "/weddings" });
   });
 
   it("disables repeat submission and announces the loading state", async () => {
@@ -85,6 +85,24 @@ describe("sign-in form", () => {
     await user.click(screen.getByRole("button", { name: /sign in/i }));
     await waitFor(() => expect(mocks.router.replace).toHaveBeenCalledWith("/invitations/accept"));
   });
+
+  it("explains how to verify an existing account", async () => {
+    mocks.signIn.mockResolvedValueOnce({ error: { code: "EMAIL_NOT_VERIFIED", status: 403 } });
+    const user = userEvent.setup();
+    render(<AuthForm mode="sign-in" />);
+    await user.type(screen.getByLabelText("Email address"), "person@example.com");
+    await user.type(screen.getByLabelText("Password"), "correct-password");
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/verify your email/i);
+  });
+
+  it("preserves the invitation when switching to registration", async () => {
+    window.history.replaceState({}, "", "/sign-in?returnTo=%2Finvitations%2Faccept%3Ftoken%3Dabc");
+    const user = userEvent.setup();
+    render(<AuthForm mode="sign-in" />);
+    await user.click(screen.getByRole("link", { name: /create an account/i }));
+    expect(mocks.router.replace).toHaveBeenCalledWith("/sign-up?returnTo=%2Finvitations%2Faccept%3Ftoken%3Dabc");
+  });
 });
 
 describe("sign-up form", () => {
@@ -96,8 +114,8 @@ describe("sign-up form", () => {
     await user.type(screen.getByLabelText("Password"), "strong-password");
     await user.click(screen.getByRole("button", { name: /create account/i }));
 
-    await screen.findByText(/your account is ready/i);
-    expect(mocks.signUp).toHaveBeenCalledWith({ name: "Aanya Sharma", email: "person@example.com", password: "strong-password" });
+    await screen.findByText(/check your inbox for a verification link/i);
+    expect(mocks.signUp).toHaveBeenCalledWith({ name: "Aanya Sharma", email: "person@example.com", password: "strong-password", callbackURL: "/weddings" });
   });
 
   it("maps duplicate email errors to an actionable message", async () => {

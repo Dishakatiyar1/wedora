@@ -15,7 +15,7 @@ function request(body: unknown) {
 describe("workspace guest groups API", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.getSession.mockResolvedValue({ user: { id: "user-1" } });
+    mocks.getSession.mockResolvedValue({ user: { id: "user-1", emailVerified: true } });
     mocks.membershipFind.mockResolvedValue({ id: "membership-1" });
     mocks.groupCreate.mockResolvedValue({ id: "group-1", name: "Family" });
   });

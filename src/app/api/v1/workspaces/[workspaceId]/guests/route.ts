@@ -10,7 +10,7 @@ const sides = new Set(Object.values(GuestSide));
 
 async function getMembership(workspaceId: string) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return { error: fail("UNAUTHENTICATED", "Sign in to manage this guest list.", 401) };
+  if (!session?.user?.emailVerified) return { error: fail("UNAUTHENTICATED", "Sign in to manage this guest list.", 401) };
   let membership;
   try { membership = await prisma.membership.findUnique({ where: { workspaceId_userId: { workspaceId, userId: session.user.id } } }); }
   catch (error) { console.error("Guest list membership check failed:", error); return { error: fail("ACCESS_CHECK_FAILED", "We couldn't confirm your wedding access. Please try again.", 503) }; }
