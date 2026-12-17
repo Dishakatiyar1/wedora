@@ -29,24 +29,24 @@
 .page :focus-visible{outline:3px solid #879c80;outline-offset:2px}
 @media(max-width:600px){.heading,.row{align-items:flex-start;flex-wrap:wrap}.workspace{padding:16px}.heading h1{font-size:27px}.grid,.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel,.stat{padding:12px}.card{padding:7px}.tab{padding:7px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto}}
-.albumTabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.albumTabs{display:flex;min-width:0;max-width:100%;flex-wrap:wrap;gap:6px;padding:2px 0 6px}
 .chip,.chipActive{flex:none;border:1px solid #d8dfd3;background:#fff;color:#465447;padding:7px 13px;border-radius:20px;font:600 14px/1.4 inherit;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .chipActive{background:#405440;color:#fff;border-color:#405440}
 .albumGroup{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
 .albumGroup h2{font:500 23px/1.2 Georgia,serif;margin:0;letter-spacing:-.025em}
-.thumbnails{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.thumbnails{display:grid;min-width:0;max-width:100%;grid-template-columns:repeat(auto-fill,minmax(min(92px,100%),1fr));gap:8px}
 .thumbnail{display:block;aspect-ratio:1;min-width:0;border:0;padding:0;background:#e5e9df;border-radius:8px;overflow:hidden;cursor:zoom-in}
 .thumbnail img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .18s ease}
 .thumbnail:hover img{transform:scale(1.04)}
 .manageRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .manageRow span{flex:1;overflow-wrap:anywhere}
 .manageRow select{max-width:200px;padding:7px;font:inherit;border:1px solid var(--line);border-radius:6px}
-.viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:#172019;color:#fff;overflow:hidden}
+.viewer{position:fixed;inset:0;width:100%;height:100dvh;max-width:100%;max-height:100dvh;margin:0;padding:clamp(10px,2vw,20px);border:0;background:#172019;color:#fff;overflow:clip}
 .viewer[open]{display:flex;flex-direction:column;align-items:center;gap:8px}
 .viewer::backdrop{background:#172019}
 .closeViewer,.viewerBar button{display:grid;place-items:center;width:42px;height:42px;border:1px solid #647265;background:#303c32;color:#fff;border-radius:50%;font-size:21px;cursor:pointer;flex:none}
-.closeViewer{align-self:flex-end}
-.viewerImage{flex:1;min-height:0;width:100%;display:grid;place-items:center}
+.closeViewer{position:absolute;top:clamp(8px,1.5vw,16px);right:clamp(8px,1.5vw,16px);z-index:1;width:36px;height:36px;font-size:18px}
+.viewerImage{flex:1;min-width:0;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}
 .viewerImage img{width:100%;height:100%;min-height:0;object-fit:contain}
 .viewerBar{display:flex;align-items:center;justify-content:center;gap:20px;width:100%;padding:4px 0}
 .viewerBar div{display:grid;text-align:center;gap:2px;min-width:90px;overflow-wrap:anywhere}
@@ -57,7 +57,6 @@
 @media(prefers-reduced-motion:reduce){.thumbnail img{transition:none}}
 
 /* Keep album navigation visible and captions restrained on small screens. */
-.albumTabs{flex-wrap:wrap;overflow:visible;gap:6px;padding:2px 0 6px}
 .chip,.chipActive{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
 .viewerImage{position:relative;display:grid;place-items:center;color:#d6dfd4}
 .viewerImage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -69,5 +68,6 @@
 .viewerBar div{min-width:0;max-width:min(55vw,480px)}
 .viewerBar span{font-size:14px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .viewerBar small{font-size:13px}
-.viewer{padding:clamp(10px,2vw,20px)}
-@media(max-width:600px){.viewerBar div{max-width:60vw}.viewerBar button,.closeViewer{width:40px;height:40px}}
+/* The viewer fits the viewport without a horizontal scrolling surface. */
+:global(html):has(.viewer[open]){overflow:hidden}
+@media(max-width:600px){.viewerBar div{max-width:60vw}.viewerBar button{width:40px;height:40px}}
